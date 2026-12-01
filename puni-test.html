@@ -17,21 +17,24 @@ p{font-size:13px;color:var(--ink-soft);line-height:1.7;margin:0 0 18px}
 .puni img{display:block;width:100%;height:auto;transition:opacity .2s}
 .puni .bpm{display:block;margin-top:6px;font-size:13px;letter-spacing:.06em;color:var(--ink-soft);opacity:.75;font-variant-numeric:tabular-nums}
 .puni .bpm.on{color:var(--sea);opacity:1}
+.puni .rot{display:block;margin-top:2px;font-size:11px;letter-spacing:.04em;color:var(--ink-soft);opacity:.6;font-variant-numeric:tabular-nums;white-space:pre}
 </style>
 </head>
 <body>
 <main>
-  <button class="puni" type="button" aria-label="なみぐるをぷにぷにする"><img src="img/namigroove-3d.webp" alt="なみぐる" width="640" height="565"><span class="bpm" aria-live="polite">タップでBPM計測</span></button>
+  <button class="puni" type="button" aria-label="なみぐるをぷにぷにする"><img src="img/namigroove-3d.webp" alt="なみぐる" width="640" height="565"><span class="bpm" aria-live="polite">タップでBPM計測</span><span class="rot">X +0°/s　Y +0°/s</span></button>
 </main>
 <script>
 var taps=[],pu=null;
 function tapBpm(ts){var now=ts||performance.now();if(taps.length&&now-taps[taps.length-1]>2000){taps=[];if(pu)pu.setBpm(0);}taps.push(now);if(taps.length>9)taps.shift();
   var txt="BPM ---",bpm=0;if(taps.length>=2){var iv=(taps[taps.length-1]-taps[0])/(taps.length-1);bpm=Math.round(60000/iv);txt="BPM "+bpm;}
   var e=document.querySelector(".puni .bpm");e.textContent=txt;e.classList.add("on");if(bpm&&pu)pu.setBpm(bpm,now);}
+function fmt(v){v=Math.round(v);return ((v<0?"-":"+")+Math.abs(v)).padStart(4,"\u2007")+"°/s";}
+function showRot(x,y){var e=document.querySelector(".puni .rot");if(e)e.textContent="X "+fmt(x)+"　Y "+fmt(y);}
 function cancelTap(){taps.pop();var e=document.querySelector(".puni .bpm");
   if(taps.length>=2){var iv=(taps[taps.length-1]-taps[0])/(taps.length-1);e.textContent="BPM "+Math.round(60000/iv);}else{e.textContent="タップでBPM計測";e.classList.remove("on");if(pu)pu.setBpm(0);}}
 window.addEventListener("load",function(){
-  import("./puni3d.min.js?v=8").then(function(m){return m.initPuni(document.querySelector(".puni"),{glb:"img/namigroove-puni.glb?v=8",onTap:tapBpm,onCancel:cancelTap});}).then(function(a){pu=a||null;}).catch(function(){});
+  import("./puni3d.min.js?v=10").then(function(m){return m.initPuni(document.querySelector(".puni"),{glb:"img/namigroove-puni.glb?v=10",onTap:tapBpm,onCancel:cancelTap,onRot:showRot});}).then(function(a){pu=a||null;}).catch(function(){});
 });
 document.querySelector(".puni").addEventListener("pointerdown",function(e){if(!document.querySelector(".puni canvas"))tapBpm(e.timeStamp);});
 </script>
