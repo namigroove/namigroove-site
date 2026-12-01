@@ -21,19 +21,17 @@ p{font-size:13px;color:var(--ink-soft);line-height:1.7;margin:0 0 18px}
 </head>
 <body>
 <main>
-  <h1>なみぐる3D ぷにぷに(試作)</h1>
-  <p>押すと、ぷにっとへこみます<br>つかんで引っぱる<br>まわりの空白をドラッグすると回ります<br>タップの間隔でBPMも測れます</p>
   <button class="puni" type="button" aria-label="なみぐるをぷにぷにする"><img src="img/namigroove-3d.webp" alt="なみぐる" width="640" height="565"><span class="bpm" aria-live="polite">タップでBPM計測</span></button>
 </main>
 <script>
-var taps=[];
-function tapBpm(){var now=performance.now();if(taps.length&&now-taps[taps.length-1]>2000)taps=[];taps.push(now);if(taps.length>9)taps.shift();
-  var txt="BPM ---";if(taps.length>=2){var iv=(taps[taps.length-1]-taps[0])/(taps.length-1);txt="BPM "+Math.round(60000/iv);}
-  var e=document.querySelector(".puni .bpm");e.textContent=txt;e.classList.add("on");}
+var taps=[],pu=null;
+function tapBpm(ts){var now=ts||performance.now();if(taps.length&&now-taps[taps.length-1]>2000){taps=[];if(pu)pu.setBpm(0);}taps.push(now);if(taps.length>9)taps.shift();
+  var txt="BPM ---",bpm=0;if(taps.length>=2){var iv=(taps[taps.length-1]-taps[0])/(taps.length-1);bpm=Math.round(60000/iv);txt="BPM "+bpm;}
+  var e=document.querySelector(".puni .bpm");e.textContent=txt;e.classList.add("on");if(bpm&&pu)pu.setBpm(bpm,now);}
 window.addEventListener("load",function(){
-  import("./puni3d.min.js").then(function(m){m.initPuni(document.querySelector(".puni"),{glb:"img/namigroove-puni.glb",onTap:tapBpm});}).catch(function(){});
+  import("./puni3d.min.js").then(function(m){return m.initPuni(document.querySelector(".puni"),{glb:"img/namigroove-puni.glb",onTap:tapBpm});}).then(function(a){pu=a||null;}).catch(function(){});
 });
-document.querySelector(".puni").addEventListener("click",function(){if(!document.querySelector(".puni canvas"))tapBpm();});
+document.querySelector(".puni").addEventListener("pointerdown",function(e){if(!document.querySelector(".puni canvas"))tapBpm(e.timeStamp);});
 </script>
 </body>
 </html>
