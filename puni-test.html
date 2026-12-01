@@ -31,7 +31,7 @@ function tapBpm(ts){var now=ts||performance.now();if(taps.length&&now-taps[taps.
 function cancelTap(){taps.pop();var e=document.querySelector(".puni .bpm");
   if(taps.length>=2){var iv=(taps[taps.length-1]-taps[0])/(taps.length-1);e.textContent="BPM "+Math.round(60000/iv);}else{e.textContent="タップでBPM計測";e.classList.remove("on");if(pu)pu.setBpm(0);}}
 window.addEventListener("load",function(){
-  import("./puni3d.min.js?v=5").then(function(m){return m.initPuni(document.querySelector(".puni"),{glb:"img/namigroove-puni.glb?v=5",onTap:tapBpm,onCancel:cancelTap});}).then(function(a){pu=a||null;}).catch(function(){});
+  import("./puni3d.min.js?v=8").then(function(m){return m.initPuni(document.querySelector(".puni"),{glb:"img/namigroove-puni.glb?v=8",onTap:tapBpm,onCancel:cancelTap});}).then(function(a){pu=a||null;}).catch(function(){});
 });
 document.querySelector(".puni").addEventListener("pointerdown",function(e){if(!document.querySelector(".puni canvas"))tapBpm(e.timeStamp);});
 </script>
