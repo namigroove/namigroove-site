@@ -28,8 +28,10 @@ var taps=[],pu=null;
 function tapBpm(ts){var now=ts||performance.now();if(taps.length&&now-taps[taps.length-1]>2000){taps=[];if(pu)pu.setBpm(0);}taps.push(now);if(taps.length>9)taps.shift();
   var txt="BPM ---",bpm=0;if(taps.length>=2){var iv=(taps[taps.length-1]-taps[0])/(taps.length-1);bpm=Math.round(60000/iv);txt="BPM "+bpm;}
   var e=document.querySelector(".puni .bpm");e.textContent=txt;e.classList.add("on");if(bpm&&pu)pu.setBpm(bpm,now);}
+function cancelTap(){taps.pop();var e=document.querySelector(".puni .bpm");
+  if(taps.length>=2){var iv=(taps[taps.length-1]-taps[0])/(taps.length-1);e.textContent="BPM "+Math.round(60000/iv);}else{e.textContent="タップでBPM計測";e.classList.remove("on");if(pu)pu.setBpm(0);}}
 window.addEventListener("load",function(){
-  import("./puni3d.min.js?v=4").then(function(m){return m.initPuni(document.querySelector(".puni"),{glb:"img/namigroove-puni.glb?v=4",onTap:tapBpm});}).then(function(a){pu=a||null;}).catch(function(){});
+  import("./puni3d.min.js?v=5").then(function(m){return m.initPuni(document.querySelector(".puni"),{glb:"img/namigroove-puni.glb?v=5",onTap:tapBpm,onCancel:cancelTap});}).then(function(a){pu=a||null;}).catch(function(){});
 });
 document.querySelector(".puni").addEventListener("pointerdown",function(e){if(!document.querySelector(".puni canvas"))tapBpm(e.timeStamp);});
 </script>
