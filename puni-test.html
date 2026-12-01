@@ -29,7 +29,7 @@ function tapBpm(ts){var now=ts||performance.now();if(taps.length&&now-taps[taps.
   var txt="BPM ---",bpm=0;if(taps.length>=2){var iv=(taps[taps.length-1]-taps[0])/(taps.length-1);bpm=Math.round(60000/iv);txt="BPM "+bpm;}
   var e=document.querySelector(".puni .bpm");e.textContent=txt;e.classList.add("on");if(bpm&&pu)pu.setBpm(bpm,now);}
 window.addEventListener("load",function(){
-  import("./puni3d.min.js").then(function(m){return m.initPuni(document.querySelector(".puni"),{glb:"img/namigroove-puni.glb",onTap:tapBpm});}).then(function(a){pu=a||null;}).catch(function(){});
+  import("./puni3d.min.js?v=4").then(function(m){return m.initPuni(document.querySelector(".puni"),{glb:"img/namigroove-puni.glb?v=4",onTap:tapBpm});}).then(function(a){pu=a||null;}).catch(function(){});
 });
 document.querySelector(".puni").addEventListener("pointerdown",function(e){if(!document.querySelector(".puni canvas"))tapBpm(e.timeStamp);});
 </script>
