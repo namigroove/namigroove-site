@@ -294,11 +294,11 @@ header.top .logo{flex:none}
   <div class="intro">
     <p class="eyebrow"><a class="eb-link" href="tools.html" title="ツール一覧へ">TOOLS ›</a></p>
     <h1>音声→MP3コンバーター</h1>
-    <p class="lead">WAV・FLAC・M4A・OGGなどの音声ファイルを、MP3に変換します。MP4などの動画からは、音声だけを取り出してMP3にできます。曲名・アーティスト・ジャケット画像も引き継げます。ブラウザの中だけで変換するので、音源はどこにも送信されません。何本でもまとめて変換できます。</p>
+    <p class="lead">WAV・FLAC・M4A・OGGなどの音声ファイルを、MP3に変換します(出力でWAV 44.1kHz / 16bitも選べます)。MP4などの動画からは、音声だけを取り出してMP3にできます。曲名・アーティスト・ジャケット画像も引き継げます。ブラウザの中だけで変換するので、音源はどこにも送信されません。何本でもまとめて変換できます。</p>
     <ol class="howto" aria-label="使い方" style="list-style:none">
       <li><b>1.</b>音声(または動画)ファイルを選ぶ。ドラッグ&ドロップでもOK</li>
       <li><b>2.</b>音質などの設定を確認</li>
-      <li><b>3.</b>変換が終わったら、MP3を保存</li>
+      <li><b>3.</b>変換が終わったら、保存</li>
     </ol>
   </div>
 
@@ -309,7 +309,13 @@ header.top .logo{flex:none}
       <input id="file" type="file" accept="audio/*,video/*,.wav,.wave,.flac,.m4a,.aac,.ogg,.opus,.aif,.aiff,.mp4,.mov,.webm,.mkv" multiple hidden>
     </label>
     <div class="opts">
-      <div class="ctl">音質
+      <div class="ctl">出力
+        <select id="fmt" class="sel" aria-label="出力形式">
+          <option value="mp3" selected>MP3</option>
+          <option value="wav4416">WAV 44.1kHz / 16bit</option>
+        </select>
+      </div>
+      <div class="ctl" id="kbpsBox">音質
         <select id="kbps" class="sel" aria-label="ビットレート">
           <option value="128">128 kbps(小さめ)</option>
           <option value="192">192 kbps</option>
@@ -383,7 +389,7 @@ const drop=$("drop"),file=$("file"),list=$("list"),panel=$("listPanel"),allBtn=$
 let ctx=null;const AC=window.AudioContext||window.webkitAudioContext;
 const jobs=[];let running=false;
 const fmtSize=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
-const toMp3Name=n=>(n.replace(/\.[A-Za-z0-9]{1,5}$/,"")||"audio")+".mp3";
+const toMp3Name=(n,ext)=>(n.replace(/\.[A-Za-z0-9]{1,5}$/,"")||"audio")+(ext||".mp3");
 function add(files){
   for(const f of files){
     const li=document.createElement("li");
@@ -404,12 +410,50 @@ async function run(){
   running=false;window.ngPromo&&ngPromo.stop();
   if(jobs.some(x=>x.done&&!x.noted)){jobs.forEach(x=>{if(x.done)x.noted=true});window.ngDone&&ngDone.notify()}
 }
+/* WAV 44.1kHz / 16bit への変換(必要ならリサンプル、TPDFディザ付き) */
+async function toWav(j,ab){
+  const SR=44100,mono=$("chan").value==="mono"||ab.numberOfChannels===1,ch=mono?1:2;
+  let src=ab;
+  if(ab.sampleRate!==SR){
+    j.st.textContent="44.1kHzに変換中…";
+    const oc=new OfflineAudioContext(ab.numberOfChannels,Math.max(1,Math.ceil(ab.length*SR/ab.sampleRate)),SR);
+    const bs=oc.createBufferSource();bs.buffer=ab;bs.connect(oc.destination);bs.start();
+    src=await oc.startRendering();
+  }
+  const n=src.length,L=src.getChannelData(0),R=src.numberOfChannels>1?src.getChannelData(1):L;
+  const dataLen=n*ch*2;if(dataLen>4294967000)throw new Error("too long");
+  const head=new ArrayBuffer(44),dv=new DataView(head);
+  const w=(o,t)=>{for(let i=0;i<4;i++)dv.setUint8(o+i,t.charCodeAt(i))};
+  w(0,"RIFF");dv.setUint32(4,36+dataLen,true);w(8,"WAVE");w(12,"fmt ");dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,ch,true);
+  dv.setUint32(24,SR,true);dv.setUint32(28,SR*ch*2,true);dv.setUint16(32,ch*2,true);dv.setUint16(34,16,true);w(36,"data");dv.setUint32(40,dataLen,true);
+  const out=[head],BLK=44100*5,q=v=>{v=v*32767+(Math.random()-Math.random());v=Math.round(v);return v<-32768?-32768:v>32767?32767:v};
+  for(let i=0;i<n;i+=BLK){
+    const e=Math.min(n,i+BLK),o=new Int16Array((e-i)*ch);
+    if(ch===1){const m=src.numberOfChannels>1;for(let k=i;k<e;k++)o[k-i]=q(m?(L[k]+R[k])/2:L[k])}
+    else for(let k=i;k<e;k++){o[(k-i)*2]=q(L[k]);o[(k-i)*2+1]=q(R[k])}
+    out.push(o);
+    const p=Math.round(e/n*100);j.bar.style.width=p+"%";j.st.textContent="変換中… "+p+"%";
+    await new Promise(r=>setTimeout(r,0));
+  }
+  finish(j,new Blob(out,{type:"audio/wav"}),toMp3Name(j.f.name,"_44k16.wav"),"");
+}
+function finish(j,blob,name,tagNote){
+  j.blob=blob;j.name=name;j.done=true;
+  j.url=URL.createObjectURL(blob);
+  j.bar.style.width="100%";j.li.classList.add("done");
+  j.st.textContent="完了 "+fmtSize(blob.size)+tagNote;
+  const a=document.createElement("a");a.className="btn";a.textContent="保存";a.href=j.url;a.download=j.name;
+  j.li.insertBefore(a,j.st);j.st.style.gridColumn="1";
+  j.li.querySelector(".nm").after(a);
+  allBtn.hidden=jobs.filter(x=>x.done).length<2;
+}
 async function convert(j){
   j.st.textContent="読み込み中…";
   if(!ctx)ctx=new AC();
   const buf=await j.f.arrayBuffer();
   let tg=null;try{if($("keepTags").checked&&window.ngTags){const t=ngTags.read(buf);if(ngTags.has(t))tg=t}}catch(e){}
   const ab=await ctx.decodeAudioData(buf.slice(0));
+  if($("fmt").value==="wav4416")return toWav(j,ab);
   const kbps=+$("kbps").value;
   const mono=$("chan").value==="mono"||ab.numberOfChannels===1;
   const ch=mono?1:2;
@@ -431,16 +475,9 @@ async function convert(j){
   const t=enc.flush();if(t.length)out.push(t);
   let tagNote="";
   if(tg){try{const id3=ngTags.write(tg);if(id3.length){out.unshift(id3);const w=[];if(tg.title||tg.artist)w.push("曲名・アーティスト");if(tg.picture)w.push("ジャケット画像");tagNote=" ("+(w.join("・")||"タグ")+"を引き継ぎ)"}}catch(e){console.error(e)}}
-  const blob=new Blob(out,{type:"audio/mpeg"});
-  j.blob=blob;j.name=toMp3Name(j.f.name);j.done=true;
-  j.url=URL.createObjectURL(blob);
-  j.bar.style.width="100%";j.li.classList.add("done");
-  j.st.textContent="完了 "+fmtSize(blob.size)+tagNote;
-  const a=document.createElement("a");a.className="btn";a.textContent="保存";a.href=j.url;a.download=j.name;
-  j.li.insertBefore(a,j.st);j.st.style.gridColumn="1";
-  j.li.querySelector(".nm").after(a);
-  allBtn.hidden=jobs.filter(x=>x.done).length<2;
+  finish(j,new Blob(out,{type:"audio/mpeg"}),toMp3Name(j.f.name),tagNote);
 }
+$("fmt").addEventListener("change",()=>{const w=$("fmt").value!=="mp3";$("kbpsBox").hidden=w;$("keepTags").closest("label").hidden=w;});
 (()=>{const c=$("keepTags");let v="1";try{v=localStorage.getItem("ng_a2m_tags")||"1"}catch(e){}c.checked=v!=="0";c.addEventListener("change",()=>{try{localStorage.setItem("ng_a2m_tags",c.checked?"1":"0")}catch(e){}})})();
 drop.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();file.click()}});
 file.addEventListener("change",()=>{add([...file.files]);file.value=""});
