@@ -32,6 +32,9 @@ jobs:
       - name: YouTubeの新着動画を取り込む
         continue-on-error: true
         run: node scripts/sync-youtube.mjs
+      - name: 動画ガチャの新着・再生数を更新する
+        continue-on-error: true
+        run: node scripts/sync-gacha.mjs
       - name: Worksページの検索エンジン向け一覧を作り直す
         continue-on-error: true
         run: node scripts/build-works-seo.mjs
@@ -39,12 +42,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet data/works.json works.html; then
+          if git diff --quiet data/works.json works.html data/videos.json; then
             echo "変更なし"
           else
             git config user.name "namigroove-bot"
             git config user.email "namigroove-bot@users.noreply.github.com"
-            git add data/works.json works.html
+            git add data/works.json works.html data/videos.json
             git commit -m "作品一覧を自動更新"
             git push
             # GITHUB_TOKEN での保存では自動公開が走らないので、公開を明示的に起動する
