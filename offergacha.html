@@ -512,23 +512,23 @@ addEventListener("keydown",e=>{if(e.key!=="Escape")return;const open=[...documen
 let shareCtx=null;
 function shareUrl(ids){return ids.length===1?PAGE+"?v="+ids[0]:PAGE+"?c="+ids.join(".");}
 function shareText(ctx){
-  if(ctx.ids.length===1){const v=byId[ctx.ids[0]];return `なみぐる提供ガチャで【${R[v.r].n}】「${v.t}」が出た！\n${TAG}`;}
-  const best=byId[ctx.ids[0]];return `${ctx.title}\nいちばんレアは【${R[best.r].n}】「${best.t}」\n${TAG}`;
+  if(ctx.ids.length===1){const v=byId[ctx.ids[0]];return `${TAG}\n\n【${R[v.r].n}】「${v.t}」が出た！`;}
+  const best=byId[ctx.ids[0]];return `${TAG}\n\n${ctx.title}\nいちばんレアは【${R[best.r].n}】「${best.t}」`;
 }
 function shareSheet(ctx){
   shareCtx=ctx;const url=shareUrl(ctx.ids),text=shareText(ctx);
-  $("shX").href="https://x.com/intent/post?text="+encodeURIComponent(text+"\n")+"&url="+encodeURIComponent(url);
+  $("shX").href="https://x.com/intent/post?text="+encodeURIComponent(text+"\n\n"+url);
   $("shLine").href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(url);
   $("shPrev").hidden=true;openOv("shOv");
 }
 $("shLink").onclick=async()=>{const url=shareUrl(shareCtx.ids),text=shareText(shareCtx);
-  try{if(navigator.share){await navigator.share({title:"なみぐる提供ガチャ",text,url});return;}await navigator.clipboard.writeText(text+"\n"+url);toast("リンクをコピーしました");}catch(e){}};
+  try{if(navigator.share){await navigator.share({title:"なみぐる提供ガチャ",text:text+"\n\n"+url});return;}await navigator.clipboard.writeText(text+"\n\n"+url);toast("リンクをコピーしました");}catch(e){}};
 $("shImg").onclick=async()=>{
   const b=$("shImg");b.disabled=true;b.textContent="画像を作っています…";
   try{
     const blob=await makeImage(shareCtx);const file=new File([blob],"namigroove-offer-gacha.png",{type:"image/png"});
     const url=URL.createObjectURL(blob);$("shPrev").src=url;$("shPrev").hidden=false;
-    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:shareText(shareCtx)+"\n"+shareUrl(shareCtx.ids)});}catch(e){}}
+    if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:shareText(shareCtx)+"\n\n"+shareUrl(shareCtx.ids)});}catch(e){}}
     else{const a=document.createElement("a");a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();toast("画像を保存しました");}
   }catch(e){console.error(e);toast("画像を作れませんでした");}
   b.disabled=false;b.textContent="画像にしてシェア";
