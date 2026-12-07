@@ -1,0 +1,38 @@
+name: 宣伝用に動画サムネイルを取得
+
+# scripts/promo-thumbs-list.txt の動画IDのサムネイルを YouTube から取得し、scripts/promo-thumbs/ に保存します(公開サイトには載りません)。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/promo-thumbs-list.txt"]
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 取得
+        run: |
+          mkdir -p scripts/promo-thumbs
+          while read -r id; do
+            [ -z "$id" ] && continue
+            f="scripts/promo-thumbs/$id.jpg"
+            [ -s "$f" ] && continue
+            for q in maxresdefault sddefault hqdefault; do
+              if curl -fsSL --retry 3 -o "$f" "https://i.ytimg.com/vi/$id/$q.jpg" && [ "$(stat -c%s "$f")" -gt 5000 ]; then echo "$id $q"; break; fi
+              rm -f "$f"
+            done
+          done < scripts/promo-thumbs-list.txt
+          ls scripts/promo-thumbs | wc -l
+      - name: 保存
+        run: |
+          if [ -z "$(git status --porcelain scripts/promo-thumbs)" ]; then echo "変更なし"; exit 0; fi
+          git config user.name "namigroove-bot"
+          git config user.email "namigroove-bot@users.noreply.github.com"
+          git add scripts/promo-thumbs
+          git commit -m "宣伝用サムネイルを取得"
+          git push
