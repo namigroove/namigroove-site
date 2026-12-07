@@ -468,7 +468,7 @@ function showResult(res){
   $("resH").textContent=res.length===1?"結果":`${res.length}連の結果`;
   $("caps").className="caps"+(res.length===1?" one":"");
   $("caps").innerHTML=res.map((o,i)=>`<li class="cap t${o.v.r}" data-i="${i}" tabindex="0" aria-label="カプセル${i+1}をあける"><span class="ball"><i></i></span></li>`).join("");
-  $("resHint").hidden=false;$("openAll").hidden=false;
+  $("resHint").hidden=false;$("openAll").hidden=res.length===1;$("again").hidden=$("resShare").hidden=true;
   openOv("resOv");
 }
 function openCap(li,quiet){
@@ -476,7 +476,7 @@ function openCap(li,quiet){
   const tmp=document.createElement("ul");tmp.innerHTML=tileHTML(o.v,{isNew:o.isNew,show:1});
   const t=tmp.firstChild;t.classList.add("open");li.replaceWith(t);
   if(!quiet)sOpen(o.v.r);
-  if(!$("caps").querySelector(".cap")){$("resHint").hidden=true;$("openAll").hidden=true;}
+  if(!$("caps").querySelector(".cap")){$("resHint").hidden=true;$("openAll").hidden=true;$("again").hidden=$("resShare").hidden=false;}
 }
 $("caps").addEventListener("click",e=>{const c=e.target.closest(".cap");if(c){openCap(c);return;}const t=e.target.closest(".tile");if(t)openDet(t.dataset.id);});
 $("caps").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;e.preventDefault();e.target.click();});
