@@ -258,7 +258,7 @@ header.top .logo{flex:none}
     <details class="opts">
       <summary>排出率</summary>
       <ul class="rates" id="rates"></ul>
-      <p class="note-s">レア度は、ロング・ショートそれぞれの再生数の順位で決まります。再生数は毎日更新するので、レア度が変わることもあります。30回まわしても「おおなみ」以上が出なかったら、次は必ず「おおなみ」以上。10連は1本以上「おおなみ」以上が入ります。</p>
+      <p class="note-s">レア度は、ロング・ショートそれぞれの再生数の順位で決まります。再生数は毎日更新するので、レア度が変わることもあります。30回まわしても「大波」以上が出なかったら、次は必ず「大波」以上。10連は1本以上「大波」以上が入ります。</p>
     </details>
   </section>
 
@@ -357,11 +357,11 @@ const PAGE="https://www.namigroove.com/works/gacha/";
 const TAG="#なみぐる動画ガチャ";
 /* レア度: 上から順に。p=出る確率、top=再生数の順位で上位何%までがこのレア度か */
 const R=[
-  {n:"いい波",p:.005,top:.02},
-  {n:"ビッグウェーブ",p:.03,top:.10},
-  {n:"おおなみ",p:.10,top:.25},
-  {n:"なみ",p:.30,top:.55},
-  {n:"さざなみ",p:.565,top:1}
+  {n:"レジェンド波",p:.005,top:.02},
+  {n:"荒波",p:.03,top:.10},
+  {n:"大波",p:.10,top:.25},
+  {n:"なみ波",p:.30,top:.55},
+  {n:"さざ波",p:.565,top:1}
 ];
 const PITY=30, COLMAX=10, UNLOCK30=100;
 let V=[],byId={};
@@ -604,7 +604,7 @@ function ui(){
   $("stTotal").textContent=S.total;$("stDex").textContent=`${own}/${P.length}`;$("stPct").textContent=(own/P.length*100).toFixed(1)+"%";
   $("stCol").textContent=`${S.col.length}/${COLMAX}`;$("colSub").textContent=`${S.col.length}/${COLMAX}`;
   $("dexSub").textContent=`コンプ ${(own/P.length*100).toFixed(1)}%(${own}/${P.length})`;
-  $("pityTxt").textContent=`「おおなみ」以上まで あと ${PITY-S.pity} 回`;
+  $("pityTxt").textContent=`「大波」以上まで あと ${PITY-S.pity} 回`;
   const lk=S.total<UNLOCK30;$("m30").disabled=lk;$("m30").textContent=lk?"30連🔒":"30連";
   $("lock30").textContent=lk?` ・ 30連はあと ${UNLOCK30-S.total} 回で解放`:"";
   if(lk&&mode===30){mode=1;$("modeSeg").querySelector('[data-n="1"]').click();}
