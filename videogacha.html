@@ -222,8 +222,11 @@ header.top .logo{flex:none}
   <div class="intro">
     <p class="eyebrow"><a class="eb-link" href="works.html" title="作品一覧へ">WORKS ›</a></p>
     <h1>なみぐる動画ガチャ</h1>
-    <p class="lead">なみぐるのYouTube動画が出てくるガチャです。よく見られている動画ほどレア。引いた動画は図鑑に入って、その場で再生できます。お気に入りはマイコレクションに10本まで飾れます。</p>
-    <p class="note-s" style="margin:6px 0 0"><a href="offergacha.html">→ 提供・制作した動画が出る「なみぐる提供ガチャ」はこちら</a></p>
+    <p class="lead" id="lead">なみぐるのYouTube動画が出てくるガチャです。よく見られている動画ほどレア。引いた動画は図鑑に入って、その場で再生できます。お気に入りはマイコレクションに10本まで飾れます。</p>
+    <div class="seg filt" id="tabSeg" role="group" aria-label="ガチャの種類" style="margin-top:14px">
+      <button type="button" data-m="vid" aria-pressed="true">なみぐる動画</button>
+      <button type="button" data-m="off" aria-pressed="false">提供作品</button>
+    </div>
   </div>
 
   <section class="panel" id="shared" hidden aria-label="シェアされた動画">
@@ -232,7 +235,7 @@ header.top .logo{flex:none}
     <div class="row" style="margin-top:14px"><button class="go" type="button" id="toMachine">自分も回してみる</button></div>
   </section>
 
-  <section class="panel machine" aria-label="動画ガチャ">
+  <section class="panel machine" id="machine" aria-label="ガチャ">
     <div class="stats">
       <span>ガチャ <b class="num" id="stTotal">0</b> 回</span>
       <span>図鑑 <b class="num" id="stDex">0/0</b> <small class="num" id="stPct">0.0%</small></span>
@@ -259,7 +262,7 @@ header.top .logo{flex:none}
     <details class="opts">
       <summary>排出率</summary>
       <ul class="rates" id="rates"></ul>
-      <p class="note-s">レア度は、ロング・ショートそれぞれの再生数の順位で決まります。再生数は毎日更新するので、レア度が変わることもあります。30回まわしても「大波」以上が出なかったら、次は必ず「大波」以上。10連は1本以上「大波」以上が入ります。</p>
+      <p class="note-s" id="rateNote">レア度は、ロング・ショートそれぞれの再生数の順位で決まります。再生数は毎日更新するので、レア度が変わることもあります。30回まわしても「大波」以上が出なかったら、次は必ず「大波」以上。10連は1本以上「大波」以上が入ります。</p>
     </details>
   </section>
 
@@ -278,8 +281,8 @@ header.top .logo{flex:none}
     <div class="seg filt" id="rarSeg" role="group" aria-label="レア度でしぼる"></div>
     <div class="seg filt" id="typeSeg" role="group" aria-label="種類でしぼる">
       <button type="button" data-f="all" aria-pressed="true">ぜんぶ</button>
-      <button type="button" data-f="long" aria-pressed="false">ロング動画</button>
-      <button type="button" data-f="short" aria-pressed="false" id="fShort">ショート</button>
+      <button type="button" data-f="long" aria-pressed="false" class="vo">ロング動画</button>
+      <button type="button" data-f="short" aria-pressed="false" id="fShort" class="vo">ショート</button>
       <button type="button" data-f="own" aria-pressed="false">持ってるだけ</button>
     </div>
     <p class="note-s" id="shortNote" hidden></p>
@@ -291,10 +294,11 @@ header.top .logo{flex:none}
     <ul>
       <li>ハンドルをドラッグしてぐるっと1周まわすか、タップで回せます。「まわす」ボタンでもOK。</li>
       <li>出てきたカプセルはタップであけます。「ぜんぶあける」でまとめて開けられます。</li>
-      <li>ショート動画は、ロング動画をぜんぶ集めると出るようになります。</li>
+      <li class="vo">ショート動画は、ロング動画をぜんぶ集めると出るようになります。</li>
+      <li class="oo" hidden>提供作品は、なみぐるが楽曲やサウンドで関わった他の方のチャンネルの動画です。埋め込み再生ができない動画は「YouTubeで見る」から開いてください。</li>
       <li>30連は、ガチャを100回まわすと使えるようになります。</li>
       <li>記録はこの端末のブラウザだけに保存しています。サムネイル画像と動画はYouTubeから表示しています。</li>
-      <li>いい結果が出たら <a href="https://x.com/intent/post?text=%23%E3%81%AA%E3%81%BF%E3%81%90%E3%82%8B%E5%8B%95%E7%94%BB%E3%82%AC%E3%83%81%E3%83%A3%20" target="_blank" rel="noopener">#なみぐる動画ガチャ</a> で教えてね。</li>
+      <li>いい結果が出たら <a id="tagLink" href="https://x.com/intent/post?text=%23%E3%81%AA%E3%81%BF%E3%81%90%E3%82%8B%E5%8B%95%E7%94%BB%E3%82%AC%E3%83%81%E3%83%A3%20" target="_blank" rel="noopener">#なみぐる動画ガチャ</a> で教えてね。記録は「なみぐる動画」と「提供作品」で別々です。</li>
       <li><button class="linkish" type="button" id="resetBtn">記録をリセット</button></li>
     </ul>
   </section>
@@ -355,7 +359,16 @@ header.top .logo{flex:none}
 "use strict";
 const $=id=>document.getElementById(id);
 const PAGE="https://www.namigroove.com/works/gacha/";
-const TAG="#なみぐる動画ガチャ";
+const MS={
+  vid:{key:"ngVidGacha",file:"data/videos.json",tag:"#なみぐる動画ガチャ",name:"なみぐる動画ガチャ",off:0,
+    lead:"なみぐるのYouTube動画が出てくるガチャです。よく見られている動画ほどレア。引いた動画は図鑑に入って、その場で再生できます。お気に入りはマイコレクションに10本まで飾れます。",
+    rate:"レア度は、ロング・ショートそれぞれの再生数の順位で決まります。再生数は毎日更新するので、レア度が変わることもあります。"},
+  off:{key:"ngOfferGacha",file:"data/offer-videos.json",tag:"#なみぐる提供ガチャ",name:"なみぐる提供ガチャ",off:1,
+    lead:"なみぐるが楽曲やサウンドで関わった「提供作品」のYouTube動画が出てくるガチャです。よく見られている動画ほどレア。引いた動画は図鑑に入って、その場で再生できます。お気に入りはマイコレクションに10本まで飾れます。",
+    rate:"レア度は、提供作品すべての再生数の順位で決まります。再生数は更新した時点の数字なので、あとからレア度が変わることもあります。"}
+};
+let cur="vid",TAG=MS.vid.tag,NAME=MS.vid.name,OFF=0,KEY=MS.vid.key;
+const DS={vid:{V:[],byId:{}},off:{V:[],byId:{}}};
 /* レア度: 上から順に。p=出る確率、top=再生数の順位で上位何%までがこのレア度か */
 const R=[
   {n:"レジェ波",p:.005,top:.02},
@@ -367,8 +380,10 @@ const R=[
 const PITY=30, COLMAX=10, UNLOCK30=100;
 let V=[],byId={};
 const DEF={own:{},total:0,pity:0,col:[],snd:1};
-let S;try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("ngVidGacha")||"{}"))}catch(e){S=Object.assign({},DEF)}
-const save=()=>{try{localStorage.setItem("ngVidGacha",JSON.stringify(S))}catch(e){}};
+let S;
+const loadS=()=>{try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){S=Object.assign({},DEF)}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+loadS();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const thumb=id=>`https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
 const ytUrl=v=>v.sh?`https://www.youtube.com/shorts/${v.id}`:`https://www.youtube.com/watch?v=${v.id}`;
@@ -376,14 +391,14 @@ const fmtV=n=>n.toLocaleString("ja-JP");
 function toast(t){const d=document.createElement("div");d.className="ng-toast";d.textContent=t;document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add("show"));setTimeout(()=>{d.classList.remove("show");setTimeout(()=>d.remove(),300)},1900);}
 
 /* ---------- レア度(ロング・ショートそれぞれ再生数の順位で) ---------- */
-function rank(){
-  for(const sh of [0,1]){
-    const g=V.filter(v=>v.sh===sh).sort((a,b)=>b.v-a.v);
+function rank(list,off){
+  for(const sh of off?[0]:[0,1]){
+    const g=list.filter(v=>off||v.sh===sh).sort((a,b)=>b.v-a.v);
     g.forEach((v,i)=>{const pct=(i+1)/g.length;v.r=R.findIndex(x=>pct<=x.top+1e-9);});
   }
 }
 const longs=()=>V.filter(v=>!v.sh);
-const shortsOpen=()=>longs().every(v=>S.own[v.id]);
+const shortsOpen=()=>OFF||longs().every(v=>S.own[v.id]);
 const pool=()=>shortsOpen()?V:longs();
 
 /* ---------- 引く ---------- */
@@ -485,8 +500,8 @@ $("openAll").onclick=()=>{const cs=[...$("caps").querySelectorAll(".cap")];if(!c
 $("again").onclick=()=>{closeOv("resOv");spinHandle();setTimeout(go,250);};
 $("resShare").onclick=()=>{const ids=[...last].sort((a,b)=>a.v.r-b.v.r).map(o=>o.v.id);
   const uniq=[...new Set(ids)].slice(0,COLMAX);
-  if(last.length===1)shareSheet({ids:uniq,title:"なみぐる動画ガチャ"});
-  else shareSheet({ids:uniq,title:`なみぐる動画ガチャ ${last.length}連の結果`});};
+  if(last.length===1)shareSheet({ids:uniq,title:NAME});
+  else shareSheet({ids:uniq,title:`${NAME} ${last.length}連の結果`});};
 
 /* ---------- 詳細(再生) ---------- */
 let detId=null;
@@ -494,7 +509,7 @@ function openDet(id){
   const v=byId[id];if(!v)return;detId=id;
   $("detR").className="rb t"+v.r;$("detR").textContent=R[v.r].n;
   $("detT").textContent=v.t;
-  $("detM").textContent=`${fmtV(v.v)}回再生 ・ ${v.d.replace(/-/g,".")} ・ ${v.sh?"ショート":"ロング動画"}`+(S.own[id]?` ・ 持ってる数 ×${S.own[id]}`:" ・ まだ持っていません");
+  $("detM").textContent=`${fmtV(v.v)}回再生 ・ ${v.d.replace(/-/g,".")} ・ ${OFF?v.c:v.sh?"ショート":"ロング動画"}`+(S.own[id]?` ・ 持ってる数 ×${S.own[id]}`:" ・ まだ持っていません");
   const p=$("player");p.className="player"+(v.sh?" v":"");
   p.innerHTML=`<img src="https://i.ytimg.com/vi/${id}/${v.sh?"hq":"mq"}default.jpg" alt=""><button class="pl" type="button" aria-label="再生"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>`;
   p.querySelector(".pl").onclick=()=>{p.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;};
@@ -506,7 +521,7 @@ function colBtn(){const b=$("detCol"),inCol=S.col.includes(detId);
   b.disabled=!inCol&&(!S.own[detId]||S.col.length>=COLMAX);
   b.title=!S.own[detId]?"持っている動画だけ入れられます":(!inCol&&S.col.length>=COLMAX?"コレクションは10本までです":"");}
 $("detCol").onclick=()=>{const i=S.col.indexOf(detId);if(i>=0)S.col.splice(i,1);else if(S.col.length<COLMAX&&S.own[detId])S.col.push(detId);save();colBtn();ui();toast(i>=0?"コレクションから外しました":"コレクションに入れました");};
-$("detShare").onclick=()=>shareSheet({ids:[detId],title:"なみぐる動画ガチャ"});
+$("detShare").onclick=()=>shareSheet({ids:[detId],title:NAME});
 
 /* ---------- シート共通 ---------- */
 let opener=null;
@@ -529,11 +544,11 @@ function shareSheet(ctx){
   $("shPrev").hidden=true;openOv("shOv");
 }
 $("shLink").onclick=async()=>{const url=shareUrl(shareCtx.ids),text=shareText(shareCtx);
-  try{if(navigator.share){await navigator.share({title:"なみぐる動画ガチャ",text:text+"\n\n"+url});return;}await navigator.clipboard.writeText(text+"\n\n"+url);toast("リンクをコピーしました");}catch(e){}};
+  try{if(navigator.share){await navigator.share({title:NAME,text:text+"\n\n"+url});return;}await navigator.clipboard.writeText(text+"\n\n"+url);toast("リンクをコピーしました");}catch(e){}};
 $("shImg").onclick=async()=>{
   const b=$("shImg");b.disabled=true;b.textContent="画像を作っています…";
   try{
-    const blob=await makeImage(shareCtx);const file=new File([blob],"namigroove-gacha.png",{type:"image/png"});
+    const blob=await makeImage(shareCtx);const file=new File([blob],(OFF?"namigroove-offer-gacha.png":"namigroove-gacha.png"),{type:"image/png"});
     const url=URL.createObjectURL(blob);$("shPrev").src=url;$("shPrev").hidden=false;
     if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],text:shareText(shareCtx)+"\n\n"+shareUrl(shareCtx.ids)});}catch(e){}}
     else{const a=document.createElement("a");a.href=url;a.download=file.name;document.body.appendChild(a);a.click();a.remove();toast("画像を保存しました");}
@@ -549,7 +564,7 @@ async function makeImage(ctx){
   const RC=["#c98f00","#8a4fd8","#0e8a6c","#2c5ccc","#7d8bab"];
   g.fillStyle="#f5f8fe";g.fillRect(0,0,W,Hh);
   g.fillStyle="#396cdf";g.fillRect(0,0,W,84);
-  g.fillStyle="#fff";g.font=`34px ${F}`;g.textBaseline="middle";g.fillText("なみぐる動画ガチャ",40,44);
+  g.fillStyle="#fff";g.font=`34px ${F}`;g.textBaseline="middle";g.fillText(NAME,40,44);
   g.font=`22px ${F}`;g.textAlign="right";g.fillText("namigroove.com/works/gacha",W-40,44);g.textAlign="left";
   const vs=ctx.ids.map(id=>byId[id]).filter(Boolean);
   const imgs=await Promise.all(vs.map(v=>loadImg(`https://i.ytimg.com/vi/${v.id}/${vs.length===1?"hq":"mq"}default.jpg`)));
@@ -562,7 +577,7 @@ async function makeImage(ctx){
     g.lineWidth=8;g.strokeStyle=RC[v.r];rr(40,124,640,360,18);g.stroke();
     badge(v.r,720,128,30);
     g.fillStyle="#101f45";g.font=`38px ${F}`;wrap(v.t,720,236,440,54,5);
-    g.fillStyle="#4a5a80";g.font=`24px ${F}`;g.fillText(`${fmtV(v.v)}回再生`,720,530);
+    g.fillStyle="#4a5a80";g.font=`22px ${F}`;if(v.c)g.fillText(v.c,720,486);g.fillText(`${fmtV(v.v)}回再生`,720,530);
   }else{
     g.fillStyle="#101f45";g.font=`30px ${F}`;g.fillText(ctx.title,40,124);
     const cols=5,gw=212,gh=Math.round(gw*9/16),gap=16,x0=(W-(cols*gw+(cols-1)*gap))/2,y0=168;
@@ -570,7 +585,7 @@ async function makeImage(ctx){
       g.save();rr(x,y,gw,gh,10);g.clip();cover(imgs[i],x,y,gw,gh);g.restore();g.lineWidth=5;g.strokeStyle=RC[v.r];rr(x,y,gw,gh,10);g.stroke();
       badge(v.r,x,y+gh+8,16);g.fillStyle="#101f45";g.font=`17px ${F}`;wrap(v.t,x,y+gh+58,gw,22,1);});
   }
-  g.fillStyle="#4a5a80";g.font=`22px ${F}`;g.fillText("#なみぐる動画ガチャ",40,Hh-36);
+  g.fillStyle="#4a5a80";g.font=`22px ${F}`;g.fillText(TAG,40,Hh-36);
   return await new Promise((ok,ng)=>{try{c.toBlob(b=>b?ok(b):ng(new Error("blob")),"image/png");}catch(e){ng(e);}});
 }
 
@@ -616,7 +631,11 @@ function ui(){
 /* ---------- シェアされたURL(?v=ID / ?c=ID.ID…) ---------- */
 function shared(){
   const q=new URLSearchParams(location.search);const v=q.get("v"),c=q.get("c");
-  const ids=(v?[v]:c?c.split("."):[]).filter(id=>byId[id]).slice(0,COLMAX);
+  const raw=(v?[v]:c?c.split("."):[]);
+  const m=raw.some(id=>DS.vid.byId[id])?"vid":raw.some(id=>DS.off.byId[id])?"off":null;
+  if(!m)return;
+  if(m!==cur)use(m);
+  const ids=raw.filter(id=>byId[id]).slice(0,COLMAX);
   if(!ids.length)return;
   $("shared").hidden=false;$("sharedH").textContent=ids.length===1?"シェアされた動画":"シェアされたコレクション";
   $("sharedList").innerHTML=ids.map(id=>tileHTML(byId[id],{show:1})).join("");
@@ -624,10 +643,26 @@ function shared(){
 $("toMachine").onclick=()=>document.querySelector(".machine").scrollIntoView({behavior:"smooth",block:"start"});
 $("resetBtn").onclick=()=>{if(!confirm("ガチャの記録(図鑑・コレクション・回数)を消します。よろしいですか?"))return;S=Object.assign({},DEF,{own:{},col:[]});save();ui();toast("記録をリセットしました");};
 
-fetch("data/videos.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{
-  V=d.videos.map(v=>Object.assign({},v,{sh:v.sh?1:0}));V.forEach(v=>byId[v.id]=v);
-  S.col=S.col.filter(id=>byId[id]);
-  rank();sndUi();ui();shared();
+/* ---------- ガチャの切り替え(なみぐる動画 / 提供作品) ---------- */
+function use(m,first){
+  cur=m;const M=MS[m];KEY=M.key;TAG=M.tag;NAME=M.name;OFF=M.off;
+  V=DS[m].V;byId=DS[m].byId;loadS();S.col=S.col.filter(id=>byId[id]);
+  fT="all";$("typeSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f==="all"?"true":"false"));
+  fR="all";$("rarSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.r==="all"?"true":"false"));
+  document.querySelectorAll(".vo").forEach(e=>e.hidden=!!OFF);document.querySelectorAll(".oo").forEach(e=>e.hidden=!OFF);
+  $("lead").textContent=M.lead;$("rateNote").textContent=M.rate+"30回まわしても「大波」以上が出なかったら、次は必ず「大波」以上。10連は1本以上「大波」以上が入ります。";
+  $("tagLink").textContent=TAG;$("tagLink").href="https://x.com/intent/post?text="+encodeURIComponent(TAG+" ");
+  $("tabSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.m===m?"true":"false"));
+  last=[];mode=1;$("modeSeg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.n==="1"?"true":"false"));
+  if(!first){try{localStorage.setItem("ngGachaTab",m)}catch(e){}}
+  ui();
+}
+$("tabSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.dataset.m===cur||busy)return;use(b.dataset.m);});
+Promise.all(["vid","off"].map(m=>fetch(MS[m].file,{cache:"no-cache"}).then(r=>r.json()).then(d=>{
+  const L=d.videos.map(v=>Object.assign({},v,{sh:v.sh?1:0}));rank(L,MS[m].off);DS[m].V=L;L.forEach(v=>DS[m].byId[v.id]=v);
+}))).then(()=>{
+  let m="vid";try{if(localStorage.getItem("ngGachaTab")==="off")m="off";}catch(e){}
+  sndUi();use(m,true);shared();
 }).catch(e=>{console.error(e);toast("動画リストを読み込めませんでした");});
 })();
 </script>
