@@ -168,6 +168,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .x{border:0;background:none;font-size:26px;line-height:1;color:var(--ink-soft);cursor:pointer;padding:4px 8px}
 .sheet-acts{margin-top:14px}
 .caps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+@media (min-width:481px){.caps.g5{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .caps.one{grid-template-columns:minmax(0,340px);justify-content:center}
 .cap{cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cap .ball{aspect-ratio:16/11;display:flex;align-items:center;justify-content:center}
@@ -482,7 +483,7 @@ function tileHTML(v,o={}){
 function showResult(res){
   last=res;
   $("resH").textContent=res.length===1?"結果":`${res.length}連の結果`;
-  $("caps").className="caps"+(res.length===1?" one":"");
+  $("caps").className="caps"+(res.length===1?" one":res.length%5===0?" g5":"");
   $("caps").innerHTML=res.map((o,i)=>`<li class="cap t${o.v.r}" data-i="${i}" tabindex="0" aria-label="カプセル${i+1}をあける"><span class="ball"><i></i></span></li>`).join("");
   $("resHint").hidden=false;$("openAll").hidden=res.length===1;$("again").hidden=$("resShare").hidden=true;
   openOv("resOv");
