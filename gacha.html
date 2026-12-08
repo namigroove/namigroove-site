@@ -222,6 +222,8 @@ footer a{color:var(--sea)}
 .h-hub{fill:var(--paper);stroke:var(--head);stroke-width:3}
 #handleG{transform-origin:50px 50px}
 .handle.auto #handleG{transition:transform .6s cubic-bezier(.3,.8,.4,1)}
+.snd{border:1px solid var(--line);background:var(--chip);border-radius:999px;width:34px;height:34px;font-size:15px;cursor:pointer;padding:0}
+.snd-row{display:flex;justify-content:flex-end}
 .stage-g .handle{margin-left:6px}
 @media (prefers-reduced-motion:reduce){.handle.auto #handleG{transition:none}}
 .capsule{width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,var(--sea) 50%,var(--chip) 50%);border:2px solid var(--ink);opacity:0;transform:translateY(-30px) scale(.6)}
@@ -287,6 +289,7 @@ header.top .logo{flex:none}
   </div>
 
   <section class="panel" aria-label="お題ガチャ">
+    <div class="snd-row"><button class="snd" type="button" id="sndBtn" aria-pressed="true" aria-label="音">🔊</button></div>
     <div class="stage-g">
       <button class="nami-btn" type="button" id="namiBtn" aria-label="ガチャを回す"><img class="nami" id="nami" src="img/namigroove-3d.webp" alt="" width="640" height="565"></button>
       <div class="capsule" id="capsule" aria-hidden="true"><i></i></div>
@@ -392,18 +395,31 @@ $("cards").addEventListener("click",e=>{
   if(e.target.closest(".lock")){locks.has(id)?locks.delete(id):locks.add(id);store.set("gachaLocks",[...locks]);render();return;}
   if(locks.has(id))return; spin(id);
 });
-function hop(){const n=$("nami");n.classList.remove("hop","acc");void n.offsetWidth;n.classList.add("hop","acc");}
+/* 音(ブラウザの中で鳴らすだけ。動画ガチャと同じ) */
+let snd=store.get("gachaSnd",1)!==0,ac=null;
+function tone(f,t0,dur,type,vol){
+  if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();}catch(e){return}
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+(t0||0);
+  o.type=type||"sine";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol||.18,t+.008);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+.02);
+}
+const sClick=()=>tone(1800,0,.03,"square",.05);
+const sDrop=()=>{tone(180,0,.18,"sine",.3);tone(120,.05,.2,"sine",.2);};
+function sndUi(){$("sndBtn").textContent=snd?"🔊":"🔇";$("sndBtn").setAttribute("aria-pressed",snd?"true":"false");}
+$("sndBtn").onclick=()=>{snd=!snd;store.set("gachaSnd",snd?1:0);sndUi();};
+sndUi();
+function hop(){sDrop();const n=$("nami");n.classList.remove("hop","acc");void n.offsetWidth;n.classList.add("hop","acc");}
 $("spin").onclick=()=>{spinHandle();hop();spin();};
 $("namiBtn").onclick=()=>{spinHandle();hop();spin();};
 /* ハンドル: ドラッグでぐるっと回すか、タップ */
 const H=$("handle"),HG=$("handleG");let ang=0,drag=null;
 function setAng(a){ang=a;HG.style.transform=`rotate(${a}deg)`;}
-function spinHandle(){H.classList.add("auto");setAng(ang+360);setTimeout(()=>H.classList.remove("auto"),620);}
+function spinHandle(){H.classList.add("auto");setAng(ang+360);setTimeout(()=>H.classList.remove("auto"),620);for(let i=0;i<6;i++)setTimeout(sClick,i*80);}
 const angAt=e=>{const r=H.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI;};
 H.addEventListener("pointerdown",e=>{H.setPointerCapture(e.pointerId);drag={a:angAt(e),sum:0,click:0,moved:false};});
 H.addEventListener("pointermove",e=>{if(!drag)return;const a=angAt(e);let d=a-drag.a;if(d>180)d-=360;if(d<-180)d+=360;drag.a=a;
   if(Math.abs(d)>0.5)drag.moved=true;if(d<=0&&drag.sum<=0&&!drag.moved)return;
-  drag.sum+=Math.max(0,d);setAng(ang+Math.max(0,d));drag.click+=Math.max(0,d);if(drag.click>30)drag.click=0;
+  drag.sum+=Math.max(0,d);setAng(ang+Math.max(0,d));drag.click+=Math.max(0,d);if(drag.click>30){drag.click=0;sClick();}
   if(drag.sum>=300){drag=null;hop();spin();}});
 const endDrag=()=>{if(!drag)return;const wasTap=!drag.moved||drag.sum<12;drag=null;if(wasTap){spinHandle();hop();spin();}};
 H.addEventListener("pointerup",endDrag);H.addEventListener("pointercancel",()=>{drag=null;});
