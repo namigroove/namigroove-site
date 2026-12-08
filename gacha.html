@@ -213,6 +213,17 @@ footer a{color:var(--sea)}
 /* お題ガチャ */
 .stage-g{display:flex;align-items:flex-end;justify-content:center;gap:10px;min-height:110px;margin-bottom:12px}
 .stage-g .nami{width:96px}
+.handle{width:96px;height:96px;border:0;background:none;padding:0;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;align-self:center}
+.handle:active{cursor:grabbing}
+.handle svg{display:block;width:100%;height:100%;overflow:visible}
+.h-ring{fill:var(--wash);stroke:var(--line);stroke-width:3}
+.h-bar{fill:var(--head)}
+.h-knob{fill:var(--coral)}
+.h-hub{fill:var(--paper);stroke:var(--head);stroke-width:3}
+#handleG{transform-origin:50px 50px}
+.handle.auto #handleG{transition:transform .6s cubic-bezier(.3,.8,.4,1)}
+.stage-g .handle{margin-left:6px}
+@media (prefers-reduced-motion:reduce){.handle.auto #handleG{transition:none}}
 .capsule{width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,var(--sea) 50%,var(--chip) 50%);border:2px solid var(--ink);opacity:0;transform:translateY(-30px) scale(.6)}
 .capsule.gold{background:linear-gradient(180deg,#e6b422 50%,#fff3c4 50%);border-color:#a07a10}
 .capsule.pop{animation:capPop .5s cubic-bezier(.3,1.6,.5,1) forwards}
@@ -279,6 +290,9 @@ header.top .logo{flex:none}
     <div class="stage-g">
       <button class="nami-btn" type="button" id="namiBtn" aria-label="ガチャを回す"><img class="nami" id="nami" src="img/namigroove-3d.webp" alt="" width="640" height="565"></button>
       <div class="capsule" id="capsule" aria-hidden="true"><i></i></div>
+      <button class="handle" type="button" id="handle" aria-label="ハンドルをまわしてガチャを回す">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" class="h-ring"/><g id="handleG"><rect x="44" y="12" width="12" height="76" rx="6" class="h-bar"/><circle cx="50" cy="18" r="9" class="h-knob"/></g><circle cx="50" cy="50" r="7" class="h-hub"/></svg>
+      </button>
     </div>
     <div class="row"><button class="go" type="button" id="spin"><span>ガチャを回す</span></button></div>
     <p class="note-s" id="rareMsg" hidden>✨ 金のカプセル!なみぐるのレアお題が入っています</p>
@@ -379,8 +393,22 @@ $("cards").addEventListener("click",e=>{
   if(locks.has(id))return; spin(id);
 });
 function hop(){const n=$("nami");n.classList.remove("hop","acc");void n.offsetWidth;n.classList.add("hop","acc");}
-$("spin").onclick=()=>{hop();spin();};
-$("namiBtn").onclick=()=>{hop();spin();};
+$("spin").onclick=()=>{spinHandle();hop();spin();};
+$("namiBtn").onclick=()=>{spinHandle();hop();spin();};
+/* ハンドル: ドラッグでぐるっと回すか、タップ */
+const H=$("handle"),HG=$("handleG");let ang=0,drag=null;
+function setAng(a){ang=a;HG.style.transform=`rotate(${a}deg)`;}
+function spinHandle(){H.classList.add("auto");setAng(ang+360);setTimeout(()=>H.classList.remove("auto"),620);}
+const angAt=e=>{const r=H.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI;};
+H.addEventListener("pointerdown",e=>{H.setPointerCapture(e.pointerId);drag={a:angAt(e),sum:0,click:0,moved:false};});
+H.addEventListener("pointermove",e=>{if(!drag)return;const a=angAt(e);let d=a-drag.a;if(d>180)d-=360;if(d<-180)d+=360;drag.a=a;
+  if(Math.abs(d)>0.5)drag.moved=true;if(d<=0&&drag.sum<=0&&!drag.moved)return;
+  drag.sum+=Math.max(0,d);setAng(ang+Math.max(0,d));drag.click+=Math.max(0,d);if(drag.click>30)drag.click=0;
+  if(drag.sum>=300){drag=null;hop();spin();}});
+const endDrag=()=>{if(!drag)return;const wasTap=!drag.moved||drag.sum<12;drag=null;if(wasTap){spinHandle();hop();spin();}};
+H.addEventListener("pointerup",endDrag);H.addEventListener("pointercancel",()=>{drag=null;});
+H.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();spinHandle();hop();spin();}});
+H.addEventListener("click",e=>{if(e.detail===0){spinHandle();hop();spin();}}); // キーボードからのクリック
 $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(text()+"\n#namigroovetools");toast("お題をコピーしました");}catch(e){}};
 $("metroBtn").addEventListener("click",()=>{if(cur.extra&&cur.extra.bpm)store.set("bpm",cur.extra.bpm);});
 /* 出すカード */
