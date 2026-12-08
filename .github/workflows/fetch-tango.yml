@@ -1,0 +1,36 @@
+name: 単語ガチャの辞書を取り込む
+
+# scripts/tango-source.txt のURLからCSVを取得し、data/tango-words.json に変換して公開します。
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/tango-source.txt", "scripts/build-tango.mjs"]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: 取得して変換
+        run: |
+          curl -fsSL --retry 3 -o /tmp/words.csv "$(head -n1 scripts/tango-source.txt)"
+          node scripts/build-tango.mjs /tmp/words.csv
+      - name: 変更があれば保存して公開
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet data/tango-words.json 2>/dev/null && [ -z "$(git status --porcelain data/tango-words.json)" ]; then echo "変更なし"; exit 0; fi
+          git config user.name "namigroove-bot"
+          git config user.email "namigroove-bot@users.noreply.github.com"
+          git add data/tango-words.json
+          git commit -m "単語ガチャの辞書を取り込む"
+          git push
+          gh workflow run build-site.yml --ref main
