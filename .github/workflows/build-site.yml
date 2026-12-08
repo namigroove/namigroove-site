@@ -2,9 +2,12 @@ name: サイト全体をビルド(静的ページ + Hugoの記事)
 
 # main に保存(Pages CMS での記事の公開を含む)されるたびに、サイト全体を組み立てて公開します。
 # 記事(Hugo)は blog/ フォルダ、静的ページはリポジトリ直下です。
+# main 向けのPRでも同じビルドと確認だけを走らせます(PRでは公開しません)。
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
     inputs:
@@ -13,7 +16,8 @@ on:
         default: "true"
 
 concurrency:
-  group: pages
+  # PRの確認が、mainの公開を途中で止めないように分ける
+  group: ${{ github.event_name == 'pull_request' && format('check-{0}', github.ref) || 'pages' }}
   cancel-in-progress: true
 
 permissions:
@@ -27,6 +31,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { path: site, fetch-depth: 0 }
+      - name: 作品一覧(data/works.json)を確認
+        run: python3 site/scripts/check_works.py
       - name: Hugo を入れる
         run: pip install --quiet hugo && hugo version
       - name: 記事をビルド
