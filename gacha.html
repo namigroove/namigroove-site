@@ -223,6 +223,16 @@ footer a{color:var(--sea)}
 #handleG{transform-origin:50px 50px}
 .handle.auto #handleG{transition:transform .6s cubic-bezier(.3,.8,.4,1)}
 .snd{border:1px solid var(--line);background:var(--chip);border-radius:999px;width:34px;height:34px;font-size:15px;cursor:pointer;padding:0}
+.stock-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.stock-h{font-family:var(--f-display);font-weight:400;font-size:20px;margin:0}
+.stock-n{font-size:13px;color:var(--ink-soft)}
+.stock{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.stock li{border:1px solid var(--line);border-radius:14px;background:var(--chip);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.stock .s-body{font-size:13px;line-height:1.6;word-break:break-word}
+.stock .s-body b{font-size:11px;color:var(--sea);font-weight:700;margin-right:4px}
+.stock .s-acts{display:flex;gap:6px;margin-top:auto}
+.stock .s-acts button{font:500 12px var(--f-body);padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer}
+.stock .empty{border-style:dashed;color:var(--ink-soft);font-size:13px;align-items:center;justify-content:center;min-height:56px;grid-column:1/-1}
 .snd-row{display:flex;justify-content:flex-end}
 .stage-g .handle{margin-left:6px}
 @media (prefers-reduced-motion:reduce){.handle.auto #handleG{transition:none}}
@@ -302,6 +312,7 @@ header.top .logo{flex:none}
     <ul class="cards-g" id="cards" aria-live="polite"></ul>
     <div class="row" style="margin-top:14px">
       <button class="btn" type="button" id="copyBtn">コピー</button>
+      <button class="btn" type="button" id="stockBtn">ストックに入れる</button>
       <a class="btn" id="postBtn" href="#" target="_blank" rel="noopener">Xにお題を投稿</a>
       <a class="btn" id="metroBtn" href="tuner.html#metronome">このBPMでメトロノーム ›</a>
     </div>
@@ -313,6 +324,12 @@ header.top .logo{flex:none}
       <p class="note-s" style="margin-top:16px">歌声に出すソフト(持っているソフトだけにできます)</p>
       <div class="row" id="engSeg"></div>
     </details>
+  </section>
+
+  <section class="panel" id="stockPanel" aria-label="お気に入りのお題">
+    <div class="stock-top"><h2 class="stock-h">お気に入りのお題</h2><span class="stock-n num" id="stockN">0/12</span></div>
+    <p class="note-s" style="margin:0 0 12px">気に入ったお題を、12個までストックできます(この端末のブラウザに保存)。</p>
+    <ul class="stock" id="stockList"></ul>
   </section>
 
   <section class="how">
@@ -436,6 +453,29 @@ const endDrag=()=>{if(!drag)return;const wasTap=!drag.moved||drag.sum<12;drag=nu
 H.addEventListener("pointerup",endDrag);H.addEventListener("pointercancel",()=>{drag=null;});
 H.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();spinHandle();hop();spin();}});
 H.addEventListener("click",e=>{if(e.detail===0){spinHandle();hop();spin();}}); // キーボードからのクリック
+/* お気に入りのお題(12個までストック) */
+const STOCK_MAX=12;let stock=store.get("gachaStock",[]);
+const saveStock=()=>store.set("gachaStock",stock);
+function stockHTML(){
+  $("stockN").textContent=`${stock.length}/${STOCK_MAX}`;
+  $("stockList").innerHTML=stock.length?stock.map((it,i)=>`<li data-i="${i}"><div class="s-body">${SLOTS.filter(s=>it.c[s.id]).map(s=>`<div><b>${esc(s.lb)}</b>${esc(it.c[s.id].v)}</div>`).join("")}</div><div class="s-acts"><button type="button" data-a="load">呼び出す</button><button type="button" data-a="copy">コピー</button><button type="button" data-a="del">消す</button></div></li>`).join(""):`<li class="empty">まだありません。気に入ったお題が出たら「ストックに入れる」を押してね</li>`;
+  $("stockBtn").disabled=false;
+}
+const sameSet=(a,b)=>SLOTS.every(s=>(a[s.id]&&a[s.id].v)===(b[s.id]&&b[s.id].v));
+$("stockBtn").onclick=()=>{
+  const c={};active().forEach(s=>{if(cur[s.id])c[s.id]={v:cur[s.id].v,e:cur[s.id].e,b:cur[s.id].b,bpm:cur[s.id].bpm};});
+  if(!Object.keys(c).length)return;
+  if(stock.some(it=>sameSet(it.c,c))){toast("もうストックしてあります");return;}
+  if(stock.length>=STOCK_MAX){toast("12個までです。いらないお題を消してね");$("stockPanel").scrollIntoView({behavior:"smooth",block:"center"});return;}
+  stock.unshift({c,t:Date.now()});saveStock();stockHTML();toast("ストックに入れました");
+};
+$("stockList").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const li=b.closest("li");const i=+li.dataset.i,it=stock[i];if(!it)return;
+  if(b.dataset.a==="del"){stock.splice(i,1);saveStock();stockHTML();return;}
+  if(b.dataset.a==="copy"){const t=SLOTS.filter(s=>it.c[s.id]).map(s=>`${s.lb}:${it.c[s.id].v}`).join("\n");navigator.clipboard.writeText(t+"\n#namigroovetools").then(()=>toast("お題をコピーしました")).catch(()=>{});return;}
+  if(b.dataset.a==="load"){Object.keys(it.c).forEach(k=>{cur[k]=Object.assign({},it.c[k]);});rareNow=false;store.set("gachaCur",cur);render(Object.keys(it.c));scrollTo({top:0,behavior:"smooth"});toast("お題を呼び出しました");}
+});
+stockHTML();
 $("copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(text()+"\n#namigroovetools");toast("お題をコピーしました");}catch(e){}};
 $("metroBtn").addEventListener("click",()=>{if(cur.extra&&cur.extra.bpm)store.set("bpm",cur.extra.bpm);});
 /* 出すカード */
