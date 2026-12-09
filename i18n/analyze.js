@@ -45,5 +45,5 @@ NamiI18n.add({
 "4拍目": "Beat 4",
 "小節ごとのコードです。マスを押すと、そこから再生します。": "Chords per bar. Press a cell to play from there.",
 "「くわしく」では、拍ごとの音の重なりからコードを推定して、小節ごとに並べます。4拍子の曲向けで、あくまで目安です。「小節の頭」で、小節の区切りの位置を直せます。": "“Detailed” estimates chords from the notes sounding on each beat and lines them up bar by bar. It is meant for songs in 4/4 and is only a rough guide. Use “Bar start” to correct where the bars begin.",
-
+"解析のしかた": "How the analysis works"
 });

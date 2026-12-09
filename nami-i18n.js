@@ -56,7 +56,7 @@ const EN={
   "コード表":"Chord chart","すべて":"All","新曲":"New release","や":" or ",
   "更新履歴":"Changelog","#namigroovetools を作った理由":"Why I made #namigroovetools",
   "無料の音楽ツール集(チューナー・ピアノ・コード表ほか) – なみぐる！":"Free Music Tools (Tuner, Piano, Chord Chart & more) – namigroove!",
-  "閉じる":"Close","もっと見る":"Show more","よくある質問":"FAQ"
+  "閉じる":"Close","もっと見る":"Show more","よくある質問":"FAQ","終わったら音を鳴らす":"Play a sound when finished"
 };
 /* 正規表現ルール(数字や固有名が入る文) */
 const RX=[
@@ -67,7 +67,10 @@ const RX=[
   [/^(\d+)番目$/,m=>"No. "+m[1]],
   [/^(.+)をお気に入りに追加$/,m=>"Add "+tr(m[1])+" to favorites"],
   [/^(.+)をお気に入りから外す$/,m=>"Remove "+tr(m[1])+" from favorites"],
-  [/^もっと見る\(ほか(\d+)件\)$/,m=>"Show more ("+m[1]+" more)"]
+  [/^もっと見る\(ほか(\d+)件\)$/,m=>"Show more ("+m[1]+" more)"],
+  [/^押さえ方 (.+)$/,m=>"Fingering "+m[1]],
+  [/^(\d+)フレット$/,m=>"Fret "+m[1]],
+  [/^構成音 (.+)$/,m=>"Chord tones "+m[1]]
 ];
 function look(t){ if(EN[t])return EN[t]; for(const[r,f]of RX){const m=t.match(r);if(m)return f(m);} return null; }
 const SKIP=/^(SCRIPT|STYLE|NOSCRIPT|CODE|PRE|KBD|TEXTAREA|SVG|CANVAS)$/;
@@ -76,7 +79,7 @@ const ATTR=["title","placeholder","aria-label","alt"];
 const TRANS=/\.translate\.goog$/.test(location.hostname);
 /* /en/tools/… の独立した英語ページ: 言語は英語に固定し、辞書で動的な文も訳す */
 const STATIC_EN=document.documentElement.hasAttribute("data-static-en");
-const DICT_PAGES=["tools","about","analyze","bpmms","brass","ear","fingering","rhythm","mora","tuner"];
+const DICT_PAGES=["tools","about","analyze","bpmms","brass","ear","fingering","rhythm","mora","tuner","chords","scales","audio2mp3","gifmaker","imgconv","vidcompress","piano","drums","jam","tabmaker","imgfx"];
 const PAGE=(()=>{const seg=location.pathname.replace(/\.html$/,"").split("/").filter(Boolean);const last=seg[seg.length-1]||"";
   if(!last||last==="namigroove-site")return "index"; return last;})();
 const IS_GH=/github\.io$/.test(location.hostname);
@@ -172,11 +175,14 @@ function gtOn(){
 }
 function gtOff(){ gCookie(false); location.reload(); }
 let loaded=false;
+const MUSIC=["chords","jam","piano","drums","scales","tabmaker","imgfx"];   // i18n/_music.js(コード進行名など)も読む
 function loadDict(cb){
   if(loaded||MODE!=="dict"){cb();return;} loaded=true;
-  const el=document.createElement("script");
-  el.src=(IS_GH?location.origin+location.pathname.replace(/[^\/]*$/,""):"https://namigroove.github.io/namigroove-site/")+"i18n/"+PAGE+".js?v=2";
-  el.onload=el.onerror=()=>cb();document.head.appendChild(el);
+  const base=IS_GH?location.origin+location.pathname.replace(/[^\/]*$/,""):"https://namigroove.github.io/namigroove-site/";
+  const files=[PAGE].concat(MUSIC.includes(PAGE)?["_music"]:[]);
+  let n=files.length;
+  files.forEach(f=>{const el=document.createElement("script");el.src=base+"i18n/"+f+".js?v=3";
+    el.onload=el.onerror=()=>{if(--n===0)cb()};document.head.appendChild(el);});
 }
 function set(l,push){
   if(l===LANG)return;LANG=l;
