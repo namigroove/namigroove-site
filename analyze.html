@@ -266,6 +266,7 @@ footer a{color:var(--sea)}
 .mix span{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
 .mix span b{font-family:var(--f-mono);color:var(--coral);margin-right:4px}
 .mix-cap{text-align:center}
+.faq{margin:18px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.8}.faq h2{font-size:15px;color:var(--ink);margin:0 0 8px}.faq details{border-bottom:1px solid var(--line,#d6def0);padding:6px 0}.faq summary{cursor:pointer;color:var(--ink)}.faq details p{margin:4px 0 2px}
 </style>
 <!-- アクセス解析(旧WordPressのSite Kitと同じタグ) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZKLX0PTPC"></script>
@@ -280,6 +281,7 @@ header.top .logo{flex:none}
 @media (max-width:340px){header.top .logo img{height:20px}header.top nav.main{gap:7px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"キー&BPM判定(音源からテンポ・キーを解析)","url":"https://www.namigroove.com/tools/analyze/","description":"音源ファイルから曲のBPM(テンポ)とキーを判定する無料ツール。DJ向けのカメロット表記、つながるキーの提案、クリックを重ねて確認できるプレビューつき。ファイルはブラウザの中だけで解析し、送信しません。","applicationCategory":"MultimediaApplication","applicationSubCategory":"音楽ツール","operatingSystem":"Windows, macOS, iOS, Android(Webブラウザ)","browserRequirements":"JavaScriptが有効なブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"featureList":["BPM判定","キー判定","カメロット表記","クリックを重ねた確認再生","ファイルは端末内で解析"],"author":{"@type":"Person","name":"なみぐる","alternateName":"namigroove","url":"https://www.namigroove.com/"},"image":"https://namigroove.github.io/namigroove-site/img/ogp-tools-2.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"なみぐる！","item":"https://www.namigroove.com/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://www.namigroove.com/tools/"},{"@type":"ListItem","position":3,"name":"キー&BPM判定(音源からテンポ・キーを解析)","item":"https://www.namigroove.com/tools/analyze/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"曲のBPMとキーを調べるには?","acceptedAnswer":{"@type":"Answer","text":"音源ファイルを選ぶかドロップすると、ブラウザの中で解析して、BPMとキー(DJ向けのカメロット表記つき)を表示します。ファイルはどこにも送信されません。"}},{"@type":"Question","name":"BPMが半分や倍で出ることがあります。","acceptedAnswer":{"@type":"Answer","text":"ハーフタイムや倍のテンポで出ることがあるので、候補ボタンで切り替えてください。ドラムがはっきりした曲ほど正確です。"}},{"@type":"Question","name":"カメロットとは何ですか?","acceptedAnswer":{"@type":"Answer","text":"DJでよく使うキーの番号です。同じ番号、となりの番号(±1)、同じ番号のA/Bはきれいにつながります。"}}]}</script>
 </head>
 <body>
 
@@ -371,6 +373,13 @@ header.top .logo{flex:none}
       <li>「くわしく」では、拍ごとの音の重なりからコードを推定して、小節ごとに並べます。4拍子の曲向けで、あくまで目安です。「小節の頭」で、小節の区切りの位置を直せます。</li>
       <li>BPMからディレイやリバーブの時間を出すなら <a href="bpmms.html">BPMmsCalculator</a>、キーのスケールを鍵盤で確かめるなら <a href="piano.html">ピアノ</a> もどうぞ。</li>
     </ul>
+  </section>
+
+  <section class="faq">
+    <h2>よくある質問</h2>
+    <details><summary>曲のBPMとキーを調べるには?</summary><p>音源ファイルを選ぶかドロップすると、ブラウザの中で解析して、BPMとキー(DJ向けのカメロット表記つき)を表示します。ファイルはどこにも送信されません。</p></details>
+    <details><summary>BPMが半分や倍で出ることがあります。</summary><p>ハーフタイムや倍のテンポで出ることがあるので、候補ボタンで切り替えてください。ドラムがはっきりした曲ほど正確です。</p></details>
+    <details><summary>カメロットとは何ですか?</summary><p>DJでよく使うキーの番号です。同じ番号、となりの番号(±1)、同じ番号のA/Bはきれいにつながります。</p></details>
   </section>
 </main>
 

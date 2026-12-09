@@ -300,6 +300,7 @@ footer a{color:var(--sea)}
 .midi-st{font-size:12px;color:var(--ink-soft)}
 .eb-link{color:inherit;text-decoration:none;border-bottom:1px dashed currentColor}
 .eb-link:hover{border-bottom-style:solid}
+.faq{margin:18px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.8}.faq h2{font-size:15px;color:var(--ink);margin:0 0 8px}.faq details{border-bottom:1px solid var(--line,#d6def0);padding:6px 0}.faq summary{cursor:pointer;color:var(--ink)}.faq details p{margin:4px 0 2px}
 </style>
 <!-- アクセス解析(旧WordPressのSite Kitと同じタグ) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZKLX0PTPC"></script>
@@ -314,6 +315,7 @@ header.top .logo{flex:none}
 @media (max-width:340px){header.top .logo img{height:20px}header.top nav.main{gap:7px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"オンラインピアノ(コード名表示・おしゃれコード進行・MIDI書き出し)","url":"https://www.namigroove.com/tools/piano/","description":"ブラウザで弾ける無料のピアノ。和音のコード名表示、M9・m11などのおしゃれコードの順引き、ネオソウル・ジャズ・ボサノバ・アニソンなどのコード進行集(MIDI書き出し・共有リンク対応)、22の音色、サンプラー、録音、MIDIキーボード対応。","applicationCategory":"MultimediaApplication","applicationSubCategory":"音楽ツール","operatingSystem":"Windows, macOS, iOS, Android(Webブラウザ)","browserRequirements":"JavaScriptが有効なブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"featureList":["和音のコード名表示","コードの順引き(構成音・転回形)","コード進行集とMIDI書き出し","22の音色とサンプラー","演奏の録音(MP3・WAV)","MIDIキーボード・ピッチベンド対応"],"author":{"@type":"Person","name":"なみぐる","alternateName":"namigroove","url":"https://www.namigroove.com/"},"image":"https://namigroove.github.io/namigroove-site/img/ogp-tools-2.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"なみぐる！","item":"https://www.namigroove.com/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://www.namigroove.com/tools/"},{"@type":"ListItem","position":3,"name":"オンラインピアノ(コード名表示・おしゃれコード進行・MIDI書き出し)","item":"https://www.namigroove.com/tools/piano/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ブラウザで弾けるピアノはありますか?","acceptedAnswer":{"@type":"Answer","text":"このページのピアノは、ブラウザで弾けます。スマホでは複数の指で和音も弾けます。22の音色と、MIDIキーボードに対応しています。"}},{"@type":"Question","name":"コード名や押さえる鍵盤を調べられますか?","acceptedAnswer":{"@type":"Answer","text":"「コードを調べる」で、コード名を選ぶと、鍵盤に押さえる場所を出して鳴らします。ネオソウル・ジャズ・ボサノバなどのコード進行集もあります。"}},{"@type":"Question","name":"演奏を録音して保存できますか?","acceptedAnswer":{"@type":"Answer","text":"できます。演奏をMP3かWAVで保存できて、弾いた鍵盤はMIDIファイルでも保存できます。録音はこの端末の中だけで処理します。"}}]}</script>
 </head>
 <body>
 
@@ -546,6 +548,13 @@ header.top .logo{flex:none}
       <li>iPhoneで音が出ないときは、本体のマナーモードを解除してみてください。</li>
       <li>チューニングには <a href="tuner.html">チューナー&amp;メトロノーム</a>、リズムには <a href="drums.html">ドラムパッド</a> もどうぞ。</li>
     </ul>
+  </section>
+
+  <section class="faq">
+    <h2>よくある質問</h2>
+    <details><summary>ブラウザで弾けるピアノはありますか?</summary><p>このページのピアノは、ブラウザで弾けます。スマホでは複数の指で和音も弾けます。22の音色と、MIDIキーボードに対応しています。</p></details>
+    <details><summary>コード名や押さえる鍵盤を調べられますか?</summary><p>「コードを調べる」で、コード名を選ぶと、鍵盤に押さえる場所を出して鳴らします。ネオソウル・ジャズ・ボサノバなどのコード進行集もあります。</p></details>
+    <details><summary>演奏を録音して保存できますか?</summary><p>できます。演奏をMP3かWAVで保存できて、弾いた鍵盤はMIDIファイルでも保存できます。録音はこの端末の中だけで処理します。</p></details>
   </section>
 </main>
 

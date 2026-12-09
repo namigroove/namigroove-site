@@ -234,6 +234,7 @@ footer a{color:var(--sea)}
 .ea-opts button:disabled{cursor:default}
 .ea-score{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;font-size:13px;color:var(--ink-soft);margin-top:14px}
 .ea-score b{font:500 18px var(--f-mono);color:var(--ink);margin:0 2px}
+.faq{margin:18px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.8}.faq h2{font-size:15px;color:var(--ink);margin:0 0 8px}.faq details{border-bottom:1px solid var(--line,#d6def0);padding:6px 0}.faq summary{cursor:pointer;color:var(--ink)}.faq details p{margin:4px 0 2px}
 </style>
 <!-- アクセス解析(旧WordPressのSite Kitと同じタグ) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZKLX0PTPC"></script>
@@ -283,6 +284,7 @@ header.top .logo{flex:none}
 @media (max-width:340px){header.top .logo img{height:20px}header.top nav.main{gap:7px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"リズムトレ","url":"https://www.namigroove.com/tools/rhythm/","description":"メトロノームに合わせて16拍タップして、リズムのズレを測る無料のリズムトレ。平均ズレ(ms)、走りがち・モタりがちのクセ診断、散布図、スコアと称号。結果は画像でシェアできます。","applicationCategory":"EducationalApplication","applicationSubCategory":"音楽ツール","operatingSystem":"Windows, macOS, iOS, Android(Webブラウザ)","browserRequirements":"JavaScriptが有効なブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@id":"https://www.namigroove.com/#artist"},"isPartOf":{"@type":"CollectionPage","name":"なみぐる！のツール","url":"https://www.namigroove.com/tools/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"なみぐる！","item":"https://www.namigroove.com/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://www.namigroove.com/tools/"},{"@type":"ListItem","position":3,"name":"リズムトレ","item":"https://www.namigroove.com/tools/rhythm/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"リズムトレとは何ですか?","acceptedAnswer":{"@type":"Answer","text":"メトロノームに合わせてタップして、リズムのズレを測るトレーニングです。平均ズレ(ms)と、走りがち・モタりがちのクセがわかります。"}},{"@type":"Question","name":"判定の基準は?","acceptedAnswer":{"@type":"Answer","text":"1打ごとに、PERFECT(±15ms以内)・GREAT(±40ms以内)・GOOD(±80ms以内)・MISSで判定します。"}},{"@type":"Question","name":"Bluetoothイヤホンだとズレますか?","acceptedAnswer":{"@type":"Answer","text":"音が遅れて届くことがあるので、「自動で測る」で端末の遅れを補正できます。補正値はこの端末に保存されます。"}}]}</script>
 </head>
 <body>
 
@@ -345,6 +347,13 @@ header.top .logo{flex:none}
       <li>Bluetoothイヤホンなどは音が遅れて届くので、「自動で測る」で端末の遅れを補正できます(クリックに合わせて8回タップ)。補正値はこの端末に保存されます。</li>
       <li>リズムの練習は <a href="tuner.html">メトロノーム</a>、ドラムで合わせるなら <a href="drums.html">ドラムパッド</a> もどうぞ。</li>
     </ul>
+  </section>
+
+  <section class="faq">
+    <h2>よくある質問</h2>
+    <details><summary>リズムトレとは何ですか?</summary><p>メトロノームに合わせてタップして、リズムのズレを測るトレーニングです。平均ズレ(ms)と、走りがち・モタりがちのクセがわかります。</p></details>
+    <details><summary>判定の基準は?</summary><p>1打ごとに、PERFECT(±15ms以内)・GREAT(±40ms以内)・GOOD(±80ms以内)・MISSで判定します。</p></details>
+    <details><summary>Bluetoothイヤホンだとズレますか?</summary><p>音が遅れて届くことがあるので、「自動で測る」で端末の遅れを補正できます。補正値はこの端末に保存されます。</p></details>
   </section>
 </main>
 
