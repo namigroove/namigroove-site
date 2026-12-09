@@ -56,7 +56,7 @@ const EN={
   "コード表":"Chord chart","すべて":"All","新曲":"New release","や":" or ",
   "更新履歴":"Changelog","#namigroovetools を作った理由":"Why I made #namigroovetools",
   "無料の音楽ツール集(チューナー・ピアノ・コード表ほか) – なみぐる！":"Free Music Tools (Tuner, Piano, Chord Chart & more) – namigroove!",
-  "閉じる":"Close","もっと見る":"Show more"
+  "閉じる":"Close","もっと見る":"Show more","よくある質問":"FAQ"
 };
 /* 正規表現ルール(数字や固有名が入る文) */
 const RX=[
@@ -74,16 +74,19 @@ const SKIP=/^(SCRIPT|STYLE|NOSCRIPT|CODE|PRE|KBD|TEXTAREA|SVG|CANVAS)$/;
 const ATTR=["title","placeholder","aria-label","alt"];
 /* ページごとの方式: 辞書(安定したページ) / Google翻訳(更新の多いページ・WP記事) */
 const TRANS=/\.translate\.goog$/.test(location.hostname);
+/* /en/tools/… の独立した英語ページ: 言語は英語に固定し、辞書で動的な文も訳す */
+const STATIC_EN=document.documentElement.hasAttribute("data-static-en");
 const DICT_PAGES=["tools","about","analyze","bpmms","brass","ear","fingering","rhythm","mora","tuner"];
 const PAGE=(()=>{const seg=location.pathname.replace(/\.html$/,"").split("/").filter(Boolean);const last=seg[seg.length-1]||"";
   if(!last||last==="namigroove-site")return "index"; return last;})();
 const IS_GH=/github\.io$/.test(location.hostname);
-const MODE=(!TRANS&&DICT_PAGES.includes(PAGE)&&(IS_GH||/^\/(tools\/.*)?$/.test(location.pathname)||location.pathname==="/"))?"dict":"google";
+const MODE=(!TRANS&&DICT_PAGES.includes(PAGE)&&(IS_GH||/^\/(en\/)?(tools\/.*)?$/.test(location.pathname)||location.pathname==="/"))?"dict":"google";
 const q=new URLSearchParams(location.search);
 let LANG=q.get("lang")||"";
 if(LANG!=="en"&&LANG!=="ja"){try{LANG=localStorage.getItem("nami-lang")||"ja"}catch(e){LANG="ja"}}
 if(LANG!=="en")LANG="ja";
 if(TRANS)LANG="ja";
+if(STATIC_EN){LANG="en";try{localStorage.setItem("nami-lang","en")}catch(e){}}
 
 const tr=s=>LANG==="en"?(look(s)||s):s;
 
@@ -138,7 +141,8 @@ new MutationObserver(()=>{ if(busy||LANG!=="en"||MODE!=="dict")return; clearTime
 /* 内部リンクに ?lang=en を引き継ぐ(英語時のみ。日本語時は除去) */
 function links(){
   document.querySelectorAll("a[href]").forEach(a=>{
-    if(a.matches("[data-lang]"))return;
+    if(a.matches("[data-lang],[data-en],#toEN"))return;
+    if(STATIC_EN&&/^\/en\//.test(a.getAttribute("href")||""))return;
     let u;try{u=new URL(a.getAttribute("href"),location.href)}catch(e){return}
     if(!/^https?:$/.test(u.protocol)||!/(namigroove\.com|github\.io)$/.test(u.hostname))return;
     if(u.pathname===location.pathname&&u.hash&&!u.search&&u.href.split("#")[0]===location.href.split("#")[0])return;
@@ -171,7 +175,7 @@ let loaded=false;
 function loadDict(cb){
   if(loaded||MODE!=="dict"){cb();return;} loaded=true;
   const el=document.createElement("script");
-  el.src=(IS_GH?location.origin+location.pathname.replace(/[^\/]*$/,""):"https://namigroove.github.io/namigroove-site/")+"i18n/"+PAGE+".js?v=1";
+  el.src=(IS_GH?location.origin+location.pathname.replace(/[^\/]*$/,""):"https://namigroove.github.io/namigroove-site/")+"i18n/"+PAGE+".js?v=2";
   el.onload=el.onerror=()=>cb();document.head.appendChild(el);
 }
 function set(l,push){
@@ -185,6 +189,7 @@ function set(l,push){
 /* 切替ボタン: <a data-lang href="?lang=en">EN</a> 。JS無効でもリンクとして動く */
 function gHost(){return location.hostname.replace(/\.translate\.goog$/,"").replace(/--/g,"\u0000").replace(/-/g,".").replace(/\u0000/g,"-");}
 function sync(){
+  if(STATIC_EN)return;
   document.querySelectorAll("a[data-lang]").forEach(a=>{
     if(MODE==="google"&&TRANS){
       a.removeAttribute("data-to");
@@ -201,11 +206,17 @@ function sync(){
 }
 document.addEventListener("click",e=>{
   const a=e.target.closest&&e.target.closest("a[data-lang]");
-  if(a&&!TRANS){e.preventDefault();set(a.dataset.to||(LANG==="en"?"ja":"en"));}
+  if(a&&!TRANS&&!STATIC_EN){e.preventDefault();set(a.dataset.to||(LANG==="en"?"ja":"en"));}
 });
 window.tr=tr;
 window.NamiI18n={tr,apply,add:d=>Object.assign(EN,d),get lang(){return LANG},set};
 window.addEventListener("DOMContentLoaded",()=>{sync();
+  /* 日本語ページの EN ボタンは英語の独立ページへのリンク(data-en)。英語を選んで来た人はそちらへ移す */
+  const en=document.querySelector("a[data-en]");
+  if(en&&!STATIC_EN&&!TRANS){
+    en.addEventListener("click",()=>{try{localStorage.setItem("nami-lang","en")}catch(e){}});
+    if(LANG==="en"&&!q.get("lang")){location.replace(en.href);return;}
+  }
   if(LANG==="en"){ if(MODE==="dict")loadDict(()=>apply()); else {gtOn();links();names();} }
   if(TRANS){LANG="en";names();LANG="ja";}});
 })();

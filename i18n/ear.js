@@ -29,5 +29,14 @@ NamiI18n.add({
 "、鍵盤で確かめるなら": "; to check on a keyboard, use the ",
 "問題": "Question",
 "レベル": "Level",
-"答え": "Answer"
+"答え": "Answer",
+"耳トレ(コード・音程当てクイズ/おしゃれコードの聞き分け) – なみぐる！": "Ear Training (Chord & Interval Quiz, Spot Stylish Chords) – namigroove!",
+"鳴った和音や音程を当てる無料の耳トレ。メジャー・マイナー・セブンスの基本から、M9・m11・13・7(♯9)などのおしゃれコードの聞き分け、上行・下行・同時の音程当てまで。正答率と連続正解の記録つき。": "A free ear-training quiz where you identify the chord or interval you hear. From basic major, minor and seventh chords to stylish tension chords like M9, m11, 13 and 7(♯9), plus ascending, descending and simultaneous intervals. Tracks your accuracy and streak.",
+"耳トレでは何ができますか?": "What can I do in Ear Training?",
+"鳴った和音や音程を当てるクイズです。コード当てと、上がる・下がる・同時の音程当てを選べます。": "It's a quiz where you identify the chord or interval you hear. Choose chord quizzes, or interval quizzes with ascending, descending or simultaneous notes.",
+"おしゃれなコードの聞き分けもできますか?": "Can I practice telling stylish chords apart?",
+"できます。「おしゃれ」では、M9・m11・13・7(♯9)などのテンションコードの聞き分けに挑戦できます。基本はメジャー・マイナー・セブンス系です。": "Yes. “Stylish” mode challenges you to tell tension chords such as M9, m11, 13 and 7(♯9) apart. The basic set covers major, minor and seventh chords.",
+"結果は残せますか?": "Are my results saved?",
+"正答率と連続正解の記録が残ります。「結果を画像でシェア」で、正答率と直近20問の○×を画像にして投稿できます。": "Your accuracy and best streak are saved. “Share result as image” turns your accuracy and the ○× of your last 20 questions into an image you can post.",
+
 });

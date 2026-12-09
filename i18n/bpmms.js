@@ -58,5 +58,16 @@ NamiI18n.add({
 "よく使うテンポ": "Favorite tempos",
 "削除": "Delete",
 "今のBPMをよく使うテンポに登録": "Save the current BPM as a favorite tempo",
-"単位": "Unit"
+"単位": "Unit",
+"BPM→ms ディレイタイム計算機(BPMmsCalculator) – なみぐる！": "BPM to ms Delay Time Calculator (BPMmsCalculator) – namigroove!",
+"BPMからディレイタイム(付点・3連も)とリバーブのプリディレイ・ディケイをミリ秒で計算する無料ツール。1拍・半拍・付点8分をワンタップでコピー。おすすめの設定も紹介。": "A free tool that converts BPM into delay times in milliseconds (including dotted and triplet values), plus reverb pre-delay and decay. Copy 1 beat, half beat or dotted 8th in one tap, with suggested settings.",
+"BPMからディレイタイムをミリ秒で出すには?": "How do I get a delay time in milliseconds from BPM?",
+"BPMを入れると、1拍・半拍・付点8分・3連などのディレイタイムをミリ秒で表示します。ワンタップでコピーできます。": "Enter the BPM and it shows delay times for a beat, half beat, dotted 8th, triplets and more, in milliseconds. Copy any value in one tap.",
+"付点8分のディレイとは?": "What is a dotted-eighth delay?",
+"1拍の4分の3の長さのディレイです。ギターやシンセのフレーズに混ぜると、16分の細かい刻みが生まれる定番の設定です。": "It is a delay set to three quarters of a beat. Mixed into a guitar or synth phrase, it creates a fine 16th-note pattern — a classic setting.",
+"リバーブのプリディレイやディケイも計算できますか?": "Can it also calculate reverb pre-delay and decay?",
+"できます。プリディレイとディケイもミリ秒で出ます。プリディレイは10〜30msくらいあけると、原音の輪郭がはっきりします。": "Yes. Pre-delay and decay are shown in milliseconds too. Leaving about 10–30 ms of pre-delay keeps the outline of the dry sound clear.",
+"残響の長さ": "Reverb length",
+"通常": "Normal",
+
 });

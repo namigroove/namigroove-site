@@ -40,5 +40,14 @@ NamiI18n.add({
 "オーボエ(コンセルヴァトワール式)とファゴット(ドイツ式)も同じガイドを参考にしています。ファゴットはB♭1〜B♭4を載せていて、半分ふさぐ運指(¼・½・¾)は図で薄く表示します。ファゴットは楽器や流派で運指の違いが大きいので、自分の楽器と先生の指示を優先してください。": "Oboe (conservatoire system) and bassoon (German system) are based on the same guide. Bassoon covers B♭1–B♭4, and half-hole fingerings (¼, ½, ¾) are shown faintly in the diagram. Bassoon fingerings differ a lot between instruments and schools, so go with your own instrument and your teacher's instructions.",
 "リコーダーはジャーマン式とバロック式を選べます(F・F♯・G♯の運指が違います)。「サミング」は裏の親指穴を少しだけあける吹き方です。ソプラノは楽譜より1オクターブ高い音が鳴ります。": "For recorder you can choose German or Baroque fingering (F, F♯ and G♯ differ). \"Thumbing\" means opening the back thumb hole just a little. Soprano sounds an octave higher than written.",
 "キーの名前": "Key name",
-"G4の運指": "Fingering for G4"
+"G4の運指": "Fingering for G4",
+"サックス・クラリネット・フルート・リコーダー・オーボエ・ファゴット運指表 – なみぐる！": "Woodwind Fingering Chart: Sax, Clarinet, Flute, Recorder, Oboe, Bassoon – namigroove!",
+"サックス・クラリネット・フルート・リコーダー・オーボエ・ファゴットの運指を図で見られる無料の木管楽器運指表。実音表示、替え指、フラジオ・アルティッシモの代表例、試聴つき。": "A free woodwind fingering chart with diagrams for saxophone, clarinet, flute, recorder, oboe and bassoon. Shows sounding pitch, alternate fingerings, typical altissimo examples, and lets you listen to each note.",
+"どの木管楽器の運指表がありますか?": "Which woodwind instruments are covered?",
+"サックス、クラリネット、フルート、リコーダー、オーボエ、ファゴットに対応しています。": "Saxophone, clarinet, flute, recorder, oboe and bassoon.",
+"実音と楽譜の音名は何が違いますか?": "What's the difference between sounding pitch and written note names?",
+"大きく出ている音名は実音(ピアノと同じ高さ)で、小さく出ているのが、その楽器の楽譜での音名(記譜音)です。楽器を切り替えると対応が変わります。": "The large note name is the sounding pitch (the same as on a piano); the small one is the note as written in that instrument's score. The pairing changes when you switch instruments.",
+"替え指やフラジオも載っていますか?": "Does it include alternate fingerings and altissimo?",
+"替え指のほか、フラジオ・アルティッシモの代表例も載っています。音を聴いて確かめることもできます。": "Yes — besides alternate fingerings, it lists typical altissimo examples. You can also listen to check the note.",
+
 });

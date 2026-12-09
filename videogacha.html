@@ -670,7 +670,7 @@ Promise.all(["vid","off"].map(m=>fetch(MS[m].file,{cache:"no-cache"}).then(r=>r.
 <script>/* ページのシェアボタン */
 (()=>{const b=document.getElementById("shareBtn");if(!b)return;b.addEventListener("click",async()=>{const url="https://www.namigroove.com/works/gacha/";try{if(navigator.share){await navigator.share({title:document.title,url});return;}await navigator.clipboard.writeText(url);const d=document.createElement("div");d.className="ng-toast show";d.textContent="リンクをコピーしました";document.body.appendChild(d);setTimeout(()=>d.remove(),1800);}catch(e){}});})();
 </script>
-<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=6"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=7"></script>
 <script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
 </body>
 </html>

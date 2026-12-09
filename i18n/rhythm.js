@@ -36,5 +36,16 @@ NamiI18n.add({
 "クォンタイズ人間":"Human Quantizer","ジャストの達人":"Master of the Beat","グルーヴィー":"Groovy","もうひと息":"Almost There","修行中":"In Training",
 "かなり突っ込み型(走りがち)":"Strong rusher (ahead of the beat)","やや突っ込み気味(走りがち)":"Slight rusher (ahead of the beat)",
 "どっしりレイドバック型(モタりがち)":"Laid-back (behind the beat)","やや後ノリ気味(モタりがち)":"Slightly behind the beat",
-"ジャスト寄り(クセ少なめ)":"Close to the beat (little bias)","タップが取れませんでした":"No taps were detected"
+"ジャスト寄り(クセ少なめ)":"Close to the beat (little bias)","タップが取れませんでした":"No taps were detected",
+"メトロノームに合わせて16拍タップして、リズムのズレを測る無料のリズムトレ。平均ズレ(ms)、走りがち・モタりがちのクセ診断、散布図、スコアと称号。結果は画像でシェアできます。": "A free rhythm trainer: tap 16 beats along with a metronome and measure how far off your timing is. Shows your average offset (ms), a rushing-or-dragging diagnosis, a scatter plot, and a score with a title. Share the result as an image.",
+"リズムトレとは何ですか?": "What is Rhythm Training?",
+"メトロノームに合わせてタップして、リズムのズレを測るトレーニングです。平均ズレ(ms)と、走りがち・モタりがちのクセがわかります。": "A training tool where you tap along with the metronome to measure how far off your timing is. It shows your average offset (ms) and whether you tend to rush or drag.",
+"BPMを選んで「スタート」。1小節ぶんのカウントイン(数字が大きく出て、音もちがいます)のあと、4小節ぶんをクリックに合わせてタップします。拍子は2〜7拍子から選べます(4拍子なら16回)。ボタンでも、スペースキーでもOK。": "Pick a BPM and press “Start”. After a one-bar count-in (big numbers and a different sound), tap along with the click for four bars. Choose 2 to 7 beats per bar (16 taps in 4/4). You can tap the button or press the space bar.",
+"判定の基準は?": "How are taps judged?",
+"1打ごとに、PERFECT(±15ms以内)・GREAT(±40ms以内)・GOOD(±80ms以内)・MISSで判定します。": "Each tap is judged as PERFECT (within ±15 ms), GREAT (within ±40 ms), GOOD (within ±80 ms) or MISS.",
+"結果は、平均ズレ(ズレの大きさの平均)と、早め・遅めの偏り(クセ)、全タップの散布図、100点満点のスコアと称号で出ます。散布図は左が早い・右が遅いです。": "Results show your average offset (the mean size of your timing error), your tendency to be early or late, a scatter plot of every tap, and a score out of 100 with a title. On the scatter plot, left means early and right means late.",
+"Bluetoothイヤホンだとズレますか?": "Will Bluetooth earphones throw my timing off?",
+"音が遅れて届くことがあるので、「自動で測る」で端末の遅れを補正できます。補正値はこの端末に保存されます。": "Sound can arrive late, so use “Measure automatically” to compensate for your device's latency. The correction value is saved on this device.",
+"、ドラムで合わせるなら": ", and to play along with drums, try the ",
+"点": "pts"
 });

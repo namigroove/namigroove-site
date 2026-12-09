@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BPM→ms ディレイタイム計算機(BPMmsCalculator) – なみぐる！</title>
+<link rel="alternate" hreflang="ja" href="https://www.namigroove.com/tools/bpmms/">
+<link rel="alternate" hreflang="en" href="https://www.namigroove.com/en/tools/bpmms/">
+<link rel="alternate" hreflang="x-default" href="https://www.namigroove.com/tools/bpmms/">
 <link rel="canonical" href="https://www.namigroove.com/tools/bpmms/">
 <meta name="description" content="BPMからディレイタイム(付点・3連も)とリバーブのプリディレイ・ディケイをミリ秒で計算する無料ツール。1拍・半拍・付点8分をワンタップでコピー。おすすめの設定も紹介。">
 <meta property="og:title" content="BPM→ms ディレイタイム計算機(BPMmsCalculator) – なみぐる！">
@@ -244,7 +247,7 @@ header.top .logo{flex:none}
       <a href="index.html#notes"><span class="mochi" translate="no">₺ƾらせ</span></a>
       <a href="index.html#links" class="opt">リンク</a>
       <a href="index.html#contact">依頼</a>
-      <a href="?lang=en" class="lang" id="toEN" data-lang translate="no">EN</a>
+      <a href="/en/tools/bpmms/" class="lang" id="toEN" data-en lang="en" hreflang="en" translate="no" title="Switch to English">EN</a>
     </nav>
   </div>
 </header>
@@ -451,7 +454,7 @@ document.addEventListener("click",e=>{for(const [sel,name] of T){const el=e.targ
 if("serviceWorker" in navigator&&!/translate\.goog$/.test(location.hostname)){addEventListener("load",()=>{const gh=/github\.io$/.test(location.hostname);navigator.serviceWorker.register(gh?"sw.js":"/tools/sw.js",{scope:gh?"./":"/tools/"}).catch(()=>{});});}
 </script>
 <script src="https://namigroove.github.io/namigroove-site/favs.js?v=4"></script>
-<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=6"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=7"></script>
 <script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
 </body>
 </html>

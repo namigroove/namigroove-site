@@ -35,5 +35,21 @@ NamiI18n.add({
 "拍数を増やす": "More beats",
 "1拍の分割": "Subdivision of a beat",
 "スウィングの幅": "Swing amount",
-"3連のハネ(67%)に戻す": "Reset to triplet swing (67%)"
+"3連のハネ(67%)に戻す": "Reset to triplet swing (67%)",
+"チューナー&メトロノーム 無料(ブラウザで使える・登録不要・オフライン対応) – なみぐる！": "Free Online Tuner & Metronome (Works in Your Browser, No Sign-up, Offline) – namigroove!",
+"ブラウザで使える無料のチューナーとメトロノーム。マイクで音程チェック、サックスなど移調楽器の12キー表示、基準音、タップテンポ、拍子・3連・16分に対応。一度開けばオフラインでも使えます。": "A free tuner and metronome that run in your browser. Check pitch with your mic, 12-key display for transposing instruments like sax, reference tone, tap tempo, time signatures, triplets and 16ths. Works offline once opened.",
+"ブラウザで使えるチューナーですか?": "Is this a tuner I can use in my browser?",
+"はい。マイクで音程をチェックします。初回はブラウザの許可を求められるので「許可」を選んでください。音声は端末の中だけで処理し、どこにも送信しません。": "Yes. It checks your pitch with the microphone. The first time, your browser asks for permission, so choose “Allow”. Audio is processed only on your device and is never sent anywhere.",
+"サックスなどの移調楽器や、メトロノームにも対応していますか?": "Does it support transposing instruments like sax, and a metronome?",
+"移調楽器の12キー表示と、基準音の変更に対応しています。メトロノームは、タップテンポ、拍子・3連・16分に対応しています。": "Yes. It shows note names for transposing instruments in all 12 keys and lets you change the reference tone. The metronome supports tap tempo, time signatures, triplets and 16th notes.",
+"オフラインでも使えますか?": "Does it work offline?",
+"メトロノームの使い方": "How to use the metronome",
+"上の「メトロノーム」タブを開いて、スタートを押すとすぐ鳴ります。テンポ(BPM)は30〜300で、「−」「＋」かスライダーで変えられます。": "Open the “Metronome” tab above and press Start — it clicks right away. Tempo (BPM) ranges from 30 to 300 and can be changed with “−” and “＋” or the slider.",
+"拍子は拍数で決めます(4拍、3拍、7拍など)。1拍を「♪♪」「3連」「16分」に分けると、細かいリズムの練習ができます。「♪♪」と「16分」では、スウィング(ハネ)の幅も選べます。": "Set the time signature by the number of beats (4, 3, 7 and so on). Splitting a beat into “♪♪”, “triplet” or “16th” lets you practice finer rhythms. With “♪♪” and “16th” you can also choose the swing amount.",
+"丸をタップすると、その拍だけミュートできます。拍の頭を抜いて、感覚で数える練習に向いています。": "Tap a circle to mute just that beat. Dropping the downbeats is good practice for counting by feel.",
+"音色は「ピッ」「ウッド」「カウベル」から選べます。「1拍目を強く」で、小節の頭だけ強調できます。音量もここで調整してください。": "Choose the sound from “Beep”, “Wood” and “Cowbell”. “Accent beat 1” emphasizes only the start of each bar. Adjust the volume here too.",
+"楽器の練習、曲づくりのテンポ決め、バンドのリハーサルなどに。無料で、登録も要りません。": "For instrument practice, setting the tempo while writing songs, band rehearsals and more. Free, no sign-up.",
+"テンポを曲に合わせたいときは、「タップ」を曲のリズムに合わせて数回たたくと、BPMを計れます。キーボードなら": "To match the tempo to a song, tap “Tap” along with its rhythm a few times to measure the BPM. On a keyboard, ",
+"でもOKです。": " works too.",
+
 });

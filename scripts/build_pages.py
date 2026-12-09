@@ -185,3 +185,10 @@ if xp:
 print("pages:", len(pages))
 for fn, p in pages.items():
     print(f"  {fn:16s} -> {p}")
+
+# 6) 辞書のあるツールを、英語の独立URL(/en/tools/…)としても書き出す(node が要る)
+try:
+    subprocess.run([sys.executable, os.path.join(src, "scripts", "build_en_tools.py"), src, out], check=True)
+except Exception as e:
+    print("en-tools: スキップ(", e, ")")
+

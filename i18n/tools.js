@@ -1,0 +1,27 @@
+/* i18n: tools */
+NamiI18n.add({
+"なみぐるが作った、ブラウザだけで使える無料の音楽ツール集。チューナー&メトロノーム、ピアノ、ドラムパッド、ギター・ベース コード表、スケール表、木管楽器運指表、キー&BPM判定、BPMmsCalculator。インストール不要。": "Free music tools by namigroove that run right in your browser: Tuner & Metronome, Piano, Drum pad, Guitar & bass chord chart, Scale chart, Woodwind fingering chart, Key & BPM detector and the BPM→ms calculator. No install or sign-up.",
+"PNG・JPG・WebPの変換、PSD・AI・HEICの書き出し、ICO作成、動画のGIF化。ブラウザの中だけで変換します。": "Convert PNG, JPG and WebP, export PSD, AI and HEIC, make ICO files, and turn video into GIFs. Everything is converted inside your browser.",
+"VOICEVOXのトークの音程・長さを、ピアノロールでモーラごとに編集して合成。ローカルのVOICEVOXエンジンにつないで使います。": "Edit VOICEVOX talk pitch and length per mora in a piano roll, then synthesize. Connects to your local VOICEVOX engine.",
+"WAV・FLAC・M4Aの音声や、動画の音声をMP3に変換。ブラウザの中だけで変換するので、音源は送信されません。": "Convert WAV, FLAC and M4A audio, or the audio of a video, to MP3. Conversion happens inside your browser, so your audio is never uploaded.",
+"画像を並べてGIF・APNGのアニメを作ります。コマごとの表示時間、往復再生、透明に対応。": "Line up images to make GIF or APNG animations. Supports per-frame timing, ping-pong playback and transparency.",
+"動画を、指定したサイズ(MB)に収まるように小さくします。メールやチャットに載せたいときに。必要な部分だけの切り出し、解像度や音声の設定にも対応。MP4で保存できます。": "Shrink a video to fit a size you choose (MB), for sending by email or chat. Supports trimming to just the part you need, and more.",
+"メトロノームに合わせて16拍タップ。ズレをmsで測って、走り・モタりのクセを診断。結果は画像でシェア。": "Tap 16 beats along with the metronome. Measures your offset in ms and diagnoses whether you rush or drag. Share the result as an image.",
+"VOICEVOX トーク音程エディタ": "VOICEVOX Talk Pitch Editor",
+"アニメ画像メーカー": "Animated image maker",
+"画像コンバーター": "Image converter",
+"音声→MP3コンバーター": "Audio → MP3 converter",
+"動画圧縮": "Video compressor",
+"リズムトレ": "Rhythm training",
+"アニメ": "Animation",
+"エフェクト": "Effects",
+"変換": "Convert",
+"画像": "Image",
+"圧縮": "Compress",
+"動画": "Video",
+"ドット絵": "Pixel art",
+"リズム": "Rhythm",
+"スコア": "Score",
+"ズレ診断": "Timing check",
+"合成音声": "Synth voice"
+});

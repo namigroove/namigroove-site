@@ -27,5 +27,14 @@ NamiI18n.add({
 "楽器": "Instrument",
 "音名の表記": "Note name style",
 "半音下へ": "Semitone down",
-"半音上へ": "Semitone up"
+"半音上へ": "Semitone up",
+"トランペット・ホルン・トロンボーン・ユーフォニアム・チューバ運指表 – なみぐる！": "Brass Fingering Chart: Trumpet, Horn, Trombone, Euphonium, Tuba – namigroove!",
+"トランペット・ホルン・トロンボーン・ユーフォニアム・チューバの運指を図で見られる無料の金管楽器運指表。実音と楽譜の音名、替え指、トロンボーンのポジション、試聴つき。": "A free brass fingering chart with diagrams for trumpet, horn, trombone, euphonium and tuba. Shows sounding and written note names, alternate fingerings, trombone positions, and lets you listen to each note.",
+"どの金管楽器に対応していますか?": "Which brass instruments are covered?",
+"トランペット、ホルン、トロンボーン、ユーフォニアム、チューバに対応しています。トロンボーンは1〜7のポジションで表示し、Fアタッチメントつきも選べます。": "Trumpet, horn, trombone, euphonium and tuba. Trombone is shown in positions 1–7, and you can pick a version with an F attachment.",
+"トランペットの運指表はありますか?": "Is there a trumpet fingering chart?",
+"あります。ピストンの押さえ方を図で見られ、実音と楽譜の音名を表示します。試聴もできます。": "Yes. You can see which valves to press in a diagram, along with the sounding and written note names. You can also listen to the note.",
+"大きい音名と小さい音名は何が違いますか?": "What's the difference between the large and small note names?",
+"大きく出ているのが実音(ピアノと同じ高さ)で、小さく出ているのが、その楽器の楽譜での音名(記譜音)です。": "The large one is the sounding pitch (the same as on a piano); the small one is the note as written in that instrument's score.",
+
 });
