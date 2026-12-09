@@ -116,6 +116,72 @@ if not os.path.exists(os.path.join(out, "robots.txt")):
         "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\nSitemap: %s/sitemap-pages.xml\n" % (SITE, SITE))
 print("sitemap-pages:", len(urls))
 
+# 5) JSで描画している一覧(トップ・英語トップ・Worksの代表作)を、最初からHTMLにも入れておく。
+#    検索エンジンが実行を待たなくても読める。JSは読み込み後に同じ内容で置き換える
+import json, html as _html
+def _e(x): return _html.escape(str(x), quote=True)
+def _i32(n):
+    n &= 0xFFFFFFFF
+    return n - (1 << 32) if n & 0x80000000 else n
+def _jsmod(a, b):
+    r = abs(a) % b
+    return -r if a < 0 else r
+def _jacket_bg(s):
+    h = 0
+    for c in s:
+        h = (h * 31 + ord(c)) & 0xFFFFFFFF
+    a = [214, 220, 226, 232, 206, 16][h % 6]
+    hs = _i32(h)
+    b = (a + 14 + _jsmod(hs >> 3, 30)) % 360
+    return ("radial-gradient(circle at %d%% %d%%, hsl(%d 70%% 62%% / .9), transparent 60%%), "
+            "linear-gradient(%ddeg, hsl(%d 55%% 38%%), hsl(%d 60%% 50%%))") % (
+            20 + h % 60, 20 + ((hs >> 5) % 50 if (hs >> 5) >= 0 else _jsmod(hs >> 5, 50)), b, _jsmod(hs >> 7, 360), a, b)
+def _load(name):
+    try:
+        return json.load(open(os.path.join(src, "data", name), encoding="utf8"))
+    except Exception:
+        return None
+def _fill(path, marker, content):
+    if not os.path.exists(path):
+        print("prerender: skip (no file)", path); return
+    t = open(path, encoding="utf8").read()
+    if marker not in t:
+        print("prerender: skip (marker not found)", path, marker); return
+    open(path, "w", encoding="utf8").write(t.replace(marker, marker[:-6] + content + "</div>", 1))
+cr = _load("credits.json")
+xp = _load("x-posts.json")
+if cr:
+    L = sorted([dict(c, _i=i) for i, c in enumerate(cr["credits"])], key=lambda c: (0 if c.get("pin") else 1, c["_i"]))
+    def credit(c, en):
+        cl = (c.get("client_en") if en else None) or c["client"]
+        ro = (c.get("role_en") if en else None) or c.get("role", "")
+        tag = ('a href="%s"' % _e(c["u"])) if c.get("u") else "div"
+        end = "a" if c.get("u") else "div"
+        img = '<img src="%s" alt="%s" loading="lazy" onerror="this.remove()">' % (_e(c["img"]), _e(c["t"])) if c.get("img") else ""
+        return ('<%s class="credit"><div class="c-thumb" style="background:%s"><b>%s</b>%s<span class="c-year">%s</span></div>'
+                '<span class="c-client">%s</span><span class="c-title">%s</span><span class="c-role">%s</span></%s>') % (
+                tag, _e(_jacket_bg(c["client"] + c["t"])), _e(cl), img, c["y"], _e(cl), _e(c["t"]), _e(ro), end)
+    _fill(os.path.join(out, "index.html"), '<div class="credits" id="creditList"></div>', "".join(credit(c, False) for c in L))
+    _fill(os.path.join(out, "en", "index.html"), '<div class="credits" id="creditList"></div>', "".join(credit(c, True) for c in L))
+    def pick(c):
+        by = c["client"] + (" / " + c["role"] if c.get("role") else "")
+        a = ('a href="%s"' % _e(c["u"])) if c.get("u") else "div"
+        end = "a" if c.get("u") else "div"
+        img = '<img src="%s" alt="%s ジャケット" loading="lazy" onerror="this.remove()">' % (_e(c["img"]), _e(c["t"])) if c.get("img") else ""
+        return ('<%s class="work"><div class="jacket" style="background:%s"><b>%s</b>%s<i>WORKS</i></div><div class="w-title">%s</div>'
+                '<div class="w-meta"><span class="yr">%s</span><span>%s</span></div></%s>') % (
+                a, _e(_jacket_bg(c["t"])), _e(c["t"]), img, _e(c["t"]), c["y"], _e(by), end)
+    _fill(os.path.join(out, "works", "index.html"), '<div class="grid" id="workGrid"></div>', "".join(pick(c) for c in L[:12]))
+if xp:
+    posts = sorted(xp["posts"], key=lambda p: p["date"], reverse=True)
+    def note(p, en):
+        lab = ({"notice": "mochinfo", "release": "New release", "event": "Appearances"} if en else {"notice": "₺ƾらせ", "release": "新曲", "event": "出現情報"}).get(p["type"], "")
+        txt = p.get("en") if en else p["text"]
+        return ('<a class="note k-%s" href="https://x.com/namigroove/status/%s" target="_blank" rel="noopener"><span class="tag" translate="no">%s · X</span>'
+                '<h3>%s</h3><time datetime="%s">%s</time></a>') % (_e(p["type"]), _e(p["id"]), _e(lab), _e(txt), _e(p["date"]), _e(p["date"].replace("-", ".")))
+    _fill(os.path.join(out, "index.html"), '<div class="notes" id="noteList"></div>', "".join(note(p, False) for p in posts[:6]))
+    _fill(os.path.join(out, "en", "index.html"), '<div class="notes" id="noteList"></div>', "".join(note(p, True) for p in [q for q in posts if q.get("en")][:6]))
+
 print("pages:", len(pages))
 for fn, p in pages.items():
     print(f"  {fn:16s} -> {p}")
