@@ -87,3 +87,14 @@
     if (b) open(b.getAttribute("data-zoom"), b.getAttribute("data-zoom-alt"), b.getAttribute("data-zoom-class"));
   });
 })();
+/* ドット絵の踊り: まず静止画を出し、読み込みが終わったらGIFに差し替える(data-gif を持つ画像) */
+(function () {
+  function swap() {
+    document.querySelectorAll("img[data-gif]").forEach(function (im) {
+      var pre = new Image();
+      pre.onload = function () { im.src = im.getAttribute("data-gif"); };
+      pre.src = im.getAttribute("data-gif");
+    });
+  }
+  if (document.readyState === "complete") swap(); else addEventListener("load", swap);
+})();
