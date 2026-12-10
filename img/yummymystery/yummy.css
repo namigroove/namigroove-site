@@ -84,3 +84,7 @@ dialog.zdlg .zload{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%
 .bgm-btn.head.on{background:var(--pink);border-color:#fff;color:#fff}
 .bgm-btn.head:focus-visible{outline-color:#fff}
 header.top nav{align-items:center}
+.row:has(a.btn.x){flex-wrap:wrap}
+.btn.line{background:#06c755;color:#fff;border-color:#04803a}
+.btn.line:hover{background:#05b34c}
+.btn.copy,.btn.more{cursor:pointer}
