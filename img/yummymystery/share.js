@@ -1,24 +1,47 @@
-/* 「Xでポストしてシェア」ボタンの隣に、LINE・コピー(・その他のアプリ)を足す。
-   投稿文とURLは、Xボタンのリンクから読み取る(文面を1か所で管理するため)。 */
+/* ④⑤のシェア。3つの道:
+   1) Xで結果をシェア(Xボタン本体。文面とURLはこのリンクから読み取る)
+   2) ほかのアプリで結果をシェア(OSの共有メニュー。出せない環境では、LINE/コピーの小窓)
+   3) 友達に謎をシェア(謎解きの入口①だけを紹介。結果や答えは含めない) */
 (function () {
   var x = document.querySelector("a.btn.x");
   if (!x) return;
-  var u = new URL(x.href), text = u.searchParams.get("text") || "", url = u.searchParams.get("url") || location.href;
-  var full = text + "\n" + url;
-  var made = [];
-  function mk(label, cls, fn) {
-    var b = document.createElement("button"); b.type = "button"; b.className = "btn sub " + cls; b.textContent = label;
-    b.addEventListener("click", fn); made.push(b); return b;
-  }
-  var line = document.createElement("a");
-  line.className = "btn sub line"; line.target = "_blank"; line.rel = "noopener";
-  line.href = "https://line.me/R/share?text=" + encodeURIComponent(full); line.textContent = "LINEで送る";
-  made.push(line);
-  var cp = mk("文面をコピー", "copy", function () {
-    var done = function () { cp.textContent = "コピーしました"; setTimeout(function () { cp.textContent = "文面をコピー"; }, 2000); };
+  var u = new URL(x.href), resultText = u.searchParams.get("text") || "", url = u.searchParams.get("url") || location.href;
+  var friendText = "『ヤミーミステリー』の謎解きに挑戦！ヤミヤミレストランの場所をつきとめられるかな？ #ヤミーミステリー";
+  var dlg;
+
+  function copy(full, btn) {
+    var done = function () { var o = btn.textContent; btn.textContent = "コピーしました"; setTimeout(function () { btn.textContent = o; }, 2000); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(done, function () { window.prompt("コピーしてください", full); });
     else window.prompt("コピーしてください", full);
-  });
-  if (navigator.share) mk("ほかのアプリで共有", "more", function () { navigator.share({text: text, url: url}).catch(function () {}); });
-  var prev = x; made.forEach(function (el) { prev.insertAdjacentElement("afterend", el); prev = el; });
+  }
+  function panel(title, text) {
+    var full = text + "\n" + url;
+    if (!dlg) {
+      dlg = document.createElement("dialog"); dlg.className = "sdlg"; dlg.setAttribute("aria-label", "シェア");
+      document.body.appendChild(dlg);
+      dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    }
+    dlg.innerHTML = "";
+    var h = document.createElement("p"); h.className = "msg"; h.textContent = title; dlg.appendChild(h);
+    var box = document.createElement("p"); box.className = "sbox"; box.textContent = full; dlg.appendChild(box);
+    var row = document.createElement("div"); row.className = "row"; dlg.appendChild(row);
+    var line = document.createElement("a"); line.className = "btn sub line"; line.target = "_blank"; line.rel = "noopener";
+    line.href = "https://line.me/R/share?text=" + encodeURIComponent(full); line.textContent = "LINEで送る"; row.appendChild(line);
+    var cp = document.createElement("button"); cp.type = "button"; cp.className = "btn sub"; cp.textContent = "文面をコピー";
+    cp.addEventListener("click", function () { copy(full, cp); }); row.appendChild(cp);
+    var cl = document.createElement("button"); cl.type = "button"; cl.className = "btn sub"; cl.textContent = "閉じる";
+    cl.addEventListener("click", function () { dlg.close(); }); row.appendChild(cl);
+    dlg.showModal();
+  }
+  function share(title, text) {
+    if (navigator.share) navigator.share({text: text, url: url}).catch(function (e) { if (e && e.name === "AbortError") return; panel(title, text); });
+    else panel(title, text);
+  }
+  function mk(label, fn) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "btn sub"; b.textContent = label;
+    b.addEventListener("click", fn); return b;
+  }
+  var b1 = mk("ほかのアプリで結果をシェア", function () { share("結果をシェア", resultText); });
+  var b2 = mk("友達に謎をシェア", function () { share("友達に謎をシェア", friendText); });
+  x.insertAdjacentElement("afterend", b1); b1.insertAdjacentElement("afterend", b2);
 })();

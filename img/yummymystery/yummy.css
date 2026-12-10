@@ -3,19 +3,19 @@
 [hidden]{display:none!important}
 :root{
   --paper:#fbe6dc;--paper2:#fff3ec;--ink:#5a2e2a;--ink-soft:#8b5a52;--line:#5a2e2a;
-  --pink:#d6336f;--pink-d:#a8225a;--purple:#5e3a78;--gold:#f6c453;
+  --bg:#6f5961;--pink:#d6336f;--pink-d:#a8225a;--purple:#5e3a78;--gold:#f6c453;
   --f:"MaruMinyaM","Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;
   color-scheme:light
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.95;font-synthesis:none;
-  background:var(--paper) radial-gradient(60vw 40vw at 8% 12%,rgba(190,120,80,.14),transparent 70%),radial-gradient(50vw 35vw at 96% 70%,rgba(190,120,80,.12),transparent 70%)}
+  background:var(--bg)}
 img{max-width:100%;height:auto}
 a{color:var(--pink-d)}
 :focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:6px}
 .wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{background:#396cdf;color:#fff}
+header.top{background:var(--bg);color:#fff;border-bottom:1px solid rgba(0,0,0,.2)}
 header.top .wrap{max-width:1080px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
 .logo img{display:block;height:40px;width:auto}
 header.top nav{display:flex;gap:18px;font-size:13px}
@@ -23,8 +23,8 @@ header.top nav a{color:rgba(255,255,255,.85);text-decoration:none}
 header.top nav a:hover{color:#fff}
 @media (max-width:480px){.logo img{height:28px}header.top nav{gap:12px;font-size:12px}}
 main{padding-block:28px 24px}
-.eyebrow{margin:0;font-size:12px;letter-spacing:.18em;color:var(--pink-d)}
-h1{margin:4px 0 0;font-weight:400;font-size:clamp(24px,6vw,34px);line-height:1.35;text-wrap:balance}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.18em;color:#ffd1de}
+h1{margin:4px 0 0;color:var(--paper2);font-weight:400;font-size:clamp(24px,6vw,34px);line-height:1.35;text-wrap:balance}
 h2{margin:0 0 10px;font-weight:400;font-size:clamp(19px,4.6vw,24px);line-height:1.5}
 .card{margin-top:20px;background:var(--paper2);border:3px solid var(--line);border-radius:18px;padding:20px 18px;box-shadow:0 5px 0 rgba(90,46,42,.18)}
 @media (max-width:480px){.card{padding:16px 14px}}
@@ -56,9 +56,9 @@ h2{margin:0 0 10px;font-weight:400;font-size:clamp(19px,4.6vw,24px);line-height:
 .stage.dots img{height:auto;width:144px;image-rendering:pixelated;max-width:40%}
 .sheet{margin-top:12px}
 .credit-box{margin:10px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.7}
-footer{padding-block:12px 40px;font-size:12px;color:var(--ink-soft)}
+footer{padding-block:12px 40px;font-size:12px;color:#f1e2dc}
 footer .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-footer a{color:var(--ink-soft)}
+footer a{color:#f1e2dc}
 dialog.zdlg{border:0;padding:0;background:rgba(40,20,20,.92);width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto}
 dialog.zdlg::backdrop{background:rgba(40,20,20,.92)}
 dialog.zdlg .zimg{display:block;width:max(2200px,200vw);max-width:none;height:auto;margin:0}
@@ -84,7 +84,10 @@ dialog.zdlg .zload{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%
 .bgm-btn.head.on{background:var(--pink);border-color:#fff;color:#fff}
 .bgm-btn.head:focus-visible{outline-color:#fff}
 header.top nav{align-items:center}
-.row:has(a.btn.x){flex-wrap:wrap}
 .btn.line{background:#06c755;color:#fff;border-color:#04803a}
 .btn.line:hover{background:#05b34c}
-.btn.copy,.btn.more{cursor:pointer}
+.row:has(a.btn.x){flex-direction:column;align-items:stretch}
+.row:has(a.btn.x) .btn{width:100%}
+.sdlg{border:3px solid var(--line);border-radius:18px;background:var(--paper2);color:var(--ink);padding:18px;max-width:min(92vw,420px);font-family:var(--f)}
+.sdlg::backdrop{background:rgba(40,24,30,.6)}
+.sdlg .sbox{margin:12px 0 0;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;font-size:13px;line-height:1.7;white-space:pre-line;word-break:break-all}
