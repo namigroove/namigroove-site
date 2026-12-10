@@ -91,3 +91,4 @@ header.top nav{align-items:center}
 .sdlg{border:3px solid var(--line);border-radius:18px;background:var(--paper2);color:var(--ink);padding:18px;max-width:min(92vw,420px);font-family:var(--f)}
 .sdlg::backdrop{background:rgba(40,24,30,.6)}
 .sdlg .sbox{margin:12px 0 0;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;font-size:13px;line-height:1.7;white-space:pre-line;word-break:break-all}
+.fcredit{margin:0 auto 28px;padding-inline:20px;max-width:var(--w,640px);text-align:center;font-size:11px;line-height:1.7;color:#f1e2dc;opacity:.85}

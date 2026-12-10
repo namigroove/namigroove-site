@@ -29,8 +29,6 @@
     line.href = "https://line.me/R/share?text=" + encodeURIComponent(full); line.textContent = "LINEで送る"; row.appendChild(line);
     var cp = document.createElement("button"); cp.type = "button"; cp.className = "btn sub"; cp.textContent = "文面をコピー";
     cp.addEventListener("click", function () { copy(full, cp); }); row.appendChild(cp);
-    var ig = document.createElement("button"); ig.type = "button"; ig.className = "btn sub ig"; ig.textContent = "Instagramストーリーズ用";
-    ig.addEventListener("click", function () { story(ig); }); row.appendChild(ig);
     if (navigator.share) {
       var more = document.createElement("button"); more.type = "button"; more.className = "btn sub"; more.textContent = "ほかのアプリを選ぶ";
       more.addEventListener("click", function () { navigator.share({text: text, url: url}).catch(function () {}); }); row.appendChild(more);
@@ -38,18 +36,6 @@
     var cl = document.createElement("button"); cl.type = "button"; cl.className = "btn sub"; cl.textContent = "閉じる";
     cl.addEventListener("click", function () { dlg.close(); }); row.appendChild(cl);
     dlg.showModal();
-  }
-  /* ストーリーズ: Instagramにはウェブからストーリーズへ直接投稿する仕組みがないので、
-     リンクをコピーしてストーリーズの撮影画面を開き、「リンク」スタンプに貼ってもらう。イラストの画像は配らない。 */
-  function story(btn) {
-    var o = btn.textContent, go = function () {
-      btn.textContent = "リンクをコピーしました。スタンプ→リンクに貼ってね";
-      setTimeout(function () { btn.textContent = o; }, 4000);
-      var t = Date.now(); location.href = "instagram://story-camera";
-      setTimeout(function () { if (!document.hidden && Date.now() - t < 2500) window.open("https://www.instagram.com/", "_blank", "noopener"); }, 1200);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(go, function () { window.prompt("このリンクをコピーしてください", url); });
-    else window.prompt("このリンクをコピーしてください", url);
   }
   function share(title, text) { panel(title, text); }
   function mk(label, fn) {
