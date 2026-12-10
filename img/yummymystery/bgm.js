@@ -5,7 +5,7 @@
   /* 曲はページごとに決まる。ふだんは think、⑤(true end)は <script data-track="sabi"> で sabiinst。
      曲が変わるときは、前のページの再生位置を引き継がず、頭から流す。 */
   var cs = document.currentScript, TRACK = (cs && cs.getAttribute("data-track")) || "think";
-  var SRC = "/img/yummymystery/bgm-" + TRACK + ".mp3?v=1", KEY = "ym-bgm", VOL = 0.5, FADE = 800;
+  var SRC = "/img/yummymystery/bgm-" + TRACK + ".mp3?v=2", KEY = "ym-bgm", VOL = 0.5, FADE = 800;
   // はじめて来た人は「ON」から始める(OFFにした人は、その状態を覚えておく)
   var st = {on: true, pos: 0, at: 0};
   try { var raw = localStorage.getItem(KEY); if (raw) st = Object.assign(st, JSON.parse(raw)); } catch (e) {}
