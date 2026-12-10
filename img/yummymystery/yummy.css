@@ -59,11 +59,9 @@ h2{margin:0 0 10px;font-weight:400;font-size:clamp(19px,4.6vw,24px);line-height:
 footer{padding-block:12px 40px;font-size:12px;color:#f1e2dc}
 footer .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 footer a{color:#f1e2dc}
-dialog.zdlg{border:0;padding:0;background:rgba(40,20,20,.92);width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto}
+dialog.zdlg{border:0;padding:0;background:rgba(40,20,20,.92);width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;touch-action:none}
 dialog.zdlg::backdrop{background:rgba(40,20,20,.92)}
-dialog.zdlg .zimg{display:block;width:max(2200px,200vw);max-width:none;height:auto;margin:0}
-dialog.zdlg.chara .zimg{width:max(1800px,180vw)}
-@media (min-width:1100px){dialog.zdlg .zimg{width:min(3000px,2400px)}dialog.zdlg.chara .zimg{width:2400px}}
+dialog.zdlg .zimg{position:absolute;left:0;top:0;width:100vw;max-width:none;height:auto;transform-origin:0 0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
 dialog.zdlg .zclose{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:12px;z-index:2;font:inherit;font-size:14px;color:#fff;background:var(--pink);border:2px solid #fff;border-radius:999px;padding:8px 16px;cursor:pointer}
 dialog.zdlg .zload{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:14px}
 /* ④ ひみつのリンク: ロ と ジ の間。見た目は変えず、触れた場所だけぼんやり光る */
