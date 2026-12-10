@@ -75,3 +75,12 @@ dialog.zdlg .zload{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%
 @media (hover:hover){.hid:hover::after{opacity:1;transform:scale(1) rotate(45deg)}}
 .hid:focus-visible::after{opacity:1;transform:scale(1) rotate(45deg)}
 @media (prefers-reduced-motion:reduce){.hid::after{transition:none}}
+.bgm-btn{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;font:inherit;font-size:13px;line-height:1;padding:10px 14px;border-radius:999px;border:2px solid var(--line);background:var(--paper2);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 rgba(90,46,42,.25)}
+.bgm-btn.on{background:var(--pink);color:#fff;border-color:var(--pink-d)}
+.bgm-btn:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+.plist{list-style:none;margin:18px 0;padding:0;display:grid;gap:12px}
+.plist .btn{display:block;text-align:center}
+.bgm-btn.head{position:static;box-shadow:none;margin-left:2px;padding:6px 10px;font-size:12px;border:1.5px solid rgba(255,255,255,.75);background:transparent;color:#fff;white-space:nowrap}
+.bgm-btn.head.on{background:var(--pink);border-color:#fff;color:#fff}
+.bgm-btn.head:focus-visible{outline-color:#fff}
+header.top nav{align-items:center}
