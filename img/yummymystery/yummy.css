@@ -53,7 +53,7 @@ h2{margin:0 0 10px;font-weight:400;font-size:clamp(19px,4.6vw,24px);line-height:
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:20px}
 .stage{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin-top:20px}
 .stage img{display:block;height:auto;max-height:min(52vh,340px);width:auto;max-width:80%}
-.stage.dots img{height:auto;width:144px;image-rendering:pixelated;max-width:40%}
+.stage.dots img{height:auto;width:96px;max-width:none;image-rendering:pixelated}
 .sheet{margin-top:12px}
 .credit-box{margin:10px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.7}
 footer{padding-block:12px 40px;font-size:12px;color:#f1e2dc}

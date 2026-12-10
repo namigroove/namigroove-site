@@ -98,3 +98,21 @@
   }
   if (document.readyState === "complete") swap(); else addEventListener("load", swap);
 })();
+/* ドット絵の大きさ: 元の絵は96×96マス。表示は「画面の物理ピクセルでちょうど整数倍」になる大きさに合わせる
+   (中途半端な倍率だと、マスの大きさがばらついてガタガタに見えるため)。 */
+(function () {
+  function fitDots() {
+    var box = document.querySelector(".stage.dots");
+    if (!box) return;
+    var imgs = box.querySelectorAll("img");
+    if (!imgs.length) return;
+    var dpr = window.devicePixelRatio || 1;
+    var avail = (box.clientWidth - 12 * (imgs.length - 1)) / imgs.length;
+    var n = Math.max(1, Math.floor(Math.min(avail, 192) * dpr / 96));
+    var w = (n * 96 / dpr) + "px";
+    imgs.forEach(function (im) { im.style.width = w; });
+  }
+  fitDots();
+  addEventListener("resize", fitDots);
+  addEventListener("load", fitDots);
+})();
