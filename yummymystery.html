@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>謎解き『ヤミーミステリー』– なみぐる！</title>
+<meta name="description" content="『ヤミーミステリー』(重音テト・ずんだもん)にあわせた謎解き。ヤミヤミレストランの場所をつきとめよう。イラスト:nekomo">
+<!--yummy-robots-->
+<link rel="canonical" href="https://www.namigroove.com/works/yummymystery/">
+<meta property="og:title" content="謎解き『ヤミーミステリー』– なみぐる！">
+<meta property="og:description" content="『ヤミーミステリー』(重音テト・ずんだもん)にあわせた謎解き。ヤミヤミレストランの場所をつきとめよう。イラスト:nekomo">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.namigroove.com/works/yummymystery/">
+<meta property="og:image" content="https://namigroove.github.io/namigroove-site/img/ogp-yummymystery.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://www.namigroove.com/wp-content/uploads/2021/05/cropped-%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-2021-05-08-191247-32x32.png" sizes="32x32">
+<link rel="icon" href="https://www.namigroove.com/wp-content/uploads/2021/05/cropped-%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-2021-05-08-191247-192x192.png" sizes="192x192">
+<meta name="theme-color" content="#5e3a78">
+<link rel="stylesheet" href="img/yummymystery/yummy.css?v=1">
+<!-- アクセス解析(旧WordPressのSite Kitと同じタグ) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PZKLX0PTPC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("set","linker",{"domains":["www.namigroove.com"]});gtag("js",new Date());gtag("config","G-PZKLX0PTPC");</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PTZ6VW4');</script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo-still.webp?v=1" alt="なみぐる！" width="180" height="40"></a>
+    <nav aria-label="メインメニュー"><a href="works.html" translate="no">Works</a><a href="tools.html" translate="no">Tools</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="eyebrow">MYSTERY</p>
+  <h1>謎解き『ヤミーミステリー』</h1>
+  <section class="card" aria-label="謎解き">
+    <button class="zoom" type="button" data-zoom="img/yummymystery/puzzle-3000.webp" data-zoom-alt="謎解きの大きな画像" aria-label="画像を拡大して見る">
+      <img src="img/yummymystery/puzzle-1600.webp" width="1600" height="1799" alt="ヤミヤミレストランのメニューと、テトとずんだもんが描かれた漫画。右下にACCESSと書かれた枠がある" decoding="async">
+      <span class="hint" aria-hidden="true">拡大</span>
+    </button>
+    <p class="credit">イラスト: nekomo</p>
+    <p class="ask" id="ask">ヤミーミステリーの場所はわかりましたか？
+入力してください</p>
+    <form class="form" id="f" autocomplete="off" novalidate>
+      <input type="text" id="ans" name="ans" maxlength="60" placeholder="ここに入力" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" aria-labelledby="ask">
+      <p class="err" id="err" role="status" aria-live="polite"></p>
+      <div class="row" style="margin-top:0"><button class="btn" type="submit" id="go">GO!</button></div>
+    </form>
+  </section>
+</main>
+<footer><div class="wrap foot"><a href="works.html">← Works</a><a href="https://www.namigroove.com/privacy-policy/">プライバシーポリシー</a></div></footer>
+<script>
+(()=>{
+"use strict";
+const S1="214beb67ba656490",S3="a03b9fff4b6c7cfe",MINL=3,MAXL=5;
+const OK=[{"h":"7988485a00293fbca0bd12b07701a66b0307d63ced03e19396daa70c8fbf025a","c":"7fce92d6b14b78a3f89d5598"},{"h":"ca5f9abb19c3b9f79d6ec9a8d0465442572864b72712c2f965ff402525828ae2","c":"e1b4e3d8b5840baaae2a4564"},{"h":"563e39a43b114ee5d307a6eabd97c3fd9ff01d65f130d057b379606a10674be8","c":"f0ea9165429e700123a35388"},{"h":"5e375b50a6c0ff6739a80de833945252a932b060e8f7226978303cb15a8c74ea","c":"d723234b76051f340ad88a30"},{"h":"679d90eac51039d5d054f3b59f9b047bbd711787f8d70dc593b9d452be74c5aa","c":"8b9973645406097871a0b430"},{"h":"9a69abd1020b3ff6851bab683e68f88282486a0f30df3f3225434bc6c197c333","c":"fa6ed0b866d7f8f68db63896"}];
+const NEAR=["94a9a48295f0be06f9ec62b7375b90d6440bc3aaa95fac3fc207d1bae4c0136b","e3307821a86bed28032e03783911af89c7c37995b3eb5df5ce8efcc488eec437","f080f8ed8c6c7bb112026d847ec0671cd84ff695aeca74a35cb70df01b02ec7a","99af4a1af99bb67168f3da627f593fab6ec1ae6a5c6cc7d5738f8e7505eeb5a7"];
+const NEAR_TO="6114rm703ami",WRONG_TO="y07copj82yez";
+const BASE="/works/yummymystery/";
+const $=id=>document.getElementById(id);
+function norm(s){
+  s=String(s).normalize("NFKC");
+  s=s.replace(/[\u3041-\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));
+  return s.replace(/[\s\u200b-\u200d\ufeff]+/g,"").toLowerCase();
+}
+async function sha(s){
+  const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));
+  return Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,"0")).join("");
+}
+function subs(t){
+  const a=Array.from(t).slice(0,80),o=new Set();
+  for(let i=0;i<a.length;i++)for(let l=MINL;l<=MAXL&&i+l<=a.length;l++)o.add(a.slice(i,i+l).join(""));
+  return Array.from(o);
+}
+async function judge(raw){
+  const L=subs(norm(raw));
+  const hs=await Promise.all(L.map(x=>sha(S1+x)));
+  for(let i=0;i<L.length;i++){
+    const e=OK.find(o=>o.h===hs[i]);
+    if(e){
+      const k=await sha(S3+L[i]);let s="";
+      for(let j=0;j<12;j++)s+=String.fromCharCode(parseInt(e.c.substr(j*2,2),16)^parseInt(k.substr(j*2,2),16));
+      return BASE+s+"/";
+    }
+  }
+  if(hs.some(h=>NEAR.includes(h)))return BASE+NEAR_TO+"/";
+  return BASE+WRONG_TO+"/";
+}
+const f=$("f"),inp=$("ans"),err=$("err"),go=$("go");
+f.addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!inp.value.trim()){err.textContent="こたえを入力してね";inp.focus();return;}
+  if(!(window.crypto&&crypto.subtle)){err.textContent="このブラウザでは判定できません。別のブラウザで開いてね";return;}
+  err.textContent="";go.disabled=true;
+  try{location.href=await judge(inp.value);}catch(x){err.textContent="うまく判定できませんでした。もう一度ためしてね";go.disabled=false;}
+});
+inp.addEventListener("input",()=>{err.textContent=""});
+addEventListener("pageshow",()=>{go.disabled=false});
+})();
+</script>
+<script src="img/yummymystery/yummy.js?v=1"></script>
+</body>
+</html>

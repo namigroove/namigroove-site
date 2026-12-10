@@ -12,6 +12,15 @@ import os, re, shutil, sys
 from urllib.parse import urlparse
 
 src, out = sys.argv[1], sys.argv[2]
+# ---- 謎解き『ヤミーミステリー』の公開スイッチ(ここ1か所だけ) ----------------------------
+# False(いま): 謎解きの入口ページ(yummymystery.html)は noindex、sitemap-pages.xml に載せず、
+#              Works一覧・トップの入口リンク(data-yummy-launch を付けた要素)はビルド結果から取り除く。
+# True(2月の公開日): 入口ページは検索に出る・sitemapに載る、入口リンクも表示される。
+# 公開するときは True にして main に push する(GitHub Actions が再ビルドする)。
+# ②〜⑤の結果ページ(yummy-2〜5.html)は、このスイッチに関係なく、いつも noindex・sitemap対象外。
+YUMMY_PUBLIC = False
+YUMMY_ENTRY = "yummymystery.html"
+
 SKIP = {".git", ".github", "scripts", "node_modules", "__pycache__", "blog"}
 GH = "https://namigroove.github.io/namigroove-site/"
 HOST = "www.namigroove.com"
@@ -24,6 +33,11 @@ for dp, dns, fns in os.walk(src):
         d = os.path.join(out, os.path.relpath(s, src))
         os.makedirs(os.path.dirname(d), exist_ok=True)
         shutil.copy2(s, d)
+
+# 謎解きのページは、元のファイル名(yummy-4.html など)のままでは出さない(場所を推測されないように)
+for fn in os.listdir(out):
+    if fn.startswith("yummy") and fn.endswith(".html"):
+        os.remove(os.path.join(out, fn))
 
 # 2) ページ → 新しいパス
 pages = {}
@@ -79,6 +93,37 @@ for fn, p in pages.items():
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, "w", encoding="utf8").write(t)
 
+# 2.5) 謎解きの公開スイッチ。入口ページの robots と、入口リンクの取り除き
+def strip_launch(text):
+    """data-yummy-launch を付けた要素を、入れ子のタグも数えて丸ごと取り除く"""
+    while True:
+        m = re.search(r'<([a-zA-Z0-9]+)\b[^>]*\sdata-yummy-launch\b[^>]*>', text)
+        if not m:
+            return text
+        pat = re.compile(r'<(/?)%s\b[^>]*>' % m.group(1))
+        depth = 1
+        for mm in pat.finditer(text, m.end()):
+            depth += -1 if mm.group(1) else 1
+            if depth == 0:
+                text = text[:m.start()] + text[mm.end():]
+                break
+        else:
+            raise SystemExit("data-yummy-launch の閉じタグが見つかりません")
+
+for dp, _, fns in os.walk(out):
+    for fn in fns:
+        if not fn.endswith(".html"):
+            continue
+        f = os.path.join(dp, fn)
+        t = open(f, encoding="utf8").read()
+        n = t
+        if "<!--yummy-robots-->" in n:
+            n = n.replace("<!--yummy-robots-->", "" if YUMMY_PUBLIC else '<meta name="robots" content="noindex,nofollow">')
+        if not YUMMY_PUBLIC and "data-yummy-launch" in n:
+            n = strip_launch(n)
+        if n != t:
+            open(f, "w", encoding="utf8").write(n)
+
 # 3) js / webmanifest / json の中の github.io も直す
 for dp, _, fns in os.walk(out):
     for fn in fns:
@@ -99,6 +144,8 @@ urls = []
 for fn, p in sorted(pages.items(), key=lambda kv: kv[1]):
     t = open(os.path.join(src, fn), encoding="utf8").read()
     if re.search(r'<meta name="robots" content="[^"]*noindex', t):
+        continue
+    if fn == YUMMY_ENTRY and not YUMMY_PUBLIC:
         continue
     canon = re.search(r'<link rel="canonical" href="([^"]+)"', t).group(1)
     try:

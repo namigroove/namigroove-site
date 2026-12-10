@@ -1,0 +1,77 @@
+/* 謎解き『ヤミーミステリー』の5ページ共通。イラスト:nekomo(MVと、この謎解きページでの利用のみ。配布・ダウンロード導線は置かない) */
+@font-face{font-family:"MaruMinyaM";src:url("/fonts/x12y12pxMaruMinyaM.woff2") format("woff2");font-display:swap}
+[hidden]{display:none!important}
+:root{
+  --paper:#fbe6dc;--paper2:#fff3ec;--ink:#5a2e2a;--ink-soft:#8b5a52;--line:#5a2e2a;
+  --pink:#d6336f;--pink-d:#a8225a;--purple:#5e3a78;--gold:#f6c453;
+  --f:"MaruMinyaM","Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+  color-scheme:light
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.95;font-synthesis:none;
+  background:var(--paper) radial-gradient(60vw 40vw at 8% 12%,rgba(190,120,80,.14),transparent 70%),radial-gradient(50vw 35vw at 96% 70%,rgba(190,120,80,.12),transparent 70%)}
+img{max-width:100%;height:auto}
+a{color:var(--pink-d)}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px;border-radius:6px}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--purple);color:#fff}
+header.top .wrap{max-width:1080px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo img{display:block;height:40px;width:auto}
+header.top nav{display:flex;gap:18px;font-size:13px}
+header.top nav a{color:rgba(255,255,255,.85);text-decoration:none}
+header.top nav a:hover{color:#fff}
+@media (max-width:480px){.logo img{height:28px}header.top nav{gap:12px;font-size:12px}}
+main{padding-block:28px 24px}
+.eyebrow{margin:0;font-size:12px;letter-spacing:.18em;color:var(--pink-d)}
+h1{margin:4px 0 0;font-weight:400;font-size:clamp(24px,6vw,34px);line-height:1.35;text-wrap:balance}
+h2{margin:0 0 10px;font-weight:400;font-size:clamp(19px,4.6vw,24px);line-height:1.5}
+.card{margin-top:20px;background:var(--paper2);border:3px solid var(--line);border-radius:18px;padding:20px 18px;box-shadow:0 5px 0 rgba(90,46,42,.18)}
+@media (max-width:480px){.card{padding:16px 14px}}
+.zoom{display:block;width:100%;padding:0;border:3px solid var(--line);border-radius:12px;background:#fbe6dc;cursor:zoom-in;overflow:hidden;position:relative}
+.zoom img{display:block;width:100%;height:auto}
+.zoom .hint{position:absolute;right:8px;bottom:8px;background:var(--ink);color:#fff;font:inherit;font-size:12px;line-height:1;padding:7px 10px;border-radius:999px;pointer-events:none}
+.credit{margin:8px 0 0;font-size:12px;color:var(--ink-soft);line-height:1.6}
+.msg{margin:0;white-space:pre-line;font-size:17px;line-height:2}
+.msg+.msg{margin-top:1em}
+.ask{margin:18px 0 10px;white-space:pre-line;font-size:17px;line-height:1.9}
+.form{display:flex;flex-direction:column;gap:12px}
+.form input[type=text]{width:100%;font:inherit;font-size:18px;color:var(--ink);background:#fff;border:3px solid var(--line);border-radius:12px;padding:11px 14px;line-height:1.4}
+.form input[type=text]::placeholder{color:#c4a39b}
+.form input[type=text]:focus{outline:3px solid var(--purple);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:inherit;font-size:18px;line-height:1.2;color:#fff;background:var(--pink);border:3px solid var(--line);border-radius:999px;padding:11px 34px;cursor:pointer;text-decoration:none;box-shadow:0 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.btn:hover{background:#e0407b}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.btn.sub{background:var(--paper2);color:var(--ink);font-size:15px;padding:9px 22px}
+.btn.sub:hover{background:#fff}
+.btn.x{background:#111;color:#fff;font-size:15px;padding:10px 22px}
+.btn.x:hover{background:#333}
+.btn svg{width:17px;height:17px;flex:none}
+@media (max-width:480px){.msg,.ask{font-size:14.5px;line-height:1.95}.btn{font-size:17px}}
+.msg,.ask{text-wrap:pretty}
+.err{min-height:1.8em;margin:0;font-size:14px;color:var(--pink-d)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:20px}
+.stage{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin-top:20px}
+.stage img{display:block;height:min(52vh,340px);width:auto;max-width:60%}
+.stage.dots img{height:auto;width:144px;image-rendering:pixelated;max-width:40%}
+.sheet{margin-top:12px}
+.credit-box{margin:10px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.7}
+footer{padding-block:12px 40px;font-size:12px;color:var(--ink-soft)}
+footer .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--ink-soft)}
+dialog.zdlg{border:0;padding:0;background:rgba(40,20,20,.92);width:100vw;height:100dvh;max-width:none;max-height:none;overflow:auto}
+dialog.zdlg::backdrop{background:rgba(40,20,20,.92)}
+dialog.zdlg .zimg{display:block;width:max(2200px,200vw);max-width:none;height:auto;margin:0}
+dialog.zdlg.chara .zimg{width:max(1800px,180vw)}
+@media (min-width:1100px){dialog.zdlg .zimg{width:min(3000px,2400px)}dialog.zdlg.chara .zimg{width:2400px}}
+dialog.zdlg .zclose{position:fixed;top:max(10px,env(safe-area-inset-top,0px));right:12px;z-index:2;font:inherit;font-size:14px;color:#fff;background:var(--pink);border:2px solid #fff;border-radius:999px;padding:8px 16px;cursor:pointer}
+dialog.zdlg .zload{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-size:14px}
+/* ④ ひみつのリンク: ロ と ジ の間。見た目は変えず、触れた場所だけぼんやり光る */
+.nb{white-space:nowrap}
+.hid{position:relative;display:inline-block;width:0;height:1em;vertical-align:text-bottom;text-decoration:none;outline:0}
+.hid::before{content:"";position:absolute;left:-.65em;top:-.5em;width:1.3em;height:2.2em;cursor:pointer}
+.hid::after{content:"";position:absolute;left:-.75em;top:-.1em;width:1.5em;height:1.5em;pointer-events:none;opacity:0;transform:scale(.4) rotate(0);transition:opacity .2s,transform .35s;
+  background:radial-gradient(circle,#fff 0 14%,var(--gold) 16%,rgba(246,196,83,0) 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+@media (hover:hover){.hid:hover::after{opacity:1;transform:scale(1) rotate(45deg)}}
+.hid:focus-visible::after{opacity:1;transform:scale(1) rotate(45deg)}
+@media (prefers-reduced-motion:reduce){.hid::after{transition:none}}
