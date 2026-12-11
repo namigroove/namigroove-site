@@ -1,36 +1,50 @@
 /* 画像のタップ/クリック拡大。<button data-zoom="大きい画像のURL" data-zoom-alt="説明"> を押すと全画面で表示する。
-   ・最初は画面の左右いっぱいに収まる(それより小さくはしない)
-   ・2本指のピンチで拡大・縮小、1本指でなぞって動かす(拡大したとき)
-   ・ダブルタップで「収まる」と「2.5倍」を切り替え。PCはCtrl+ホイールで拡大縮小 */
+   ・最初は画像全体が画面に収まる大きさ(スマホは左右いっぱい)。それより小さくはしない
+   ・スマホ: 2本指のピンチで拡大縮小、1本指でなぞって移動、ダブルタップで2.5倍/全体
+   ・PC: ホイールで拡大縮小、ドラッグで移動、ダブルクリックで2.5倍/全体、左下の「−」「全体」「＋」ボタン */
 (function () {
-  var dlg, im, vw = 0, vh = 0, ih = 0, s = 1, x = 0, y = 0, MAX = 5, ptrs = {}, last = null, pinch = null, lastTap = 0;
-  function fit() { vw = document.documentElement.clientWidth; vh = innerHeight; ih = im.naturalWidth ? (im.naturalHeight / im.naturalWidth) * vw : vh; }
+  var dlg, im, vw = 0, vh = 0, ih = 0, minS = 1, s = 1, x = 0, y = 0, MAX = 6, ptrs = {}, last = null, pinch = null, lastTap = 0;
+  function fit() {
+    vw = document.documentElement.clientWidth; vh = innerHeight;
+    ih = im.naturalWidth ? (im.naturalHeight / im.naturalWidth) * vw : vh;
+    minS = Math.min(1, vh / ih);
+  }
   function clamp() {
     var W = vw * s, H = ih * s;
     x = W <= vw ? (vw - W) / 2 : Math.min(0, Math.max(vw - W, x));
     y = H <= vh ? (vh - H) / 2 : Math.min(0, Math.max(vh - H, y));
   }
-  function draw() { clamp(); im.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; }
+  function canPan() { return vw * s > vw + 0.5 || ih * s > vh + 0.5; }
+  function draw() { clamp(); im.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")"; dlg.classList.toggle("pan", canPan()); }
   function zoomAt(px, py, ns) {
-    ns = Math.max(1, Math.min(MAX, ns));
+    ns = Math.max(minS, Math.min(MAX, ns));
     var lx = (px - x) / s, ly = (py - y) / s;
     s = ns; x = px - lx * s; y = py - ly * s; draw();
   }
-  function reset() { fit(); s = 1; x = 0; y = 0; draw(); }
+  function reset() { fit(); s = minS; x = 0; y = 0; draw(); }
   function open(url, alt, cls) {
     if (!dlg) {
       dlg = document.createElement("dialog");
       dlg.className = "zdlg";
       dlg.setAttribute("aria-label", "拡大表示");
-      dlg.innerHTML = '<button type="button" class="zclose">閉じる</button><span class="zload">読み込み中…</span><img class="zimg" alt="" draggable="false">';
+      var fine = window.matchMedia && matchMedia("(pointer:fine)").matches;
+      dlg.innerHTML = '<button type="button" class="zclose">閉じる</button><span class="zload">読み込み中…</span><img class="zimg" alt="" draggable="false">' +
+        '<div class="zbar"><button type="button" data-a="out" aria-label="縮小">−</button><button type="button" data-a="fit">全体</button><button type="button" data-a="in" aria-label="拡大">＋</button></div>' +
+        '<p class="zhelp">' + (fine ? "ドラッグで移動　ホイールで拡大縮小　ダブルクリックで拡大" : "2本指で拡大縮小　ドラッグで移動　ダブルタップで拡大") + '</p>';
       document.body.appendChild(dlg);
       im = dlg.querySelector(".zimg");
       dlg.querySelector(".zclose").addEventListener("click", function () { dlg.close(); });
+      dlg.querySelector(".zbar").addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        var a = b.getAttribute("data-a");
+        if (a === "fit") reset(); else zoomAt(vw / 2, vh / 2, s * (a === "in" ? 1.5 : 1 / 1.5));
+      });
       dlg.addEventListener("close", function () { document.documentElement.style.overflow = ""; ptrs = {}; pinch = null; last = null; });
       dlg.addEventListener("pointerdown", function (e) {
-        if (e.target.closest(".zclose")) return;
+        if (e.target.closest(".zclose") || e.target.closest(".zbar")) return;
         ptrs[e.pointerId] = {x: e.clientX, y: e.clientY};
         try { dlg.setPointerCapture(e.pointerId); } catch (err) {}
+        dlg.classList.add("drag");
         var ids = Object.keys(ptrs);
         if (ids.length === 2) {
           var a = ptrs[ids[0]], b = ptrs[ids[1]];
@@ -41,7 +55,7 @@
           var now = Date.now();
           if (now - lastTap < 300) {
             lastTap = 0;
-            if (s > 1) reset(); else zoomAt(e.clientX, e.clientY, 2.5);
+            if (s > minS * 1.05) reset(); else zoomAt(e.clientX, e.clientY, 2.5);
           } else lastTap = now;
         }
       });
@@ -53,24 +67,24 @@
           var a = ptrs[ids[0]], b = ptrs[ids[1]];
           var d = Math.hypot(a.x - b.x, a.y - b.y);
           zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, pinch.s * d / pinch.d);
-        } else if (ids.length === 1 && last && s > 1) {
+        } else if (ids.length === 1 && last && canPan()) {
           x += e.clientX - last.x; y += e.clientY - last.y; last = {x: e.clientX, y: e.clientY}; draw();
         }
       });
       function up(e) {
         delete ptrs[e.pointerId];
         pinch = null;
-        if (Object.keys(ptrs).length === 0) last = null;
-        else { var k = Object.keys(ptrs)[0]; last = {x: ptrs[k].x, y: ptrs[k].y}; }
+        var k = Object.keys(ptrs);
+        if (k.length === 0) { last = null; dlg.classList.remove("drag"); }
+        else last = {x: ptrs[k[0]].x, y: ptrs[k[0]].y};
       }
       dlg.addEventListener("pointerup", up);
       dlg.addEventListener("pointercancel", up);
       dlg.addEventListener("wheel", function (e) {
-        if (!e.ctrlKey) return;
         e.preventDefault();
-        zoomAt(e.clientX, e.clientY, s * Math.exp(-e.deltaY / 200));
+        zoomAt(e.clientX, e.clientY, s * Math.exp(-e.deltaY / (e.ctrlKey ? 100 : 400)));
       }, {passive: false});
-      addEventListener("resize", function () { if (dlg && dlg.open) { var r = s; fit(); s = r; draw(); } });
+      addEventListener("resize", function () { if (dlg && dlg.open) { var r = s; fit(); s = Math.max(minS, r); draw(); } });
     }
     var ld = dlg.querySelector(".zload");
     dlg.className = "zdlg " + (cls || "");

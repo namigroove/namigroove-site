@@ -91,3 +91,9 @@ header.top nav{align-items:center}
 .sdlg .sbox{margin:12px 0 0;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;font-size:13px;line-height:1.7;white-space:pre-line;word-break:break-all}
 .fcredit{margin:0 auto 28px;padding-inline:20px;max-width:var(--w,640px);text-align:center;font-size:11px;line-height:1.7;color:#f1e2dc;opacity:.85}
 .gap{display:inline-block;width:2px}
+dialog.zdlg.pan{cursor:grab}
+dialog.zdlg.pan.drag{cursor:grabbing}
+dialog.zdlg .zbar{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:2;display:flex;gap:6px}
+dialog.zdlg .zbar button{font:inherit;font-size:16px;line-height:1;min-width:42px;height:38px;padding:0 12px;color:#fff;background:rgba(40,20,20,.7);border:2px solid #fff;border-radius:999px;cursor:pointer}
+dialog.zdlg .zhelp{position:fixed;right:12px;bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:1;margin:0;font-size:12px;color:#fff;background:rgba(40,20,20,.7);padding:6px 12px;border-radius:12px;text-align:right;max-width:calc(100vw - 190px);line-height:1.5;pointer-events:none}
+.mvrow{margin-top:14px}
