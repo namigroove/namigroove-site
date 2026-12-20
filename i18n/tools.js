@@ -23,5 +23,12 @@ NamiI18n.add({
 "リズム": "Rhythm",
 "スコア": "Score",
 "ズレ診断": "Timing check",
-"合成音声": "Synth voice"
+"合成音声": "Synth voice",
+"文字あそび": "Text play",
+"SNSなどにコピペできる、文字の変換と記号のツールです。": "Tools for converting text and picking symbols, ready to copy and paste into social media and more.",
+"おしゃれ文字ジェネレーター": "Stylish text generator",
+"入力した文字を、太字・筆記体・バブル・縦書きなど80種類以上のおしゃれ文字に変換。取り消し線・下線をつけたり、記号を選んだりも同じページで。": "Turn what you type into 80+ stylish text styles such as bold, script, bubble and vertical. Add strikethrough or underline, and pick symbols, all on the same page.",
+"文字変換": "Text styles",
+"取り消し線": "Strikethrough",
+"記号": "Symbols"
 });
