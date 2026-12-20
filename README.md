@@ -9,6 +9,7 @@
 - `about.html` 「#namigroovetools を作った理由」※namigroove.com/tools/about/ で表示
 - `bpmms.html` BPMmsCalculator(元は namigroove/BPMmsCalculator)※namigroove.com/tools/bpmms/ で表示
 - `brass.html` / `brass-fingering.js` 金管楽器運指表(トランペット・ホルン・トロンボーン・ユーフォニアム・チューバ)※namigroove.com/tools/brass/
+- `cooltext.html` おしゃれ文字ジェネレーター(80種類以上の文字変換・取り消し線などの線づけ・記号選択。1ファイル完結)※namigroove.com/tools/cooltext/ で表示(多言語はGoogle翻訳方式)
 - `gacha.html` / `gacha-words.js` お題ガチャ(言葉のリストは gacha-words.js。すべてオリジナル)※namigroove.com/tools/gacha/
 - `voicevox-pitch.html` VOICEVOXトーク音程エディタ(VOICEVOXエンジンにつないで、モーラごとの音程・長さをピアノロールで編集して合成。1ファイル完結)※namigroove.com/tools/voicevox-pitch/ で表示(tools.html に掲載済み。多言語化はこれから)
 - `chimera/` CHIMERA歌声レンダラー(ビルド用の build.sh と overlay。Actions で /tools/chimera/ にビルド)※namigroove.com/tools/chimera/

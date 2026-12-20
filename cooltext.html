@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>おしゃれ文字ジェネレーター(フォント変換・取り消し線・記号) – なみぐる！</title>
+<link rel="canonical" href="https://www.namigroove.com/tools/cooltext/">
+<meta name="description" content="入力した文字を、太字・筆記体・バブル・縦書き・ローマ字など80種類以上のおしゃれ文字に変換。取り消し線・下線などの線づけと、記号・シンボルの選択も同じページで。X・Instagram・LINE・Discordにそのままコピペできる無料ツール。">
+<meta property="og:title" content="おしゃれ文字ジェネレーター(フォント変換・取り消し線・記号) – なみぐる！">
+<meta property="og:description" content="入力した文字を80種類以上のおしゃれ文字に変換。取り消し線・下線の線づけと、記号・シンボルの選択も同じページで。コピペで使える無料ツール。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.namigroove.com/tools/cooltext/">
+<meta property="og:image" content="https://namigroove.github.io/namigroove-site/img/cooltext/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://namigroove.github.io/namigroove-site/nami-cursor.js"></script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="https://www.namigroove.com/wp-content/uploads/2021/05/cropped-%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-2021-05-08-191247-32x32.png" sizes="32x32">
+<link rel="icon" href="https://www.namigroove.com/wp-content/uploads/2021/05/cropped-%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-2021-05-08-191247-192x192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="https://namigroove.github.io/namigroove-site/img/icons/cooltext-180.png">
+<link rel="manifest" href="https://namigroove.github.io/namigroove-site/manifest-cooltext.webmanifest">
+<meta name="apple-mobile-web-app-title" content="おしゃれ文字">
+<meta name="theme-color" content="#396cdf">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=DM+Mono:wght@400;500&display=swap">
+<style>
+[hidden]{display:none!important}img{max-width:100%}
+@font-face{font-family:"MaruMinyaM";src:url("fonts/x12y12pxMaruMinyaM.woff2") format("woff2");font-display:swap}
+:root{
+  --paper:#f5f8fe;--ink:#101f45;--ink-soft:#4a5a80;--line:#d5e0f5;
+  --sea:#2c5ccc;--wash:#e3ebfb;--coral:#a2511f;--chip:#ffffff;--head:#396cdf;
+  --ok:#0e8a6c;--warn:#d0436b;--panel:#ffffff;--gold:#c98a12;
+  --f-display:"MaruMinyaM","Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+  --f-body:"MaruMinyaM","Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+  --f-mono:"MaruMinyaM","DM Mono",ui-monospace,monospace;
+  /* 変換結果の表示用。ドット絵フォントには数学記号や結合文字がないので、ここだけ記号に強いフォントを使う */
+  --f-out:"Segoe UI","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Segoe UI Symbol","Segoe UI Emoji","Noto Sans Math","Cambria Math","Apple Symbols",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0b1430;--ink:#e6ecfb;--ink-soft:#9fb0d6;--line:#22305a;--sea:#7fa3f5;--wash:#142350;--coral:#f0a36b;--chip:#121d40;--head:#396cdf;
+  --ok:#4fd1ac;--warn:#f48aa6;--panel:#101b3d;--gold:#f0c05a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0b1430;--ink:#e6ecfb;--ink-soft:#9fb0d6;--line:#22305a;--sea:#7fa3f5;--wash:#142350;--coral:#f0a36b;--chip:#121d40;--head:#396cdf;
+  --ok:#4fd1ac;--warn:#f48aa6;--panel:#101b3d;--gold:#f0c05a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;font-synthesis:none}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:4px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--head);color:#fff}
+header.top .wrap{max-width:1080px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{display:flex;align-items:center;text-decoration:none;color:#fff;font-family:var(--f-display);font-size:20px}
+.logo img{display:block;height:40px;width:auto}
+header.top nav.main{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;font-weight:500}
+header.top nav a{color:rgba(255,255,255,.82);text-decoration:none}
+header.top nav a:hover,header.top nav a[aria-current]{color:#fff}
+@media (max-width:640px){header.top nav.main{gap:10px;font-size:12px;flex-wrap:nowrap;white-space:nowrap}}
+.lang{border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:0 8px;line-height:1.6;font-family:"DM Mono",ui-monospace,monospace;font-size:11px!important;letter-spacing:.05em}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--sea);margin:0}
+.eb-link{color:inherit;text-decoration:none;border-bottom:1px dashed currentColor}
+.eb-link:hover{border-bottom-style:solid}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.25;margin-top:8px}
+h2{font-family:var(--f-display);font-weight:400;font-size:20px}
+h3{font-family:var(--f-display);font-weight:400;font-size:16px;margin:22px 0 8px;color:var(--ink)}
+.intro{padding-block:40px 16px}
+.intro p.lead{margin:12px 0 0;color:var(--ink-soft);font-size:14px}
+.note-s{font-size:12px;color:var(--ink-soft);margin:12px 0 0}
+
+/* 入力 */
+.inbox{position:relative;margin-bottom:16px}
+textarea{font:inherit;color:inherit}
+#src{display:block;width:100%;min-height:92px;max-height:40vh;resize:vertical;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 44px 34px 16px;font-size:17px;line-height:1.6;outline:none;font-family:var(--f-out)}
+#src:focus{border-color:var(--sea)}
+.clearbtn{position:absolute;right:8px;top:8px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--ink-soft);font-size:18px;cursor:pointer}
+.clearbtn:hover{background:var(--wash)}
+.counter{position:absolute;right:14px;bottom:8px;display:flex;gap:12px;font:11px var(--f-mono);color:var(--ink-soft);pointer-events:none}
+.counter .over{color:var(--warn);font-weight:700}
+
+/* タブ */
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--wash);margin-bottom:20px}
+.tabs button{font:500 15px var(--f-body);border:0;border-radius:999px;padding:10px 4px;background:transparent;color:var(--ink-soft);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(16,31,69,.12)}
+@media (max-width:480px){.tabs button{font-size:13px}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 18px 18px;margin-bottom:24px}
+@media (max-width:480px){.panel{padding:16px 12px 14px}}
+
+/* 操作部品 */
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn,.seg button,.chip{font:500 13px var(--f-body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;line-height:1.5;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.btn:hover,.chip:hover,.seg button:hover{border-color:var(--sea)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button[aria-pressed="true"],.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-top:10px;scrollbar-width:thin}
+.chip{flex:none}
+.chip .n{opacity:.6;margin-left:4px;font-size:11px}
+.search,select{font:inherit;font-size:14px;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;outline:none}
+.search{flex:1 1 160px;min-width:120px}
+.search:focus,select:focus{border-color:var(--sea)}
+.go{font:700 15px var(--f-body);border:0;border-radius:999px;padding:11px 30px;background:var(--head);color:#fff;cursor:pointer}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);cursor:pointer}
+.meta{font-size:12px;color:var(--ink-soft);margin:6px 0 10px}
+
+/* 変換結果のカード */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.sc{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 12px;cursor:pointer;min-width:0;transition:border-color .15s,transform .08s;outline:none;text-align:left;font:inherit;color:inherit;display:block;width:100%}
+.sc:hover,.sc:focus-visible{border-color:var(--sea)}
+.sc:active{transform:scale(.99)}
+.sc.copied{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+.sc .hd{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft)}
+.sc .nm{font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc .sp{flex:1}
+.sc .rank{color:var(--gold);font-weight:700}
+.badge{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 7px;background:var(--wash)}
+.star{border:0;background:transparent;color:var(--ink-soft);font-size:17px;line-height:1;padding:2px 4px;cursor:pointer}
+.star.on{color:var(--gold)}
+.sc .out{margin-top:6px;font:19px/1.55 var(--f-out);white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.sc .ft{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:11px;color:var(--ink-soft)}
+.empty{color:var(--ink-soft);text-align:center;padding:36px 0;font-size:14px}
+.bigout{margin:14px 0;border:1px dashed var(--line);border-radius:14px;background:var(--wash);padding:16px;font:26px/1.7 var(--f-out);white-space:pre-wrap;overflow-wrap:anywhere;min-height:76px}
+
+/* 記号 */
+.tray{display:block;width:100%;min-height:64px;resize:vertical;background:var(--chip);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font:22px/1.5 var(--f-out);outline:none}
+.tray:focus{border-color:var(--sea)}
+.syms{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:6px}
+.sy{border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font:22px/1 var(--f-out);height:46px;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sy:hover{border-color:var(--sea);background:var(--wash)}
+.sy:active{transform:scale(.94)}
+.recent{margin-top:14px}
+.recent .lb{font-size:12px;color:var(--ink-soft);margin:0 0 4px}
+
+/* シート(ランキング・履歴) */
+.overlay{position:fixed;inset:0;background:rgba(10,20,50,.5);z-index:50;display:none}
+.overlay.show{display:block}
+.sheet{position:fixed;z-index:60;background:var(--panel);border:1px solid var(--line);display:none;flex-direction:column;right:0;top:0;bottom:0;width:min(440px,100vw);border-radius:16px 0 0 16px}
+.sheet.show{display:flex}
+@media (max-width:640px){.sheet{top:auto;left:0;right:0;width:100%;max-height:82vh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sheet-b{overflow:auto;padding:10px 16px 20px}
+.note{font-size:12px;color:var(--ink-soft);line-height:1.6;margin:0 0 8px}
+.rk{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.rk:hover .rkname{color:var(--sea)}
+.rknum{font-family:var(--f-display);font-size:18px;text-align:center;color:var(--ink-soft)}
+.rkname{font-size:13px;font-weight:700}
+.rkprev{font:15px var(--f-out);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.bar{height:4px;background:var(--wash);border-radius:4px;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sea)}
+.rkc{font-size:12px;color:var(--ink-soft);text-align:right}
+.hi{padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.hi:hover .hitext{color:var(--sea)}
+.hitext{font:16px var(--f-out);white-space:pre-wrap;overflow-wrap:anywhere;max-height:4.8em;overflow:hidden}
+.himeta{font-size:11px;color:var(--ink-soft);margin-top:3px}
+
+.how{font-size:13px;color:var(--ink-soft);line-height:1.8}
+.how h2{font-size:15px;color:var(--ink);margin:0 0 8px}
+.how ul{margin:0 0 14px;padding-left:1.2em}
+.how li{margin-bottom:6px}
+.how li b{color:var(--ink)}
+
+footer{padding-block:28px 40px;font-size:12px;color:var(--ink-soft)}
+footer a{color:var(--sea)}
+.share-row{display:flex;justify-content:center;align-items:center;gap:14px;padding:4px 16px 24px;flex-wrap:wrap}
+.share-label{font-size:12px;color:var(--ink-soft);width:100%;text-align:center;margin-bottom:2px}
+.sh{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:0;padding:0;cursor:pointer;text-decoration:none;transition:transform .15s}
+.sh:hover{transform:translateY(-2px)}
+.sh svg{width:20px;height:20px}
+.sh-x{background:#000}.sh-line{background:#06c755}.sh-line svg{width:26px;height:26px}.sh-share{background:#396cdf}
+.ng-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#101f45;color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;z-index:99;transition:all .25s;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ng-toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+.foot-links a{display:inline-flex;align-items:center;gap:4px}.foot-links .fi{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.foot-links .fi .fill{fill:currentColor;stroke:none}
+</style>
+<!-- アクセス解析(旧WordPressのSite Kitと同じタグ) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PZKLX0PTPC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("set","linker",{"domains":["www.namigroove.com"]});gtag("js",new Date());gtag("config","G-PZKLX0PTPC");</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PTZ6VW4');</script>
+<style id="hdr-fit">
+/* ヘッダー:スマホではロゴを少し小さくしてメニューと並べる */
+header.top .logo{flex:none}
+@media (max-width:640px){header.top .wrap{gap:10px}header.top .logo img{height:30px}header.top nav.main{gap:9px}}
+@media (max-width:430px){header.top .logo img{height:24px}header.top nav.main{gap:8px;font-size:11.5px}}
+@media (max-width:374px){header.top nav.main .opt{display:none}}
+@media (max-width:340px){header.top .logo img{height:20px}header.top nav.main{gap:7px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"おしゃれ文字ジェネレーター(フォント変換・取り消し線・記号)","url":"https://www.namigroove.com/tools/cooltext/","description":"入力した文字を80種類以上のおしゃれ文字に変換。取り消し線・下線の線づけと、記号・シンボルの選択も同じページで。コピペで使える無料ツール。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"文字変換","operatingSystem":"Windows, macOS, iOS, Android(Webブラウザ)","browserRequirements":"JavaScriptが有効なブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"featureList":["80種類以上のおしゃれ文字・フォント変換","取り消し線・下線・斜線などの線づけ","記号・シンボルの選択","ワンタップでコピー"],"author":{"@type":"Person","name":"なみぐる","alternateName":"namigroove","url":"https://www.namigroove.com/"},"image":"https://namigroove.github.io/namigroove-site/img/cooltext/ogp.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"なみぐる！","item":"https://www.namigroove.com/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://www.namigroove.com/tools/"},{"@type":"ListItem","position":3,"name":"おしゃれ文字ジェネレーター","item":"https://www.namigroove.com/tools/cooltext/"}]}]}</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo-still.webp?v=1" data-anim="img/logo.webp?v=2" alt="なみぐる！" width="180" height="40" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>なみぐる！</span></a>
+    <nav class="main" aria-label="メインメニュー">
+      <a href="works.html" translate="no">Works</a>
+      <a href="tools.html" translate="no">Tools</a>
+      <a href="index.html#notes"><span class="mochi" translate="no">₺ƾらせ</span></a>
+      <a href="index.html#links" class="opt">リンク</a>
+      <a href="index.html#contact">依頼</a>
+      <a href="?lang=en" class="lang" id="toEN" data-lang translate="no">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <p class="eyebrow"><a class="eb-link" href="tools.html" title="ツール一覧へ">TOOLS ›</a></p>
+    <h1>おしゃれ文字ジェネレーター</h1>
+    <p class="lead">文字を入れると、ふつうの文字として貼り付けられる「おしゃれ文字」に変換します。取り消し線をつけたり、記号を選んだりもできます。X・Instagram・LINE・Discordにそのままコピペできます。</p>
+  </div>
+
+  <div class="inbox">
+    <textarea id="src" rows="3" placeholder="ここに文字を入力(例: Hello World / こんにちは 2026)" spellcheck="false" autocomplete="off" aria-label="変換する文字"></textarea>
+    <button class="clearbtn" id="clear" type="button" title="クリア" aria-label="入力をクリア">×</button>
+    <div class="counter" id="counter"></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="機能">
+    <button type="button" role="tab" id="t-font" aria-selected="true" data-tab="font">おしゃれ文字</button>
+    <button type="button" role="tab" id="t-line" aria-selected="false" data-tab="line">取り消し線</button>
+    <button type="button" role="tab" id="t-symbol" aria-selected="false" data-tab="symbol">記号・シンボル</button>
+  </div>
+
+  <!-- おしゃれ文字 -->
+  <section class="panel" id="p-font" aria-labelledby="t-font">
+    <div class="row">
+      <input class="search" id="q" type="search" placeholder="スタイル名で検索(例: 筆記体, bold, 縦)" aria-label="スタイルを検索">
+      <select id="sort" aria-label="並び順">
+        <option value="default">おすすめ順</option>
+        <option value="popular">人気順(コピー数)</option>
+        <option value="recent">最近使った順</option>
+        <option value="name">名前順</option>
+      </select>
+      <button class="btn" type="button" id="openRank">ランキング</button>
+      <button class="btn" type="button" id="openHist">履歴</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="meta" id="meta"></div>
+    <div class="sgrid" id="grid"></div>
+    <p class="note-s">カードをタップするとコピーできます。☆でお気に入り。人気・お気に入り・履歴はこの端末のブラウザにだけ保存されます。</p>
+  </section>
+
+  <!-- 取り消し線 -->
+  <section class="panel" id="p-line" aria-labelledby="t-line" hidden>
+    <h2>線をつける</h2>
+    <p class="note-s" style="margin:4px 0 12px">入力した文字に、線を重ねます。複数選ぶと組み合わせられます。</p>
+    <div class="seg" id="lineSeg" role="group" aria-label="線の種類"></div>
+    <p style="margin:12px 0 0"><label class="chk"><input type="checkbox" id="lineSkip"> 空白には線をつけない</label></p>
+    <div class="bigout" id="lineOut" aria-live="polite"></div>
+    <div class="row"><button class="go" type="button" id="lineCopy">コピー</button></div>
+
+    <h3>ひとつずつ</h3>
+    <div class="sgrid" id="lineGrid"></div>
+
+    <h3>記法で消す(Discord・Slackなど)</h3>
+    <div class="sgrid" id="mdGrid"></div>
+    <p class="note-s">線は「結合文字」という文字を各文字の後ろに足して表しています。日本語(ひらがな・カタカナ・漢字)では、線の位置がずれたり、アプリによっては表示されなかったりします。Xなど記法が使えない場所では上の結合文字を、DiscordやSlackでは記法のほうがきれいに出ます。</p>
+  </section>
+
+  <!-- 記号 -->
+  <section class="panel" id="p-symbol" aria-labelledby="t-symbol" hidden>
+    <textarea class="tray" id="tray" rows="2" placeholder="記号をタップするとここに入ります" spellcheck="false" aria-label="選んだ記号"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="go" type="button" id="trayCopy">コピー</button>
+      <button class="btn" type="button" id="trayBack">1字戻す</button>
+      <button class="btn" type="button" id="trayToSrc">入力欄に入れる</button>
+      <button class="btn" type="button" id="trayClear">消す</button>
+      <label class="chk"><input type="checkbox" id="symQuick"> タップですぐコピー</label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <input class="search" id="q2" type="search" placeholder="カテゴリを検索(例: 矢印, ハート, 音符)" aria-label="カテゴリを検索">
+    </div>
+    <div class="chips" id="symChips"></div>
+    <div class="syms" id="symGrid"></div>
+    <div class="recent" id="recentBox" hidden>
+      <p class="lb">最近使った記号</p>
+      <div class="syms" id="recentGrid"></div>
+    </div>
+    <p class="note-s">表示できる記号は、使うアプリやフォントによって変わります。□や?で表示される場合は、その環境のフォントにない記号です。</p>
+  </section>
+
+  <section class="how">
+    <h2>使うときのヒント</h2>
+    <ul>
+      <li><b>おしゃれ文字</b>:太字や筆記体に見える文字は、実は別の文字(数学用の英数字など)です。そのため、英数字にだけ効きます。ひらがな・カタカナ・漢字は、囲み文字・縦書き・ローマ字・飾り枠など日本語向けのスタイルを使ってください。</li>
+      <li><b>検索や読み上げ</b>:変換した文字は、文字として検索にかからなかったり、読み上げソフトが読めなかったりします。名前やハッシュタグ、大事な連絡には使いすぎないほうが安心です。</li>
+      <li><b>Xの文字数</b>:カードの「X換算」は、全角が2、半角が1、絵文字が2という数え方での目安です。</li>
+    </ul>
+  </section>
+</main>
+
+<div class="overlay" id="overlay"></div>
+<section class="sheet" id="rankSheet" aria-label="人気ランキング">
+  <div class="sheet-h"><h2>人気ランキング</h2><button class="btn" type="button" data-close>閉じる</button></div>
+  <div class="sheet-b">
+    <p class="note">コピー回数で集計します(この端末のみ)。行をタップすると、そのスタイルでコピーします。</p>
+    <div id="rankList"></div>
+    <p style="margin-top:16px"><button class="btn" type="button" id="resetRank">集計をリセット</button></p>
+  </div>
+</section>
+<section class="sheet" id="histSheet" aria-label="コピー履歴">
+  <div class="sheet-h"><h2>コピー履歴</h2><button class="btn" type="button" data-close>閉じる</button></div>
+  <div class="sheet-b">
+    <p class="note">最新50件まで保存。タップで再コピーします。</p>
+    <div id="histList"></div>
+    <p style="margin-top:16px"><button class="btn" type="button" id="clearHist">履歴を消す</button></p>
+  </div>
+</section>
+
+<footer>
+<div class="share-row">
+  <span class="share-label">このページをシェア</span>
+  <a class="sh sh-x" href="https://x.com/intent/post?text=%E3%81%8A%E3%81%97%E3%82%83%E3%82%8C%E6%96%87%E5%AD%97%E3%82%B8%E3%82%A7%E3%83%8D%E3%83%AC%E3%83%BC%E3%82%BF%E3%83%BC%20%E2%80%93%20%E3%81%AA%E3%81%BF%E3%81%90%E3%82%8B%EF%BC%81%20%23namigroovetools&amp;url=https%3A%2F%2Fwww.namigroove.com%2Ftools%2Fcooltext%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+  <a class="sh sh-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.namigroove.com%2Ftools%2Fcooltext%2F" target="_blank" rel="noopener" aria-label="LINEで送る"><svg viewBox="2.2 3 19.6 19" aria-hidden="true"><path fill="#fff" d="M12 3.5c-5.2 0-9.3 3.4-9.3 7.6 0 3.8 3.3 6.9 7.7 7.5.4.1.6.3.6.6l-.1 2.1c0 .4.3.6.7.4 2.4-1.4 7.7-4.6 9.3-7.7.6-1 .9-1.9.9-2.9 0-4.2-4.2-7.6-9.8-7.6z"/><text x="12" y="13.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="6.2" fill="#06c755">LINE</text></svg></a>
+  <button class="sh sh-share" type="button" id="shareBtn" aria-label="リンクを共有"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></svg></button>
+</div>
+<div class="wrap foot"><a href="tools.html">← ツール一覧</a><nav class="foot-links" aria-label="サイト情報"><a href="https://www.namigroove.com/privacy-policy/"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="M12 16.2s-3.2-2-3.2-4.2a1.7 1.7 0 0 1 3.2-.8 1.7 1.7 0 0 1 3.2.8c0 2.2-3.2 4.2-3.2 4.2z" class="fill"/></svg>プライバシーポリシー</a><a href="https://www.namigroove.com/links/"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>相互リンク</a></nav></div></footer>
+
+<script>
+"use strict";
+/* ============ ユーティリティ ============ */
+const cps = s => Array.from(s);
+const seg = (typeof Intl !== "undefined" && Intl.Segmenter) ? new Intl.Segmenter("ja", {granularity: "grapheme"}) : null;
+const graphemes = s => seg ? Array.from(seg.segment(s), x => x.segment) : Array.from(s);
+const fcp = String.fromCodePoint;
+function table(from, to){ const a = cps(from), b = cps(to), m = {}; a.forEach((c,i)=>{ if(b[i]!==undefined) m[c]=b[i]; }); return m; }
+function mapBy(m, opt={}){
+  return s => cps(s).map(c => {
+    if (m[c] !== undefined) return m[c];
+    if (opt.ci){ const l=c.toLowerCase(), u=c.toUpperCase(); if(m[l]!==undefined) return m[l]; if(m[u]!==undefined) return m[u]; }
+    return c;
+  }).join("");
+}
+/* 数学用英数字（Mathematical Alphanumeric Symbols） */
+function alpha(up, low, dig, ex={}){
+  return s => cps(s).map(c => {
+    if (ex[c]) return ex[c];
+    const k = c.codePointAt(0);
+    if (k>=65 && k<=90 && up!=null) return fcp(up + k - 65);
+    if (k>=97 && k<=122 && low!=null) return fcp(low + k - 97);
+    if (k>=48 && k<=57 && dig!=null) return fcp(dig + k - 48);
+    return c;
+  }).join("");
+}
+const combine = mark => s => cps(s).map(c => /[\s]/.test(c) ? c : c + mark).join("");
+const perLine = fn => s => s.split("\n").map(l => l.length ? fn(l) : l).join("\n");
+const joinChars = sep => perLine(l => graphemes(l).filter(g=>g!==" ").join(sep));
+function hash(s){ let h=2166136261; for (let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619);} return h>>>0; }
+function rng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; let t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function range(a,b){ const r=[]; for(let i=a;i<=b;i++) r.push(fcp(i)); return r; }
+
+/* ============ 英字系テーブル ============ */
+const LOW="abcdefghijklmnopqrstuvwxyz", UP="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const smallCaps = table(LOW, "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡxʏᴢ");
+const supT = Object.assign(table(LOW,"ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖᑫʳˢᵗᵘᵛʷˣʸᶻ"), table(UP,"ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾQᴿˢᵀᵁⱽᵂˣʸᶻ"), table("0123456789+-=()","⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾"));
+const subT = Object.assign(table(LOW,"ₐbcdₑfgₕᵢⱼₖₗₘₙₒₚqᵣₛₜᵤᵥwₓyz"), table("0123456789+-=()","₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎"));
+const flipT = Object.assign(
+  table(LOW,"ɐqɔpǝɟƃɥᴉɾʞlɯuodbɹsʇnʌʍxʎz"),
+  table(UP,"∀ꓭƆꓷƎℲ⅁HIſꓘ˥WNOԀÒꓤS⊥∩ΛMX⅄Z"),
+  table("0123456789","0ƖᄅƐㄣϛ9ㄥ86"),
+  {".":"˙",",":"'","'":",","\"":"„","?":"¿","!":"¡","(":")",")":"(","[":"]","]":"[","{":"}","}":"{","<":">",">":"<","_":"‾","&":"⅋",";":"؛","‿":"⁀"});
+const currencyT = table(UP,"₳฿₵ĐɆ₣₲ⱧłJ₭Ⱡ₥₦Ø₱QⱤ₴₮ɄV₩ӾɎⱫ");
+const greekT = table(UP,"ΛßƇDΣҒƓΉΊJҠŁΜΠΘƤǪЯƧƬЦVЩΧΨΖ");
+const cyrT = table(UP,"ДБҀↁЄFБНІЈЌLМИФРQЯЅГЦVЩЖЧZ");
+const brailleT = table(LOW,"⠁⠃⠉⠙⠑⠋⠛⠓⠊⠚⠅⠇⠍⠝⠕⠏⠟⠗⠎⠞⠥⠧⠺⠭⠽⠵");
+// 点字の数字は数符付き2文字
+"1234567890".split("").forEach((d,i)=>{ brailleT[d] = "⠼" + "⠁⠃⠉⠙⠑⠋⠛⠓⠊⠚"[i]; });
+const morseT = {a:".-",b:"-...",c:"-.-.",d:"-..",e:".",f:"..-.",g:"--.",h:"....",i:"..",j:".---",k:"-.-",l:".-..",m:"--",n:"-.",o:"---",p:".--.",q:"--.-",r:".-.",s:"...",t:"-",u:"..-",v:"...-",w:".--",x:"-..-",y:"-.--",z:"--..",
+  "0":"-----","1":".----","2":"..---","3":"...--","4":"....-","5":".....","6":"-....","7":"--...","8":"---..","9":"----.",".":".-.-.-",",":"--..--","?":"..--..","!":"-.-.--","/":"-..-.","@":".--.-.","-":"-....-"};
+
+const scriptEx = {B:"ℬ",E:"ℰ",F:"ℱ",H:"ℋ",I:"ℐ",L:"ℒ",M:"ℳ",R:"ℛ",e:"ℯ",g:"ℊ",o:"ℴ"};
+const frakEx = {C:"ℭ",H:"ℌ",I:"ℑ",R:"ℜ",Z:"ℨ"};
+const dsEx = {C:"ℂ",H:"ℍ",N:"ℕ",P:"ℙ",Q:"ℚ",R:"ℝ",Z:"ℤ"};
+
+function encl(up, low, dig0, dig1to9){ // 囲み英数字
+  return s => cps(s).map(c=>{
+    const k=c.codePointAt(0);
+    if(k>=65&&k<=90){ if(up!=null) return fcp(up+k-65); if(low!=null) return fcp(low+k-65); }
+    if(k>=97&&k<=122){ if(low!=null) return fcp(low+k-97); if(up!=null) return fcp(up+k-97); }
+    if(k===48&&dig0) return dig0;
+    if(k>=49&&k<=57&&dig1to9!=null) return fcp(dig1to9+k-49);
+    return c;
+  }).join("");
+}
+const fullwidth = s => cps(s).map(c=>{ const k=c.codePointAt(0); if(k===32) return "　"; if(k>=0x21&&k<=0x7e) return fcp(k+0xFEE0); return c; }).join("");
+const halfwidthAscii = s => cps(s).map(c=>{ const k=c.codePointAt(0); if(k===0x3000) return " "; if(k>=0xFF01&&k<=0xFF5E) return fcp(k-0xFEE0); return c; }).join("");
+
+/* Zalgo */
+const ZU = [].concat(range(0x300,0x314),range(0x33D,0x344),["͆"],range(0x34A,0x34C),range(0x350,0x352),["͗","͛"],range(0x363,0x36F));
+const ZD = [].concat(range(0x316,0x319),range(0x31C,0x333),range(0x339,0x33C),range(0x347,0x349),range(0x34D,0x34E),range(0x353,0x356),range(0x359,0x35A));
+const ZM = range(0x334,0x338);
+function zalgo(level){
+  return s => { const r = rng(hash(s)+level); return cps(s).map(c=>{
+    if(/\s/.test(c)) return c;
+    let o=c; const nu=Math.floor(r()*level*1.6)+1, nd=Math.floor(r()*level*1.6)+1, nm=level>3?Math.floor(r()*2):0;
+    for(let i=0;i<nu;i++) o+=ZU[Math.floor(r()*ZU.length)];
+    for(let i=0;i<nm;i++) o+=ZM[Math.floor(r()*ZM.length)];
+    for(let i=0;i<nd;i++) o+=ZD[Math.floor(r()*ZD.length)];
+    return o; }).join(""); };
+}
+
+/* ============ 日本語系 ============ */
+const hira2kata = s => s.replace(/[ぁ-ゖゝゞ]/g, c => String.fromCharCode(c.charCodeAt(0)+0x60));
+const kata2hira = s => s.replace(/[ァ-ヶヽヾ]/g, c => String.fromCharCode(c.charCodeAt(0)-0x60));
+const swapKana = s => s.replace(/[ぁ-ゖ]|[ァ-ヶ]/g, c => { const k=c.charCodeAt(0); return String.fromCharCode(k<0x30A0?k+0x60:k-0x60); });
+
+const HK_BASE = table("アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲンァィゥェォッャュョー。「」、・゛゜",
+                      "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜｦﾝｧｨｩｪｫｯｬｭｮｰ｡｢｣､･ﾞﾟ");
+const HK = Object.assign({}, HK_BASE);
+cps("ガギグゲゴザジズゼゾダヂヅデドバビブベボ").forEach(c=>{ HK[c] = HK_BASE[String.fromCharCode(c.charCodeAt(0)-1)] + "ﾞ"; });
+cps("パピプペポ").forEach(c=>{ HK[c] = HK_BASE[String.fromCharCode(c.charCodeAt(0)-2)] + "ﾟ"; });
+HK["ヴ"]="ｳﾞ"; HK["ヮ"]="ﾜ"; HK["ヵ"]="ｶ"; HK["ヶ"]="ｹ";
+const toHalfKana = s => cps(hira2kata(s)).map(c => HK[c] ?? c).join("");
+const HK_REV = {}; Object.keys(HK_BASE).forEach(k=>{ HK_REV[HK_BASE[k]] = k; });
+function toFullKana(s){
+  const a = cps(s), out=[];
+  for (let i=0;i<a.length;i++){
+    const c=a[i], n=a[i+1];
+    if (HK_REV[c] && n==="ﾞ"){ if(c==="ｳ"){ out.push("ヴ"); i++; continue; } const b=HK_REV[c]; const v=String.fromCharCode(b.charCodeAt(0)+1); if("ガギグゲゴザジズゼゾダヂヅデドバビブベボ".includes(v)){ out.push(v); i++; continue; } }
+    if (HK_REV[c] && n==="ﾟ"){ const b=HK_REV[c]; const v=String.fromCharCode(b.charCodeAt(0)+2); if("パピプペポ".includes(v)){ out.push(v); i++; continue; } }
+    out.push(HK_REV[c] ?? c);
+  }
+  return out.join("");
+}
+const smallKanaT = table("あいうえおつやゆよわかけアイウエオツヤユヨワカケクシストヌハヒフヘホムラリルレロ",
+                         "ぁぃぅぇぉっゃゅょゎゕゖァィゥェォッャュョヮヵヶㇰㇱㇲㇳㇴㇵㇶㇷㇸㇹㇺㇻㇼㇽㇾㇿ");
+const dakuten = s => cps(s).map(c => /[\s　]/.test(c) ? c : c + "゙").join("");
+
+/* 縦書き */
+const VERT = table("ー－-—―「」『』（）()【】〔〕［］[]｛｝{}〈〉《》、。,.…‥～〜~：:；;！!？?＝=",
+                   "｜｜｜｜｜﹁﹂﹃﹄︵︶︵︶︻︼︹︺﹇﹈﹇﹈︷︸︷︸︿﹀︽︾︑︒︑︒︙︰≀≀≀︓︓︔︔︕︕︖︖‖‖");
+function vertical(s){
+  const lines = s.split("\n").map(l => graphemes(fullwidth(l)).map(g => VERT[g] ?? g));
+  const max = Math.max(...lines.map(l=>l.length));
+  const rows=[];
+  for(let r=0;r<max;r++){ rows.push(lines.slice().reverse().map(l => l[r] ?? "　").join("　").replace(/[　\s]+$/,"")); }
+  return rows.join("\n");
+}
+function bouten(mark){
+  return s => s.split("\n").map(l => { if(!l) return l; const g=graphemes(l); return g.map(c=> /[\s　]/.test(c) ? c : mark).join("") + "\n" + l; }).join("\n");
+}
+
+/* 漢数字 */
+const KD="〇一二三四五六七八九";
+const toFwDigits = s => s.replace(/[０-９]/g, c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));
+const kanjiDigits = s => toFwDigits(s).replace(/[0-9]/g, d=>KD[+d]);
+function kanjiPos(numStr, daiji){
+  const D = daiji ? "零壱弐参四伍六七八九" : KD;
+  const U = daiji ? ["","拾","百","千"] : ["","十","百","千"];
+  const B = daiji ? ["","萬","億","兆","京","垓"] : ["","万","億","兆","京","垓"];
+  numStr = numStr.replace(/^0+(?=\d)/,"");
+  if (numStr==="0") return D[0];
+  if (numStr.length>24) return numStr.replace(/\d/g,d=>D[+d]);
+  const groups=[]; for(let i=numStr.length;i>0;i-=4) groups.unshift(numStr.slice(Math.max(0,i-4),i));
+  let out="";
+  groups.forEach((g,gi)=>{
+    const bi = groups.length-1-gi; let part="";
+    const gs = g.padStart(4,"0");
+    for(let p=0;p<4;p++){ const d=+gs[p], u=3-p; if(!d) continue; part += (d===1 && u>0 && !daiji) ? U[u] : D[d]+U[u]; }
+    if(part) out += part + B[bi];
+  });
+  return out;
+}
+const kanjiNum = daiji => s => toFwDigits(s).replace(/\d+/g, n => kanjiPos(n, daiji));
+
+/* 囲み（和文） */
+const CIRC_KANJI = {}; cps("一二三四五六七八九十月火水木金土日株有社名特財祝労秘男女適優印注項休写正上中下左右医宗学監企資協夜").forEach((c,i)=>CIRC_KANJI[c]=fcp(0x3280+i));
+const CIRC_KATA = {}; cps("アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヰヱヲ").forEach((c,i)=>CIRC_KATA[c]=fcp(0x32D0+i));
+const PAREN_KANJI = {}; cps("一二三四五六七八九十月火水木金土日株有社名特財祝労代呼学監企資協祭休自至").forEach((c,i)=>PAREN_KANJI[c]=fcp(0x3220+i));
+const SQ_KANJI = {}; cps("手字双デ二多解天交映無料前後再新初終生販声吹演投捕一三遊左中右指走打禁空合満有月申割営配").forEach((c,i)=>SQ_KANJI[c]=fcp(0x1F210+i));
+SQ_KANJI["ほか"]="🈀"; SQ_KANJI["ココ"]="🈁"; SQ_KANJI["サ"]="🈂";
+function circledNum(n){ if(n===0) return "⓪"; if(n<=20) return fcp(0x2460+n-1); if(n<=35) return fcp(0x3251+n-21); if(n<=50) return fcp(0x32B1+n-36); return null; }
+const circLatin = encl(0x24B6, 0x24D0, "⓪", 0x2460);
+function circledJa(s){
+  return toFwDigits(s).replace(/(\d+)|([\s\S])/gu, (m, num, ch) => {
+    if (num){ const n=+num; const c = num.length<=2 ? circledNum(n) : null; return c ?? cps(num).map(d=>circledNum(+d)).join(""); }
+    if (CIRC_KANJI[ch]) return CIRC_KANJI[ch];
+    const kt = hira2kata(ch).normalize("NFD"); const base = kt[0], rest = kt.slice(1);
+    if (CIRC_KATA[base]) return CIRC_KATA[base] + rest;
+    return circLatin(ch);
+  });
+}
+const parenLatin = encl(null, 0x249C, null, 0x2474);
+function parenJa(s){
+  return toFwDigits(s).replace(/(\d+)|([\s\S])/gu, (m, num, ch) => {
+    if (num){ const n=+num; if(n>=1&&n<=20&&num.length<=2) return fcp(0x2474+n-1); return cps(num).map(d=> d==="0"?"(0)":fcp(0x2474+(+d)-1)).join(""); }
+    if (PAREN_KANJI[ch]) return PAREN_KANJI[ch];
+    return parenLatin(ch);
+  });
+}
+const sqLatin = encl(0x1F130, null, null, null);
+function squareJa(s){
+  let t = s.replace(/ほか|ココ/g, m=>SQ_KANJI[m]);
+  return cps(t).map(c => SQ_KANJI[c] ?? sqLatin(c)).join("");
+}
+
+/* ローマ字 */
+const ROMA = {};
+(function(){
+  const base = "あa いi うu えe おo かka きki くku けke こko さsa しshi すsu せse そso たta ちchi つtsu てte とto なna にni ぬnu ねne のno はha ひhi ふfu へhe ほho まma みmi むmu めme もmo やya ゆyu よyo らra りri るru れre ろro わwa ゐi ゑe をo んn がga ぎgi ぐgu げge ごgo ざza じji ずzu ぜze ぞzo だda ぢji づzu でde どdo ばba びbi ぶbu べbe ぼbo ぱpa ぴpi ぷpu ぺpe ぽpo ぁa ぃi ぅu ぇe ぉo ゃya ゅyu ょyo ゎwa ゔvu ゕka ゖke";
+  base.split(" ").forEach(p=>{ const k=cps(p)[0]; ROMA[k]=p.slice(k.length); });
+  const yo = {"き":"ky","に":"ny","ひ":"hy","み":"my","り":"ry","ぎ":"gy","び":"by","ぴ":"py","し":"sh","ち":"ch","じ":"j"};
+  Object.keys(yo).forEach(k=>{ ROMA[k+"ゃ"]=yo[k]+"a"; ROMA[k+"ゅ"]=yo[k]+"u"; ROMA[k+"ょ"]=yo[k]+"o"; });
+  Object.assign(ROMA, {"しぇ":"she","ちぇ":"che","じぇ":"je","ふぁ":"fa","ふぃ":"fi","ふぇ":"fe","ふぉ":"fo","てぃ":"ti","でぃ":"di","とぅ":"tu","どぅ":"du","うぃ":"wi","うぇ":"we","うぉ":"wo","ゔぁ":"va","ゔぃ":"vi","ゔぇ":"ve","ゔぉ":"vo","つぁ":"tsa","てゅ":"tyu","でゅ":"dyu","いぇ":"ye"});
+})();
+function romaji(s){
+  const a = cps(kata2hira(s)); let out="", sokuon=false;
+  for(let i=0;i<a.length;i++){
+    let c=a[i], r=null;
+    if (c==="っ"){ sokuon=true; continue; }
+    if (c==="ー"){ const m=out.match(/[aiueo]$/); out += m?m[0]:"-"; continue; }
+    if (a[i+1] && ROMA[c+a[i+1]]){ r=ROMA[c+a[i+1]]; i++; }
+    else if (ROMA[c]!==undefined) r=ROMA[c];
+    if (r===null){ if(sokuon){ out+="っ"; sokuon=false; } out += c==="、"?", ":c==="。"?". ":c; continue; }
+    if (c==="ん" && /^[aiueoy]/.test(ROMA[a[i+1]]||"")) r="n'";
+    if (sokuon){ out += r.startsWith("ch") ? "t" : r[0]; sokuon=false; }
+    out += r;
+  }
+  if (sokuon) out+="っ";
+  return out;
+}
+
+/* 飾り */
+const wrap = (l, r) => perLine(t => l + t + r);
+const alternating = s => { let i=0; return cps(s).map(c=>{ if(!/[a-z]/i.test(c)) return c; return (i++%2) ? c.toUpperCase() : c.toLowerCase(); }).join(""); };
+
+/* ============ スタイル定義 ============ */
+const CATS = [
+  {id:"all", name:"すべて"},
+  {id:"fav", name:"★ お気に入り"},
+  {id:"font", name:"英字フォント"},
+  {id:"encl", name:"囲み・バブル"},
+  {id:"size", name:"小文字・上付き"},
+  {id:"line", name:"線・結合文字"},
+  {id:"fun", name:"遊び・変形"},
+  {id:"ja", name:"日本語"},
+  {id:"deco", name:"飾り枠"},
+];
+const STYLES = [
+  // 英字フォント
+  {id:"bold", cat:"font", name:"太字（セリフ）", kw:"bold 太字 ボールド", fn: alpha(0x1D400,0x1D41A,0x1D7CE)},
+  {id:"italic", cat:"font", name:"斜体（セリフ）", kw:"italic イタリック", fn: alpha(0x1D434,0x1D44E,null,{h:"ℎ"})},
+  {id:"bolditalic", cat:"font", name:"太字斜体（セリフ）", kw:"bold italic", fn: alpha(0x1D468,0x1D482,0x1D7CE)},
+  {id:"sans", cat:"font", name:"サンセリフ", kw:"sans ゴシック", fn: alpha(0x1D5A0,0x1D5BA,0x1D7E2)},
+  {id:"sansbold", cat:"font", name:"太字（サンセリフ）", kw:"bold sans 太字 ボールド", fn: alpha(0x1D5D4,0x1D5EE,0x1D7EC)},
+  {id:"sansitalic", cat:"font", name:"斜体（サンセリフ）", kw:"italic sans", fn: alpha(0x1D608,0x1D622,0x1D7E2)},
+  {id:"sansbolditalic", cat:"font", name:"太字斜体（サンセリフ）", kw:"bold italic sans", fn: alpha(0x1D63C,0x1D656,0x1D7EC)},
+  {id:"script", cat:"font", name:"筆記体", kw:"script cursive 手書き スクリプト", fn: alpha(0x1D49C,0x1D4B6,null,scriptEx)},
+  {id:"boldscript", cat:"font", name:"筆記体（太字）", kw:"bold script cursive 手書き", fn: alpha(0x1D4D0,0x1D4EA,0x1D7CE)},
+  {id:"fraktur", cat:"font", name:"オールドイングリッシュ", kw:"fraktur gothic old english ゴシック ドイツ", fn: alpha(0x1D504,0x1D51E,null,frakEx)},
+  {id:"boldfraktur", cat:"font", name:"オールドイングリッシュ（太字）", kw:"bold fraktur gothic old english", fn: alpha(0x1D56C,0x1D586,0x1D7CE)},
+  {id:"double", cat:"font", name:"アウトライン（白抜き）", kw:"outline double struck 二重 白抜き 中抜き", fn: alpha(0x1D538,0x1D552,0x1D7D8,dsEx)},
+  {id:"mono", cat:"font", name:"等幅（タイプライター）", kw:"monospace typewriter コード", fn: alpha(0x1D670,0x1D68A,0x1D7F6)},
+  {id:"fullwidth", cat:"font", name:"全角ワイド", kw:"fullwidth aesthetic vaporwave 全角", fn: fullwidth},
+  // 囲み
+  {id:"bubble", cat:"encl", name:"バブル（白丸）", kw:"bubble circle 丸 円", fn: encl(0x24B6,0x24D0,"⓪",0x2460)},
+  {id:"bubbleblack", cat:"encl", name:"バブル（黒丸）", kw:"bubble black circle 黒丸", fn: encl(0x1F150,null,"⓿",0x2776)},
+  {id:"square", cat:"encl", name:"スクエア（白四角）", kw:"square box 四角", fn: encl(0x1F130,null,null,null)},
+  {id:"squareblack", cat:"encl", name:"スクエア（黒四角）", kw:"square black box 黒四角", fn: encl(0x1F170,null,null,null)},
+  {id:"paren", cat:"encl", name:"括弧付き", kw:"parenthesized カッコ", fn: encl(null,0x249C,null,0x2474)},
+  {id:"regional", cat:"encl", name:"地域指示記号（絵文字風）", kw:"regional indicator flag emoji 旗", fn: s => cps(s).map(c=>{ const k=c.toUpperCase().codePointAt(0); return (k>=65&&k<=90)? fcp(0x1F1E6+k-65)+"​" : c; }).join("")},
+  {id:"circlecomb", cat:"encl", name:"丸囲み（結合文字）", kw:"enclosing circle combining", fn: combine("⃝")},
+  {id:"squarecomb", cat:"encl", name:"四角囲み（結合文字）", kw:"enclosing square combining", fn: combine("⃞")},
+  // 小文字・上付き
+  {id:"smallcaps", cat:"size", name:"スモールキャップス", kw:"small caps 小型大文字", fn: s => mapBy(smallCaps)(s.toLowerCase())},
+  {id:"sup", cat:"size", name:"上付き文字", kw:"superscript tiny 小さい 上付", fn: mapBy(supT)},
+  {id:"sub", cat:"size", name:"下付き文字", kw:"subscript 下付", fn: mapBy(subT,{ci:true})},
+  {id:"upper", cat:"size", name:"すべて大文字", kw:"uppercase 大文字", fn: s=>s.toUpperCase()},
+  {id:"lower", cat:"size", name:"すべて小文字", kw:"lowercase 小文字", fn: s=>s.toLowerCase()},
+  // 線
+  {id:"strike", cat:"line", name:"取り消し線", kw:"strikethrough 打ち消し", fn: combine("̶")},
+  {id:"strikeshort", cat:"line", name:"取り消し線（細）", kw:"strikethrough short", fn: combine("̵")},
+  {id:"slash", cat:"line", name:"斜線", kw:"slash スラッシュ", fn: combine("̸")},
+  {id:"underline", cat:"line", name:"下線", kw:"underline アンダーライン", fn: combine("̲")},
+  {id:"dunderline", cat:"line", name:"二重下線", kw:"double underline", fn: combine("̳")},
+  {id:"overline", cat:"line", name:"上線", kw:"overline", fn: combine("̅")},
+  {id:"wave", cat:"line", name:"波線", kw:"tilde wave にょろ", fn: combine("̴")},
+  {id:"xbelow", cat:"line", name:"下に×", kw:"cross below", fn: combine("͓")},
+  {id:"dotbelow", cat:"line", name:"下に点", kw:"dot below", fn: combine("̣")},
+  {id:"heartabove", cat:"line", name:"上に点々", kw:"diaeresis umlaut", fn: combine("̈")},
+  // 遊び
+  {id:"flip", cat:"fun", name:"逆さ文字（上下反転）", kw:"upside down flip 逆さま 反転", fn: s => s.split("\n").reverse().map(l=>cps(mapBy(flipT)(l)).reverse().join("")).join("\n")},
+  {id:"reverse", cat:"fun", name:"逆順", kw:"reverse 逆 反対", fn: perLine(l=>graphemes(l).reverse().join(""))},
+  {id:"zalgo1", cat:"fun", name:"Zalgo（弱）", kw:"zalgo glitch バグ 呪い", fn: zalgo(1)},
+  {id:"zalgo2", cat:"fun", name:"Zalgo（中）", kw:"zalgo glitch バグ 呪い", fn: zalgo(3)},
+  {id:"zalgo3", cat:"fun", name:"Zalgo（強）", kw:"zalgo glitch バグ 呪い", fn: zalgo(6)},
+  {id:"alt", cat:"fun", name:"交互大小（aLtErNaTe）", kw:"alternating mocking spongebob", fn: alternating},
+  {id:"greek", cat:"fun", name:"ギリシャ文字風", kw:"greek faux ギリシャ", fn: mapBy(greekT,{ci:true})},
+  {id:"cyrillic", cat:"fun", name:"ロシア文字風", kw:"cyrillic russian faux ロシア", fn: mapBy(cyrT,{ci:true})},
+  {id:"currency", cat:"fun", name:"通貨記号風", kw:"currency money お金", fn: mapBy(currencyT,{ci:true})},
+  {id:"wide", cat:"fun", name:"文字間スペース", kw:"spaced wide 間隔", fn: joinChars(" ")},
+  {id:"dots", cat:"fun", name:"中点区切り", kw:"dot separated", fn: joinChars("・")},
+  {id:"hearts", cat:"fun", name:"ハート区切り", kw:"heart love", fn: joinChars("♡")},
+  {id:"stars", cat:"fun", name:"キラキラ区切り", kw:"sparkle star", fn: joinChars("✦")},
+  {id:"clap", cat:"fun", name:"拍手区切り👏", kw:"clap emoji", fn: perLine(l=>l.trim().split(/\s+/).join(" 👏 "))},
+  {id:"braille", cat:"fun", name:"点字", kw:"braille", fn: mapBy(brailleT,{ci:true})},
+  {id:"morse", cat:"fun", name:"モールス信号", kw:"morse code", fn: perLine(l=>l.toLowerCase().split(/\s+/).map(w=>cps(w).map(c=>morseT[c]??c).join(" ")).join(" / "))},
+  {id:"binary", cat:"fun", name:"2進数", kw:"binary bit", fn: s => Array.from(new TextEncoder().encode(s)).map(b=>b.toString(2).padStart(8,"0")).join(" ")},
+  // 日本語
+  {id:"h2k", cat:"ja", name:"ひらがな→カタカナ", kw:"katakana カナ", fn: hira2kata},
+  {id:"k2h", cat:"ja", name:"カタカナ→ひらがな", kw:"hiragana かな", fn: kata2hira},
+  {id:"swapkana", cat:"ja", name:"ひらがな⇔カタカナ入れ替え", kw:"swap 反転", fn: swapKana},
+  {id:"halfkana", cat:"ja", name:"半角カナ", kw:"half width ﾊﾝｶｸ", fn: toHalfKana},
+  {id:"fullkana", cat:"ja", name:"半角カナ→全角カナ", kw:"full width", fn: toFullKana},
+  {id:"z2h", cat:"ja", name:"全角→半角（英数記号）", kw:"zenkaku hankaku 半角", fn: halfwidthAscii},
+  {id:"h2z", cat:"ja", name:"半角→全角（英数記号）", kw:"zenkaku 全角", fn: fullwidth},
+  {id:"vertical", cat:"ja", name:"縦書き風", kw:"vertical tate 縦", fn: vertical},
+  {id:"bouten", cat:"ja", name:"傍点（﹅）", kw:"emphasis dot ぼうてん 強調", fn: bouten("﹅")},
+  {id:"bouten2", cat:"ja", name:"傍点（・）", kw:"emphasis dot ぼうてん 強調", fn: bouten("・")},
+  {id:"bouten3", cat:"ja", name:"傍点（結合文字）", kw:"emphasis dot combining", fn: combine("̇")},
+  {id:"kanjidigit", cat:"ja", name:"漢数字（置換）", kw:"kanji number 数字 〇一二", fn: kanjiDigits},
+  {id:"kanjinum", cat:"ja", name:"漢数字（位取り）", kw:"kanji number 千百十 万", fn: kanjiNum(false)},
+  {id:"daiji", cat:"ja", name:"大字（壱弐参）", kw:"daiji 大字 領収書", fn: kanjiNum(true)},
+  {id:"circleja", cat:"ja", name:"丸囲み（和文対応）", kw:"circle 丸 ㋐ ㊗ 囲み", fn: circledJa},
+  {id:"parenja", cat:"ja", name:"括弧囲み（和文対応）", kw:"parenthesized ㈱ 括弧", fn: parenJa},
+  {id:"squareja", cat:"ja", name:"四角囲み（和文対応）", kw:"square 🈂 四角 囲み", fn: squareJa},
+  {id:"smallkana", cat:"ja", name:"小書き文字（ぁぃぅ）", kw:"small kana 小さい", fn: mapBy(smallKanaT)},
+  {id:"dakuten", cat:"ja", name:"濁点化（あ゙）", kw:"dakuten 濁点 叫び", fn: dakuten},
+  {id:"jaspace", cat:"ja", name:"全角スペース区切り", kw:"space 間隔", fn: joinChars("　")},
+  {id:"romaji", cat:"ja", name:"ローマ字（ヘボン式）", kw:"romaji roman ローマ字", fn: romaji},
+  // 飾り枠
+  {id:"w_sumi", cat:"deco", name:"【隅付き括弧】", kw:"bracket 括弧", fn: wrap("【","】")},
+  {id:"w_kagi2", cat:"deco", name:"『二重かぎ括弧』", kw:"bracket 括弧", fn: wrap("『","』")},
+  {id:"w_kagi", cat:"deco", name:"「かぎ括弧」", kw:"bracket 括弧", fn: wrap("「","」")},
+  {id:"w_kikko", cat:"deco", name:"〔亀甲括弧〕", kw:"bracket 括弧", fn: wrap("〔","〕")},
+  {id:"w_nijuyama", cat:"deco", name:"《二重山括弧》", kw:"bracket 括弧", fn: wrap("《","》")},
+  {id:"w_ll", cat:"deco", name:"≪ ≫", kw:"bracket", fn: wrap("≪ "," ≫")},
+  {id:"w_sokuho", cat:"deco", name:"【速報】", kw:"news 速報", fn: wrap("【速報】","")},
+  {id:"w_kiraboshi", cat:"deco", name:"☆彡", kw:"star 星", fn: wrap("☆彡 "," ミ☆")},
+  {id:"w_sparkle", cat:"deco", name:"✧･ﾟ キラキラ", kw:"sparkle kawaii", fn: wrap("✧･ﾟ: *✧･ﾟ:* "," *:･ﾟ✧*:･ﾟ✧")},
+  {id:"w_kawaii", cat:"deco", name:"꒰ ꒱ ゆめかわ", kw:"kawaii cute", fn: wrap("꒰ "," ꒱")},
+  {id:"w_wing", cat:"deco", name:"˗ˏˋ ˎˊ˗", kw:"wing", fn: wrap("˗ˏˋ "," ˎˊ˗")},
+  {id:"w_star", cat:"deco", name:"⋆｡°✩", kw:"star", fn: wrap("⋆｡°✩ "," ✩°｡⋆")},
+  {id:"w_flower", cat:"deco", name:"✿ 花 ✿", kw:"flower", fn: wrap("✿ "," ✿")},
+  {id:"w_heart", cat:"deco", name:"♡ ハート ♡", kw:"heart", fn: wrap("♡ "," ♡")},
+  {id:"w_music", cat:"deco", name:"♪ 音符 ♪", kw:"music", fn: wrap("♪ "," ♪")},
+  {id:"w_royal", cat:"deco", name:"꧁ ꧂ ロイヤル", kw:"royal ornament", fn: wrap("꧁ "," ꧂")},
+  {id:"w_arrow", cat:"deco", name:"»» ««", kw:"arrow", fn: wrap("»» "," ««")},
+  {id:"w_line", cat:"deco", name:"━━ 罫線 ━━", kw:"line 罫線", fn: wrap("━━━ "," ━━━")},
+  {id:"w_play", cat:"deco", name:"▶ ◀", kw:"triangle", fn: wrap("▶ "," ◀")},
+];
+STYLES.forEach((s,i)=>s.order=i);
+const STYLE_BY_ID = Object.fromEntries(STYLES.map(s=>[s.id,s]));
+
+/* ============ 文字数カウント ============ */
+const isEmoji = g => /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(g);
+function xWeight(s){
+  s = s.normalize("NFC"); let n = 0;
+  s = s.replace(/https?:\/\/[^\s]+/g, () => { n += 23; return ""; });
+  for (const g of graphemes(s)){
+    if (isEmoji(g)){ n += 2; continue; }
+    for (const c of g){ const k=c.codePointAt(0);
+      n += ((k<=4351)||(k>=8192&&k<=8205)||(k>=8208&&k<=8223)||(k>=8242&&k<=8247)) ? 1 : 2; }
+  }
+  return n;
+}
+
+
+/* ============ 画面用の準備 ============ */
+const LS = { get(k, d){ try{ const v=localStorage.getItem("cooltext:"+k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+             set(k, v){ try{ localStorage.setItem("cooltext:"+k, JSON.stringify(v)); }catch(e){} } };
+const $ = id => document.getElementById(id);
+function esc(s){ return s.replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+function safe(fn, t){ try { return fn(t); } catch(e){ console.error(e); return t; } }
+
+/* 線は「取り消し線」タブで扱うので、おしゃれ文字の一覧からは外す */
+const FONT_STYLES = STYLES.filter(s => s.cat !== "line");
+const FONT_CATS = CATS.filter(c => c.id !== "line");
+
+let counts = LS.get("counts", {});
+let lastUsed = LS.get("lastUsed", {});
+let favs = new Set(LS.get("favs", []));
+let hist = LS.get("history", []);
+let cat = LS.get("cat", "all");
+let sortMode = LS.get("sort", "default");
+if (!FONT_CATS.some(c => c.id === cat)) cat = "all";
+
+const src = $("src"), grid = $("grid"), q = $("q"), sortSel = $("sort");
+src.value = LS.get("input", "");
+sortSel.value = sortMode;
+const SAMPLE = "Cool Text クールテキスト 2026";
+const inputText = () => src.value || SAMPLE;
+
+/* ============ コピー・トースト ============ */
+async function copyText(t){
+  try { await navigator.clipboard.writeText(t); return true; }
+  catch(e){
+    const ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand("copy"); }catch(_){}
+    ta.remove(); return ok;
+  }
+}
+function toast(t){ const d=document.createElement("div"); d.className="ng-toast"; d.textContent=t; document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add("show")); setTimeout(()=>{ d.classList.remove("show"); setTimeout(()=>d.remove(),300); },1500); }
+function track(name, label){ try{ if(window.ngTrack) window.ngTrack(name,{label:String(label).slice(0,60)}); }catch(e){} }
+function pushHist(t, id, label){
+  hist = hist.filter(h => !(h.t===t && h.label===label));
+  hist.unshift({t, id, label, at: Date.now()});
+  hist = hist.slice(0,50);
+  LS.set("history", hist);
+  if ($("histSheet").classList.contains("show")) renderHist();
+}
+/* ひとつのスタイルでコピー(コピー数に数える) */
+async function doCopy(id, text){
+  const s = STYLE_BY_ID[id]; if(!s) return false;
+  if (text==null) text = safe(s.fn, inputText());
+  if (!(await copyText(text))){ toast("コピーできませんでした"); return false; }
+  counts[id]=(counts[id]||0)+1; lastUsed[id]=Date.now();
+  LS.set("counts",counts); LS.set("lastUsed",lastUsed);
+  pushHist(text, id, s.name);
+  toast("コピーしました:" + s.name);
+  track("copy_style", s.name);
+  if (tab==="font") renderFont();
+  if ($("rankSheet").classList.contains("show")) renderRank();
+  return true;
+}
+/* ほかのコピー(線・記法・記号) */
+async function copyPlain(label, text){
+  if (!(await copyText(text))){ toast("コピーできませんでした"); return false; }
+  pushHist(text, null, label);
+  toast("コピーしました:" + label);
+  track("copy_"+tab, label);
+  return true;
+}
+function flash(el){ if(!el) return; el.classList.add("copied"); setTimeout(()=>el.classList.remove("copied"),600); }
+
+/* ============ タブ ============ */
+const TABS = ["font","line","symbol"];
+let tab = LS.get("tab","font");
+function setTab(t, keepHash){
+  if (!TABS.includes(t)) t = "font";
+  tab = t; LS.set("tab", t);
+  TABS.forEach(id => { $("p-"+id).hidden = id!==t; $("t-"+id).setAttribute("aria-selected", id===t ? "true":"false"); });
+  if (!keepHash){ try{ history.replaceState(null,"","#"+t); }catch(e){} }
+  renderCurrent();
+}
+function renderCurrent(){ if (tab==="font") renderFont(); else if (tab==="line") renderLine(); else renderSym(); }
+document.querySelector(".tabs").addEventListener("click", e => { const b=e.target.closest("[data-tab]"); if(b) setTab(b.dataset.tab); });
+addEventListener("hashchange", () => { const h=location.hash.slice(1); if (TABS.includes(h) && h!==tab) setTab(h,true); });
+
+/* ============ 入力欄 ============ */
+function updateCounter(){
+  const t = src.value, x = xWeight(t);
+  $("counter").innerHTML = `<span>${graphemes(t).length}文字</span><span class="${x>280?"over":""}">X換算 ${x}/280</span>`;
+}
+let raf = 0;
+src.addEventListener("input", () => { updateCounter(); LS.set("input", src.value); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (tab!=="symbol") renderCurrent(); }); });
+$("clear").addEventListener("click", () => { src.value=""; LS.set("input",""); updateCounter(); renderCurrent(); src.focus(); });
+
+/* ============ おしゃれ文字 ============ */
+function rankMap(){
+  const ids = Object.keys(counts).filter(id=>counts[id]>0 && STYLE_BY_ID[id]).sort((a,b)=>counts[b]-counts[a]);
+  const m={}; ids.forEach((id,i)=>m[id]=i+1); return m;
+}
+function visibleStyles(){
+  const kw = q.value.trim().toLowerCase();
+  let list = FONT_STYLES.filter(s => {
+    if (cat==="fav" && !favs.has(s.id)) return false;
+    if (cat!=="all" && cat!=="fav" && s.cat!==cat) return false;
+    if (kw){ const hay=(s.name+" "+s.kw+" "+s.id+" "+(CATS.find(c=>c.id===s.cat)||{}).name).toLowerCase(); if(!kw.split(/\s+/).every(w=>hay.includes(w))) return false; }
+    return true;
+  });
+  const favFirst = (a,b) => (favs.has(b.id)-favs.has(a.id));
+  if (sortMode==="popular") list.sort((a,b)=>(counts[b.id]||0)-(counts[a.id]||0) || a.order-b.order);
+  else if (sortMode==="recent") list.sort((a,b)=>(lastUsed[b.id]||0)-(lastUsed[a.id]||0) || a.order-b.order);
+  else if (sortMode==="name") list.sort((a,b)=>a.name.localeCompare(b.name,"ja"));
+  else list.sort((a,b)=>favFirst(a,b) || a.order-b.order);
+  return list;
+}
+function renderChips(){
+  const n = id => id==="all"?FONT_STYLES.length : id==="fav"?favs.size : FONT_STYLES.filter(s=>s.cat===id).length;
+  $("chips").innerHTML = FONT_CATS.map(c=>`<button type="button" class="chip${c.id===cat?" on":""}" data-cat="${c.id}">${c.name}<span class="n">${n(c.id)}</span></button>`).join("");
+}
+function renderFont(){
+  renderChips();
+  const text = inputText(), list = visibleStyles(), rk = rankMap();
+  if (!list.length){
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1">${cat==="fav" ? "お気に入りはまだありません。カードの☆を押すと登録できます。" : "該当するスタイルがありません。"}</div>`;
+  } else {
+    grid.innerHTML = list.map(s=>{
+      const out = safe(s.fn, text), c = counts[s.id]||0, r = rk[s.id];
+      return `<div class="sc" tabindex="0" role="button" data-id="${s.id}">
+        <div class="hd">${r && r<=10 ? `<span class="rank">#${r}</span>`:""}<span class="nm">${esc(s.name)}</span><span class="sp"></span>${c?`<span class="badge">${c}回</span>`:""}<button type="button" class="star${favs.has(s.id)?" on":""}" data-star="${s.id}" aria-label="お気に入り">${favs.has(s.id)?"★":"☆"}</button></div>
+        <div class="out">${esc(out)}</div>
+        <div class="ft"><span>${graphemes(out).length}字 ・ X換算 ${xWeight(out)}/280</span></div>
+      </div>`;
+    }).join("");
+  }
+  $("meta").textContent = `${list.length} / ${FONT_STYLES.length} スタイル` + (src.value ? "" : "(入力が空のため、サンプルを表示中)");
+}
+q.addEventListener("input", renderFont);
+sortSel.addEventListener("change", () => { sortMode=sortSel.value; LS.set("sort",sortMode); renderFont(); });
+$("chips").addEventListener("click", e => { const b=e.target.closest("[data-cat]"); if(!b) return; cat=b.dataset.cat; LS.set("cat",cat); renderFont(); });
+grid.addEventListener("click", async e => {
+  const st = e.target.closest("[data-star]");
+  if (st){ e.stopPropagation(); const id=st.dataset.star; favs.has(id)?favs.delete(id):favs.add(id); LS.set("favs",[...favs]);
+    toast(favs.has(id)?"お気に入りに追加":"お気に入りから外しました"); renderFont(); return; }
+  const card = e.target.closest(".sc"); if(!card) return;
+  const id = card.dataset.id;
+  if (await doCopy(id)) flash(grid.querySelector(`.sc[data-id="${id}"]`));
+});
+grid.addEventListener("keydown", e => { if((e.key==="Enter"||e.key===" ") && e.target.classList.contains("sc")){ e.preventDefault(); doCopy(e.target.dataset.id); } });
+
+/* ============ 取り消し線 ============ */
+const LINES = [
+  {id:"s",  name:"取り消し線",       mark:"\u0336"},
+  {id:"s2", name:"取り消し線(短)",   mark:"\u0335"},
+  {id:"sl", name:"斜線",             mark:"\u0338"},
+  {id:"u",  name:"下線",             mark:"\u0332"},
+  {id:"du", name:"二重下線",         mark:"\u0333"},
+  {id:"o",  name:"上線",             mark:"\u0305"},
+  {id:"w",  name:"波線(重ね)",      mark:"\u0334"},
+  {id:"wb", name:"波線(下)",        mark:"\u0330"},
+  {id:"d",  name:"点(下)",          mark:"\u0323"},
+];
+const LINE_BY_ID = Object.fromEntries(LINES.map(l=>[l.id,l]));
+let lineSel = new Set((LS.get("lineSel",["s"])).filter(id=>LINE_BY_ID[id]));
+let lineSkip = LS.get("lineSkip", true);
+function applyLines(text, ids, skipSpace){
+  const marks = LINES.filter(l=>ids.has(l.id)).map(l=>l.mark).join("");
+  if (!marks) return text;
+  return text.split("\n").map(line => graphemes(line).map(g => (skipSpace && /^\s+$/.test(g)) ? g : g+marks).join("")).join("\n");
+}
+const MD = [
+  {name:"Discord・Markdown", pre:"~~", post:"~~"},
+  {name:"Slack",             pre:"~",  post:"~"},
+  {name:"HTML",              pre:"<s>", post:"</s>"},
+];
+function renderLine(){
+  const text = inputText();
+  $("lineSeg").innerHTML = LINES.map(l=>`<button type="button" data-line="${l.id}" aria-pressed="${lineSel.has(l.id)}">${l.name}</button>`).join("");
+  $("lineSkip").checked = lineSkip;
+  const out = applyLines(text, lineSel, lineSkip);
+  $("lineOut").textContent = out;
+  $("lineGrid").innerHTML = LINES.map(l=>{
+    const o = applyLines(text, new Set([l.id]), lineSkip);
+    return `<div class="sc" tabindex="0" role="button" data-lid="${l.id}"><div class="hd"><span class="nm">${l.name}</span></div><div class="out">${esc(o)}</div></div>`;
+  }).join("");
+  $("mdGrid").innerHTML = MD.map((m,i)=>{
+    const o = text.split("\n").map(l => l ? m.pre+l+m.post : l).join("\n");
+    return `<div class="sc" tabindex="0" role="button" data-mid="${i}"><div class="hd"><span class="nm">${m.name}</span></div><div class="out">${esc(o)}</div></div>`;
+  }).join("");
+}
+$("lineSeg").addEventListener("click", e => {
+  const b = e.target.closest("[data-line]"); if(!b) return;
+  const id = b.dataset.line; lineSel.has(id) ? lineSel.delete(id) : lineSel.add(id);
+  LS.set("lineSel",[...lineSel]); renderLine();
+});
+$("lineSkip").addEventListener("change", () => { lineSkip = $("lineSkip").checked; LS.set("lineSkip", lineSkip); renderLine(); });
+$("lineCopy").addEventListener("click", () => {
+  if (!lineSel.size){ toast("線の種類を選んでください"); return; }
+  copyPlain("線: " + LINES.filter(l=>lineSel.has(l.id)).map(l=>l.name).join("+"), $("lineOut").textContent);
+});
+function lineCardClick(e){
+  const c = e.target.closest(".sc"); if(!c) return;
+  if (c.dataset.lid){ const l=LINE_BY_ID[c.dataset.lid]; copyPlain(l.name, applyLines(inputText(), new Set([l.id]), lineSkip)).then(ok=>ok&&flash(c)); }
+  else if (c.dataset.mid){ const m=MD[+c.dataset.mid]; copyPlain("記法: "+m.name, inputText().split("\n").map(l=>l?m.pre+l+m.post:l).join("\n")).then(ok=>ok&&flash(c)); }
+}
+$("lineGrid").addEventListener("click", lineCardClick);
+$("mdGrid").addEventListener("click", lineCardClick);
+[$("lineGrid"),$("mdGrid")].forEach(g=>g.addEventListener("keydown", e => { if((e.key==="Enter"||e.key===" ") && e.target.classList.contains("sc")){ e.preventDefault(); lineCardClick(e); } }));
+
+/* ============ 記号・シンボル ============ */
+const A = s => Array.from(s);
+const SYM = [
+  {id:"pop",   name:"よく使う",       kw:"popular 人気", s:A("♡♥★☆♪♫♬✓✔✕✖→←↑↓※〒◎○●◇◆□■△▲▽▼♀♂☺✿❀✧✦☀☁☂☎✉✂✈❄☕♨")},
+  {id:"star",  name:"星・キラキラ",   kw:"star sparkle 星", s:A("★☆✦✧✩✪✫✬✭✮✯✰⋆✶✷✸✹✺✻✼✽✾❇❈❉❊❋⁂✢✣✤✥✱✲✳✴✵※")},
+  {id:"heart", name:"ハート・花",     kw:"heart flower ハート 花", s:A("♡♥❤❥❣❦❧☙✿❀❁❂❃❖⚘☘☮☯✾")},
+  {id:"music", name:"音楽・音符",     kw:"music note 音符 楽譜", s:[...A("♩♪♫♬♭♮♯"), ...range(0x1D11E,0x1D11E), ...range(0x1D122,0x1D122), ...range(0x1D12A,0x1D12B), ...range(0x1D10B,0x1D10C), ...range(0x1D110,0x1D110)]},
+  {id:"arrow", name:"矢印",           kw:"arrow 矢印", s:A("←↑→↓↔↕↖↗↘↙⇐⇑⇒⇓⇔⇕⇄⇆⇦⇧⇨⇩➔➜➝➞➡⬅⬆⬇➤➢➣▶◀▷◁↩↪↺↻⟲⟳»«›‹")},
+  {id:"shape", name:"丸・四角・三角", kw:"circle square triangle 図形 丸 四角 三角", s:A("●○◎◉◯◌◍◐◑◒◓■□▣▤▥▦▧▨▩▪▫▲△▴▵▼▽▾▿◆◇◈◊◢◣◤◥⬤❍⊙⊚⊛")},
+  {id:"check", name:"チェック・印",   kw:"check cross mark チェック バツ 印", s:A("✓✔✕✖✗✘☑☒☐⊕⊖⊗⊘⚠☢☣⚑⚐✆✉✂✎✏✐✍☎☏⌂⚙⚖⚓✈☕♨⌛⌚")},
+  {id:"bracket",name:"括弧・かぎ",    kw:"bracket 括弧 かぎ", s:A("【】「」『』〔〕〈〉《》〖〗〘〙〚〛（）［］｛｝｟｠⟦⟧⟨⟩⟪⟫⦅⦆〝〞‘’“”„‚⌈⌉⌊⌋")},
+  {id:"punct", name:"句読点・約物",   kw:"punctuation 句読点 約物", s:A("、。，．・：；！？‼⁇⁈⁉‥…︙︰〃々〆〇ヽヾゝゞー〜～‐–—―¿¡‽§¶†‡•‣◦⁃⁎⁑⁂")},
+  {id:"num",   name:"丸数字",         kw:"number circled 丸数字 数字", s:[...range(0x24EA,0x24EA), ...range(0x2460,0x2473), ...range(0x3251,0x325F), ...range(0x32B1,0x32BF), ...range(0x2776,0x277F), ...range(0x278A,0x2793), ...range(0x24F5,0x24FE)]},
+  {id:"num2",  name:"ローマ数字・括弧数字", kw:"roman number ローマ数字 括弧", s:[...range(0x2160,0x216B), ...range(0x2170,0x217B), ...range(0x2474,0x2487), ...range(0x2488,0x249B), ...A("⁰¹²³⁴⁵⁶⁷⁸⁹₀₁₂₃₄₅₆₇₈₉½⅓⅔¼¾⅕⅖⅗⅘⅙⅚⅛⅜⅝⅞")]},
+  {id:"latin", name:"丸・括弧つき英字", kw:"latin circled alphabet 英字", s:[...range(0x24B6,0x24CF), ...range(0x24D0,0x24E9), ...range(0x249C,0x24B5)]},
+  {id:"math",  name:"数学・単位",     kw:"math unit 数学 単位", s:A("±×÷≠≒≡≦≧≪≫∞√∑∏∫∂∇∈∋⊂⊃∪∩∧∨¬∴∵∠⊥∥°′″℃℉‰‱㎏㎎㎝㎜㎞㎡㌔㌢㌘㌫㍉㍑㍍㍗πΩµÅ")},
+  {id:"money", name:"通貨・商標",     kw:"currency money 通貨 お金 商標", s:A("¥$€£¢₩₹₽₺₿₫₪₱฿₡₦₴₸円元圓¤℅№℡㏍™©®℠")},
+  {id:"greek", name:"ギリシャ文字",   kw:"greek ギリシャ", s:[...A("ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩ"), ...range(0x3B1,0x3C9)]},
+  {id:"box",   name:"罫線・ブロック", kw:"box line block 罫線 ブロック", s:[...range(0x2500,0x257F), ...range(0x2580,0x259F)]},
+  {id:"weather",name:"天気・自然",    kw:"weather 天気 自然 太陽 月", s:A("☀☁☂☃☄☔☼☽☾❄❅❆⚡♨☈☉☊☋☌☍")},
+  {id:"play",  name:"トランプ・星座・サイコロ", kw:"card zodiac dice chess トランプ 星座 サイコロ チェス", s:[...A("♠♣♥♦♤♧♡♢"), ...range(0x2648,0x2653), ...range(0x2654,0x265F), ...range(0x2680,0x2685)]},
+  {id:"face",  name:"顔・手・ほか",   kw:"face hand 顔 手 ドクロ", s:A("☺☻☹☠☝☞☜☟✌☯☮☪☸✡☦♀♂⚥⚤⚢⚣")},
+  {id:"ja",    name:"和文記号",       kw:"japanese 和文 記号 郵便 株式会社 曜日", s:[...A("〒〠〄〓〃〻〼ゟヿ㊗㊙㊚㊛㈱㈲㈹㍻㍼㍽㍾㍿㊤㊥㊦㊧㊨"), ...range(0x322A,0x3230)]},
+];
+let symCat = LS.get("symCat","pop");
+if (!SYM.some(c=>c.id===symCat)) symCat = "pop";
+let symRecent = LS.get("symRecent", []);
+let symQuick = LS.get("symQuick", false);
+const tray = $("tray");
+tray.value = LS.get("tray","");
+$("symQuick").checked = symQuick;
+const symBtn = c => `<button type="button" class="sy" data-c="${esc(c)}" title="U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")}">${esc(c)}</button>`;
+function renderSym(){
+  const kw = $("q2").value.trim().toLowerCase();
+  const cats = SYM.filter(c => !kw || (c.name+" "+c.kw).toLowerCase().includes(kw));
+  if (cats.length && !cats.some(c=>c.id===symCat) && kw) symCat = cats[0].id;
+  $("symChips").innerHTML = cats.map(c=>`<button type="button" class="chip${c.id===symCat?" on":""}" data-sc="${c.id}">${c.name}<span class="n">${c.s.length}</span></button>`).join("");
+  const cur = SYM.find(c=>c.id===symCat) || SYM[0];
+  $("symGrid").innerHTML = cats.length ? cur.s.map(symBtn).join("") : `<div class="empty" style="grid-column:1/-1">該当するカテゴリがありません。</div>`;
+  $("recentBox").hidden = !symRecent.length;
+  $("recentGrid").innerHTML = symRecent.map(symBtn).join("");
+}
+function trayAdd(c){
+  tray.value += c; LS.set("tray", tray.value);
+}
+async function symClick(c){
+  symRecent = [c, ...symRecent.filter(x=>x!==c)].slice(0,30); LS.set("symRecent", symRecent);
+  if (symQuick){ if (await copyPlain("記号 "+c, c)){ /* コピー済み */ } }
+  else trayAdd(c);
+  $("recentBox").hidden = false; $("recentGrid").innerHTML = symRecent.map(symBtn).join("");
+}
+function symDelegate(e){ const b=e.target.closest(".sy"); if(b) symClick(b.dataset.c); }
+$("symGrid").addEventListener("click", symDelegate);
+$("recentGrid").addEventListener("click", symDelegate);
+$("symChips").addEventListener("click", e => { const b=e.target.closest("[data-sc]"); if(!b) return; symCat=b.dataset.sc; LS.set("symCat",symCat); renderSym(); });
+$("q2").addEventListener("input", renderSym);
+$("symQuick").addEventListener("change", () => { symQuick=$("symQuick").checked; LS.set("symQuick",symQuick); });
+tray.addEventListener("input", () => LS.set("tray", tray.value));
+$("trayCopy").addEventListener("click", () => { if(!tray.value){ toast("記号を選んでください"); return; } copyPlain("記号セット", tray.value); });
+$("trayBack").addEventListener("click", () => { const a=graphemes(tray.value); a.pop(); tray.value=a.join(""); LS.set("tray",tray.value); });
+$("trayClear").addEventListener("click", () => { tray.value=""; LS.set("tray",""); });
+$("trayToSrc").addEventListener("click", () => {
+  if(!tray.value){ toast("記号を選んでください"); return; }
+  src.value += tray.value; LS.set("input", src.value); updateCounter(); toast("入力欄に入れました");
+});
+
+/* ============ ランキング・履歴 ============ */
+function renderRank(){
+  const ids = Object.keys(counts).filter(id=>counts[id]>0 && STYLE_BY_ID[id]).sort((a,b)=>counts[b]-counts[a]);
+  if(!ids.length){ $("rankList").innerHTML = `<p class="note">まだコピーされていません。カードをタップしてコピーすると集計されます。</p>`; return; }
+  const max = counts[ids[0]], text = inputText();
+  $("rankList").innerHTML = ids.slice(0,30).map((id,i)=>{ const s=STYLE_BY_ID[id];
+    return `<div class="rk" data-rk="${id}"><div class="rknum">${i+1}</div><div style="min-width:0"><div class="rkname">${esc(s.name)}</div><div class="rkprev">${esc(safe(s.fn,text).split("\n")[0])}</div><div class="bar"><i style="width:${Math.max(4,counts[id]/max*100)}%"></i></div></div><div class="rkc">${counts[id]}回</div></div>`; }).join("");
+}
+function fmtTime(ts){ const d=new Date(ts), p=n=>String(n).padStart(2,"0"); return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; }
+function renderHist(){
+  if(!hist.length){ $("histList").innerHTML = `<p class="note">履歴はまだありません。</p>`; return; }
+  $("histList").innerHTML = hist.map((h,i)=>`<div class="hi" data-hi="${i}"><div class="hitext">${esc(h.t)}</div><div class="himeta">${esc(h.label || (STYLE_BY_ID[h.id]||{name:""}).name)} ・ ${fmtTime(h.at)}</div></div>`).join("");
+}
+function openSheet(id){ closeSheets(); $(id).classList.add("show"); $("overlay").classList.add("show"); if(id==="rankSheet") renderRank(); else renderHist(); }
+function closeSheets(){ document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("show")); $("overlay").classList.remove("show"); }
+$("openRank").addEventListener("click", ()=>openSheet("rankSheet"));
+$("openHist").addEventListener("click", ()=>openSheet("histSheet"));
+$("overlay").addEventListener("click", closeSheets);
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click", closeSheets));
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSheets(); });
+$("rankList").addEventListener("click", e=>{ const r=e.target.closest("[data-rk]"); if(r) doCopy(r.dataset.rk); });
+$("histList").addEventListener("click", e=>{ const h=e.target.closest("[data-hi]"); if(!h) return; const item=hist[+h.dataset.hi]; if(item) copyText(item.t).then(ok=>toast(ok?"コピーしました":"コピーできませんでした")); });
+$("resetRank").addEventListener("click", ()=>{ if(confirm("人気ランキングの集計をリセットしますか?")){ counts={}; lastUsed={}; LS.set("counts",counts); LS.set("lastUsed",lastUsed); renderRank(); renderFont(); } });
+$("clearHist").addEventListener("click", ()=>{ if(confirm("コピー履歴をすべて消しますか?")){ hist=[]; LS.set("history",hist); renderHist(); } });
+
+/* ============ シェア・起動 ============ */
+$("shareBtn").addEventListener("click", async () => {
+  const data = {title:document.title, text:document.title+" #namigroovetools", url:"https://www.namigroove.com/tools/cooltext/"};
+  try{ if(navigator.share){ await navigator.share(data); return; } await navigator.clipboard.writeText(data.url); toast("リンクをコピーしました"); }catch(e){}
+});
+updateCounter();
+{ const h = location.hash.slice(1); setTab(TABS.includes(h) ? h : tab, true); }
+</script>
+<script>/* 使われ方の計測(Googleアナリティクスのイベント)。どの機能が使われたかだけを記録します */
+(()=>{const tool="cooltext";
+window.ngTrack=(name,p)=>{try{if(window.gtag)gtag("event",name,Object.assign({tool},p||{}));}catch(e){}};})();
+</script>
+<script>/* オフライン対応(一度開いたツールは電波がなくても使える) */
+if("serviceWorker" in navigator&&!/translate\.goog$/.test(location.hostname)){addEventListener("load",()=>{const gh=/github\.io$/.test(location.hostname);navigator.serviceWorker.register(gh?"sw.js":"/tools/sw.js",{scope:gh?"./":"/tools/"}).catch(()=>{});});}
+</script>
+<script src="https://namigroove.github.io/namigroove-site/favs.js?v=4"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=6"></script>
+<script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
+</body>
+</html>
