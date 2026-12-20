@@ -79,7 +79,7 @@ const ATTR=["title","placeholder","aria-label","alt"];
 const TRANS=/\.translate\.goog$/.test(location.hostname);
 /* /en/tools/… の独立した英語ページ: 言語は英語に固定し、辞書で動的な文も訳す */
 const STATIC_EN=document.documentElement.hasAttribute("data-static-en");
-const DICT_PAGES=["tools","about","analyze","bpmms","brass","ear","fingering","rhythm","mora","tuner","chords","scales","audio2mp3","gifmaker","imgconv","vidcompress","piano","drums","jam","tabmaker","imgfx"];
+const DICT_PAGES=["tools","about","analyze","bpmms","brass","ear","fingering","rhythm","mora","tuner","chords","scales","audio2mp3","gifmaker","imgconv","vidcompress","piano","drums","jam","tabmaker","imgfx","cooltext"];
 const PAGE=(()=>{const seg=location.pathname.replace(/\.html$/,"").split("/").filter(Boolean);const last=seg[seg.length-1]||"";
   if(!last||last==="namigroove-site")return "index"; return last;})();
 const IS_GH=/github\.io$/.test(location.hostname);

@@ -11,7 +11,7 @@ import html as H, json, os, re, subprocess, sys
 src, out = sys.argv[1], sys.argv[2]
 HOST = "www.namigroove.com"
 TOOLS = ["tuner", "bpmms", "mora", "analyze", "ear", "fingering", "brass", "rhythm",
-         "chords", "scales", "audio2mp3", "gifmaker", "imgconv", "vidcompress", "piano", "drums", "jam", "tabmaker", "imgfx"]   # 辞書のある個別ツール
+         "chords", "scales", "audio2mp3", "gifmaker", "imgconv", "vidcompress", "piano", "drums", "jam", "tabmaker", "imgfx", "cooltext"]   # 辞書のある個別ツール
 LIST = "tools"                                                                         # /tools/ 一覧
 PAGES = TOOLS + [LIST]
 EN_PATH = lambda n: "/en/tools/" if n == LIST else "/en/tools/%s/" % n

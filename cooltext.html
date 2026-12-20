@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>おしゃれ文字ジェネレーター(フォント変換・取り消し線・記号) – なみぐる！</title>
+<link rel="alternate" hreflang="ja" href="https://www.namigroove.com/tools/cooltext/">
+<link rel="alternate" hreflang="en" href="https://www.namigroove.com/en/tools/cooltext/">
+<link rel="alternate" hreflang="x-default" href="https://www.namigroove.com/tools/cooltext/">
 <link rel="canonical" href="https://www.namigroove.com/tools/cooltext/">
 <meta name="description" content="入力した文字を、太字・筆記体・バブル・縦書き・ローマ字など80種類以上のおしゃれ文字に変換。取り消し線・下線などの線づけと、記号・シンボルの選択も同じページで。X・Instagram・LINE・Discordにそのままコピペできる無料ツール。">
 <meta property="og:title" content="おしゃれ文字ジェネレーター(フォント変換・取り消し線・記号) – なみぐる！">
@@ -196,7 +199,7 @@ header.top .logo{flex:none}
       <a href="index.html#notes"><span class="mochi" translate="no">₺ƾらせ</span></a>
       <a href="index.html#links" class="opt">リンク</a>
       <a href="index.html#contact">依頼</a>
-      <a href="?lang=en" class="lang" id="toEN" data-lang translate="no">EN</a>
+      <a href="/en/tools/cooltext/" class="lang" id="toEN" data-en lang="en" hreflang="en" translate="no" title="Switch to English">EN</a>
     </nav>
   </div>
 </header>
@@ -245,7 +248,7 @@ header.top .logo{flex:none}
     <p class="note-s" style="margin:4px 0 12px">入力した文字に、線を重ねます。複数選ぶと組み合わせられます。</p>
     <div class="seg" id="lineSeg" role="group" aria-label="線の種類"></div>
     <p style="margin:12px 0 0"><label class="chk"><input type="checkbox" id="lineSkip"> 空白には線をつけない</label></p>
-    <div class="bigout" id="lineOut" aria-live="polite"></div>
+    <div class="bigout" id="lineOut" aria-live="polite" translate="no"></div>
     <div class="row"><button class="go" type="button" id="lineCopy">コピー</button></div>
 
     <h3>ひとつずつ</h3>
@@ -691,6 +694,13 @@ async function copyText(t){
 }
 function toast(t){ const d=document.createElement("div"); d.className="ng-toast"; d.textContent=t; document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add("show")); setTimeout(()=>{ d.classList.remove("show"); setTimeout(()=>d.remove(),300); },1500); }
 function track(name, label){ try{ if(window.ngTrack) window.ngTrack(name,{label:String(label).slice(0,60)}); }catch(e){} }
+/* 英語表示用: 辞書(NamiI18n)で訳す。日本語表示のときは原文のまま */
+const isEN = () => !!(window.NamiI18n && NamiI18n.lang === "en");
+const T = s => (window.NamiI18n && NamiI18n.tr) ? NamiI18n.tr(s) : s;
+/* 履歴・トーストのラベル("線: 取り消し線+下線" / "記法: Slack" / "記号 ★")を部品ごとに訳す */
+function labelText(l){ l=String(l); let m=l.match(/^(線|記法): (.*)$/); if(m) return T(m[1]+":")+" "+m[2].split("+").map(T).join("+"); m=l.match(/^記号 (.+)$/); if(m) return T("記号")+" "+m[1]; return T(l); }
+function labelHTML(l){ l=String(l); let m=l.match(/^(線|記法): (.*)$/); if(m) return `<span>${m[1]}:</span> `+m[2].split("+").map(p=>`<span>${esc(p)}</span>`).join("+"); m=l.match(/^記号 (.+)$/); if(m) return `<span>記号</span> ${esc(m[1])}`; return `<span>${esc(l)}</span>`; }
+const copied = l => toast(T("コピーしました:") + (isEN() ? " " : "") + labelText(l));
 function pushHist(t, id, label){
   hist = hist.filter(h => !(h.t===t && h.label===label));
   hist.unshift({t, id, label, at: Date.now()});
@@ -702,11 +712,11 @@ function pushHist(t, id, label){
 async function doCopy(id, text){
   const s = STYLE_BY_ID[id]; if(!s) return false;
   if (text==null) text = safe(s.fn, inputText());
-  if (!(await copyText(text))){ toast("コピーできませんでした"); return false; }
+  if (!(await copyText(text))){ toast(T("コピーできませんでした")); return false; }
   counts[id]=(counts[id]||0)+1; lastUsed[id]=Date.now();
   LS.set("counts",counts); LS.set("lastUsed",lastUsed);
   pushHist(text, id, s.name);
-  toast("コピーしました:" + s.name);
+  copied(s.name);
   track("copy_style", s.name);
   if (tab==="font") renderFont();
   if ($("rankSheet").classList.contains("show")) renderRank();
@@ -714,9 +724,9 @@ async function doCopy(id, text){
 }
 /* ほかのコピー(線・記法・記号) */
 async function copyPlain(label, text){
-  if (!(await copyText(text))){ toast("コピーできませんでした"); return false; }
+  if (!(await copyText(text))){ toast(T("コピーできませんでした")); return false; }
   pushHist(text, null, label);
-  toast("コピーしました:" + label);
+  copied(label);
   track("copy_"+tab, label);
   return true;
 }
@@ -739,7 +749,7 @@ addEventListener("hashchange", () => { const h=location.hash.slice(1); if (TABS.
 /* ============ 入力欄 ============ */
 function updateCounter(){
   const t = src.value, x = xWeight(t);
-  $("counter").innerHTML = `<span>${graphemes(t).length}文字</span><span class="${x>280?"over":""}">X換算 ${x}/280</span>`;
+  $("counter").innerHTML = `<span>${graphemes(t).length}<span>文字</span></span><span class="${x>280?"over":""}"><span>X換算</span> ${x}/280</span>`;
 }
 let raf = 0;
 src.addEventListener("input", () => { updateCounter(); LS.set("input", src.value); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { if (tab!=="symbol") renderCurrent(); }); });
@@ -778,13 +788,13 @@ function renderFont(){
     grid.innerHTML = list.map(s=>{
       const out = safe(s.fn, text), c = counts[s.id]||0, r = rk[s.id];
       return `<div class="sc" tabindex="0" role="button" data-id="${s.id}">
-        <div class="hd">${r && r<=10 ? `<span class="rank">#${r}</span>`:""}<span class="nm">${esc(s.name)}</span><span class="sp"></span>${c?`<span class="badge">${c}回</span>`:""}<button type="button" class="star${favs.has(s.id)?" on":""}" data-star="${s.id}" aria-label="お気に入り">${favs.has(s.id)?"★":"☆"}</button></div>
-        <div class="out">${esc(out)}</div>
-        <div class="ft"><span>${graphemes(out).length}字 ・ X換算 ${xWeight(out)}/280</span></div>
+        <div class="hd">${r && r<=10 ? `<span class="rank">#${r}</span>`:""}<span class="nm">${esc(s.name)}</span><span class="sp"></span>${c?`<span class="badge">${c}<span>回</span></span>`:""}<button type="button" class="star${favs.has(s.id)?" on":""}" data-star="${s.id}" aria-label="お気に入り">${favs.has(s.id)?"★":"☆"}</button></div>
+        <div class="out" translate="no">${esc(out)}</div>
+        <div class="ft"><span>${graphemes(out).length}<span>字</span> <span>・</span> <span>X換算</span> ${xWeight(out)}/280</span></div>
       </div>`;
     }).join("");
   }
-  $("meta").textContent = `${list.length} / ${FONT_STYLES.length} スタイル` + (src.value ? "" : "(入力が空のため、サンプルを表示中)");
+  $("meta").innerHTML = `${list.length} / ${FONT_STYLES.length} <span>スタイル</span>` + (src.value ? "" : `<span>(入力が空のため、サンプルを表示中)</span>`);
 }
 q.addEventListener("input", renderFont);
 sortSel.addEventListener("change", () => { sortMode=sortSel.value; LS.set("sort",sortMode); renderFont(); });
@@ -792,7 +802,7 @@ $("chips").addEventListener("click", e => { const b=e.target.closest("[data-cat]
 grid.addEventListener("click", async e => {
   const st = e.target.closest("[data-star]");
   if (st){ e.stopPropagation(); const id=st.dataset.star; favs.has(id)?favs.delete(id):favs.add(id); LS.set("favs",[...favs]);
-    toast(favs.has(id)?"お気に入りに追加":"お気に入りから外しました"); renderFont(); return; }
+    toast(T(favs.has(id)?"お気に入りに追加":"お気に入りから外しました")); renderFont(); return; }
   const card = e.target.closest(".sc"); if(!card) return;
   const id = card.dataset.id;
   if (await doCopy(id)) flash(grid.querySelector(`.sc[data-id="${id}"]`));
@@ -832,11 +842,11 @@ function renderLine(){
   $("lineOut").textContent = out;
   $("lineGrid").innerHTML = LINES.map(l=>{
     const o = applyLines(text, new Set([l.id]), lineSkip);
-    return `<div class="sc" tabindex="0" role="button" data-lid="${l.id}"><div class="hd"><span class="nm">${l.name}</span></div><div class="out">${esc(o)}</div></div>`;
+    return `<div class="sc" tabindex="0" role="button" data-lid="${l.id}"><div class="hd"><span class="nm">${l.name}</span></div><div class="out" translate="no">${esc(o)}</div></div>`;
   }).join("");
   $("mdGrid").innerHTML = MD.map((m,i)=>{
     const o = text.split("\n").map(l => l ? m.pre+l+m.post : l).join("\n");
-    return `<div class="sc" tabindex="0" role="button" data-mid="${i}"><div class="hd"><span class="nm">${m.name}</span></div><div class="out">${esc(o)}</div></div>`;
+    return `<div class="sc" tabindex="0" role="button" data-mid="${i}"><div class="hd"><span class="nm">${m.name}</span></div><div class="out" translate="no">${esc(o)}</div></div>`;
   }).join("");
 }
 $("lineSeg").addEventListener("click", e => {
@@ -846,7 +856,7 @@ $("lineSeg").addEventListener("click", e => {
 });
 $("lineSkip").addEventListener("change", () => { lineSkip = $("lineSkip").checked; LS.set("lineSkip", lineSkip); renderLine(); });
 $("lineCopy").addEventListener("click", () => {
-  if (!lineSel.size){ toast("線の種類を選んでください"); return; }
+  if (!lineSel.size){ toast(T("線の種類を選んでください")); return; }
   copyPlain("線: " + LINES.filter(l=>lineSel.has(l.id)).map(l=>l.name).join("+"), $("lineOut").textContent);
 });
 function lineCardClick(e){
@@ -916,12 +926,12 @@ $("symChips").addEventListener("click", e => { const b=e.target.closest("[data-s
 $("q2").addEventListener("input", renderSym);
 $("symQuick").addEventListener("change", () => { symQuick=$("symQuick").checked; LS.set("symQuick",symQuick); });
 tray.addEventListener("input", () => LS.set("tray", tray.value));
-$("trayCopy").addEventListener("click", () => { if(!tray.value){ toast("記号を選んでください"); return; } copyPlain("記号セット", tray.value); });
+$("trayCopy").addEventListener("click", () => { if(!tray.value){ toast(T("記号を選んでください")); return; } copyPlain("記号セット", tray.value); });
 $("trayBack").addEventListener("click", () => { const a=graphemes(tray.value); a.pop(); tray.value=a.join(""); LS.set("tray",tray.value); });
 $("trayClear").addEventListener("click", () => { tray.value=""; LS.set("tray",""); });
 $("trayToSrc").addEventListener("click", () => {
-  if(!tray.value){ toast("記号を選んでください"); return; }
-  src.value += tray.value; LS.set("input", src.value); updateCounter(); toast("入力欄に入れました");
+  if(!tray.value){ toast(T("記号を選んでください")); return; }
+  src.value += tray.value; LS.set("input", src.value); updateCounter(); toast(T("入力欄に入れました"));
 });
 
 /* ============ ランキング・履歴 ============ */
@@ -930,12 +940,12 @@ function renderRank(){
   if(!ids.length){ $("rankList").innerHTML = `<p class="note">まだコピーされていません。カードをタップしてコピーすると集計されます。</p>`; return; }
   const max = counts[ids[0]], text = inputText();
   $("rankList").innerHTML = ids.slice(0,30).map((id,i)=>{ const s=STYLE_BY_ID[id];
-    return `<div class="rk" data-rk="${id}"><div class="rknum">${i+1}</div><div style="min-width:0"><div class="rkname">${esc(s.name)}</div><div class="rkprev">${esc(safe(s.fn,text).split("\n")[0])}</div><div class="bar"><i style="width:${Math.max(4,counts[id]/max*100)}%"></i></div></div><div class="rkc">${counts[id]}回</div></div>`; }).join("");
+    return `<div class="rk" data-rk="${id}"><div class="rknum">${i+1}</div><div style="min-width:0"><div class="rkname">${esc(s.name)}</div><div class="rkprev" translate="no">${esc(safe(s.fn,text).split("\n")[0])}</div><div class="bar"><i style="width:${Math.max(4,counts[id]/max*100)}%"></i></div></div><div class="rkc">${counts[id]}<span>回</span></div></div>`; }).join("");
 }
 function fmtTime(ts){ const d=new Date(ts), p=n=>String(n).padStart(2,"0"); return `${d.getMonth()+1}/${d.getDate()} ${p(d.getHours())}:${p(d.getMinutes())}`; }
 function renderHist(){
   if(!hist.length){ $("histList").innerHTML = `<p class="note">履歴はまだありません。</p>`; return; }
-  $("histList").innerHTML = hist.map((h,i)=>`<div class="hi" data-hi="${i}"><div class="hitext">${esc(h.t)}</div><div class="himeta">${esc(h.label || (STYLE_BY_ID[h.id]||{name:""}).name)} ・ ${fmtTime(h.at)}</div></div>`).join("");
+  $("histList").innerHTML = hist.map((h,i)=>`<div class="hi" data-hi="${i}"><div class="hitext" translate="no">${esc(h.t)}</div><div class="himeta">${labelHTML(h.label || (STYLE_BY_ID[h.id]||{name:""}).name)} <span>・</span> ${fmtTime(h.at)}</div></div>`).join("");
 }
 function openSheet(id){ closeSheets(); $(id).classList.add("show"); $("overlay").classList.add("show"); if(id==="rankSheet") renderRank(); else renderHist(); }
 function closeSheets(){ document.querySelectorAll(".sheet").forEach(s=>s.classList.remove("show")); $("overlay").classList.remove("show"); }
@@ -945,14 +955,18 @@ $("overlay").addEventListener("click", closeSheets);
 document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click", closeSheets));
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSheets(); });
 $("rankList").addEventListener("click", e=>{ const r=e.target.closest("[data-rk]"); if(r) doCopy(r.dataset.rk); });
-$("histList").addEventListener("click", e=>{ const h=e.target.closest("[data-hi]"); if(!h) return; const item=hist[+h.dataset.hi]; if(item) copyText(item.t).then(ok=>toast(ok?"コピーしました":"コピーできませんでした")); });
-$("resetRank").addEventListener("click", ()=>{ if(confirm("人気ランキングの集計をリセットしますか?")){ counts={}; lastUsed={}; LS.set("counts",counts); LS.set("lastUsed",lastUsed); renderRank(); renderFont(); } });
-$("clearHist").addEventListener("click", ()=>{ if(confirm("コピー履歴をすべて消しますか?")){ hist=[]; LS.set("history",hist); renderHist(); } });
+$("histList").addEventListener("click", e=>{ const h=e.target.closest("[data-hi]"); if(!h) return; const item=hist[+h.dataset.hi]; if(item) copyText(item.t).then(ok=>toast(T(ok?"コピーしました":"コピーできませんでした"))); });
+$("resetRank").addEventListener("click", ()=>{ if(confirm(T("人気ランキングの集計をリセットしますか?"))){ counts={}; lastUsed={}; LS.set("counts",counts); LS.set("lastUsed",lastUsed); renderRank(); renderFont(); } });
+$("clearHist").addEventListener("click", ()=>{ if(confirm(T("コピー履歴をすべて消しますか?"))){ hist=[]; LS.set("history",hist); renderHist(); } });
 
 /* ============ シェア・起動 ============ */
+function canonUrl(){ return (document.querySelector('link[rel="canonical"]')||{}).href || "https://www.namigroove.com/tools/cooltext/"; }
+{ const ax=document.querySelector(".sh-x"), al=document.querySelector(".sh-line");
+  const fix = () => { if(ax) ax.href="https://x.com/intent/post?text="+encodeURIComponent(T("おしゃれ文字ジェネレーター")+" – "+T("なみぐる！")+" #namigroovetools")+"&url="+encodeURIComponent(canonUrl()); if(al) al.href="https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(canonUrl()); };
+  [ax,al].forEach(a=>a&&["pointerdown","focus","click","touchstart"].forEach(ev=>a.addEventListener(ev,fix,{passive:true}))); }
 $("shareBtn").addEventListener("click", async () => {
-  const data = {title:document.title, text:document.title+" #namigroovetools", url:"https://www.namigroove.com/tools/cooltext/"};
-  try{ if(navigator.share){ await navigator.share(data); return; } await navigator.clipboard.writeText(data.url); toast("リンクをコピーしました"); }catch(e){}
+  const data = {title:document.title, text:document.title+" #namigroovetools", url:canonUrl()};
+  try{ if(navigator.share){ await navigator.share(data); return; } await navigator.clipboard.writeText(data.url); toast(T("リンクをコピーしました")); }catch(e){}
 });
 updateCounter();
 { const h = location.hash.slice(1); setTab(TABS.includes(h) ? h : tab, true); }
@@ -965,7 +979,7 @@ window.ngTrack=(name,p)=>{try{if(window.gtag)gtag("event",name,Object.assign({to
 if("serviceWorker" in navigator&&!/translate\.goog$/.test(location.hostname)){addEventListener("load",()=>{const gh=/github\.io$/.test(location.hostname);navigator.serviceWorker.register(gh?"sw.js":"/tools/sw.js",{scope:gh?"./":"/tools/"}).catch(()=>{});});}
 </script>
 <script src="https://namigroove.github.io/namigroove-site/favs.js?v=4"></script>
-<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=6"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=8"></script>
 <script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
 </body>
 </html>
