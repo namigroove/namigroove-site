@@ -36,7 +36,7 @@ NamiI18n.add({
 "♪や♡などの記号、空白・改行用の見えない文字、顔文字・絵文字をタップでコピー。U+2605 のような文字コードでも探せます。作詞中の記号探しに。": "Tap to copy symbols like ♪ and ♡, invisible blank and line-break characters, kaomoji and emoji. You can also search by character code such as U+2605. Handy for finding symbols while writing lyrics.",
 "特殊文字": "Special characters",
 "空白": "Blanks",
-"おしゃれ文字ジェネレーターの名前を「おしゃれ文字・特殊文字コピペ」寄りに見直し、「曲づくり・作詞」にも記号・特殊文字の入口を追加しました": "Reworked the stylish text generator's name around \"special characters copy-paste\" and added an entry point for symbols and special characters under Songwriting.",
+"おしゃれ文字ジェネレーターの名前を「フォント変換・特殊文字コピペ」寄りに見直し、「曲づくり・作詞」にも記号・特殊文字の入口を追加しました": "Reworked the stylish text generator's name around \"font converter and special characters copy-paste\" and added an entry point for symbols and special characters under Songwriting.",
 "記号": "Symbols",
 "顔文字": "Kaomoji"
 });

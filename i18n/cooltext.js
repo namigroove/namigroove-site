@@ -263,6 +263,6 @@ NamiI18n.add({
 "幅ゼロの非結合子": "Zero-width non-joiner",
 "ワードジョイナー": "Word joiner",
 "改行": "Line break",
-"おしゃれ文字・特殊文字コピペ(フォント変換・記号・顔文字) – なみぐる！": "Fancy Text & Special Characters Copy-Paste (Fonts, Symbols & Kaomoji) – namigroove!",
-"おしゃれ文字・特殊文字コピペ(フォント変換・記号・顔文字)": "Fancy Text & Special Characters Copy-Paste (Fonts, Symbols & Kaomoji)"
+"フォント変換・特殊文字コピペ(おしゃれ文字・記号・顔文字) – なみぐる！": "Font Converter & Special Characters Copy-Paste (Fancy Text, Symbols & Kaomoji) – namigroove!",
+"フォント変換・特殊文字コピペ(おしゃれ文字・記号・顔文字)": "Font Converter & Special Characters Copy-Paste (Fancy Text, Symbols & Kaomoji)"
 });
