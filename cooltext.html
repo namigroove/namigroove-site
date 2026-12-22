@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>おしゃれ文字ジェネレーター(フォント変換・取り消し線・記号) – なみぐる！</title>
+<title>おしゃれ文字ジェネレーター(フォント変換・取り消し線・記号・顔文字) – なみぐる！</title>
 <link rel="alternate" hreflang="ja" href="https://www.namigroove.com/tools/cooltext/">
 <link rel="alternate" hreflang="en" href="https://www.namigroove.com/en/tools/cooltext/">
 <link rel="alternate" hreflang="x-default" href="https://www.namigroove.com/tools/cooltext/">
 <link rel="canonical" href="https://www.namigroove.com/tools/cooltext/">
-<meta name="description" content="入力した文字を、太字・筆記体・バブル・縦書き・ローマ字など80種類以上のおしゃれ文字に変換。取り消し線・下線などの線づけと、記号・シンボルの選択も同じページで。X・Instagram・LINE・Discordにそのままコピペできる無料ツール。">
-<meta property="og:title" content="おしゃれ文字ジェネレーター(フォント変換・取り消し線・記号) – なみぐる！">
+<meta name="description" content="入力した文字を、太字・筆記体・バブル・縦書き・ローマ字など80種類以上のおしゃれ文字に変換。取り消し線・下線などの線づけと、記号・顔文字・絵文字の選択も同じページで。X・Instagram・LINE・Discordにそのままコピペできる無料ツール。">
+<meta property="og:title" content="おしゃれ文字ジェネレーター(フォント変換・取り消し線・記号・顔文字) – なみぐる！">
 <meta property="og:description" content="入力した文字を80種類以上のおしゃれ文字に変換。取り消し線・下線の線づけと、記号・シンボルの選択も同じページで。コピペで使える無料ツール。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.namigroove.com/tools/cooltext/">
@@ -81,7 +81,7 @@ textarea{font:inherit;color:inherit}
 .counter .over{color:var(--warn);font-weight:700}
 
 /* タブ */
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--wash);margin-bottom:20px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--wash);margin-bottom:20px}
 .tabs button{font:500 15px var(--f-body);border:0;border-radius:999px;padding:10px 4px;background:transparent;color:var(--ink-soft);cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(16,31,69,.12)}
 @media (max-width:480px){.tabs button{font-size:13px}}
@@ -131,6 +131,13 @@ textarea{font:inherit;color:inherit}
 .sy:active{transform:scale(.94)}
 .recent{margin-top:14px}
 .recent .lb{font-size:12px;color:var(--ink-soft);margin:0 0 4px}
+.kgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kgrid .sy{width:46px;flex:none}
+.ko{border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font:16px/1.2 var(--f-out);min-height:42px;padding:6px 12px;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.ko:hover{border-color:var(--sea);background:var(--wash)}
+.ko:active{transform:scale(.96)}
+@media (max-width:600px){.tabs{grid-template-columns:repeat(2,1fr);border-radius:22px}}
+
 
 /* シート(ランキング・履歴) */
 .overlay{position:fixed;inset:0;background:rgba(10,20,50,.5);z-index:50;display:none}
@@ -186,7 +193,7 @@ header.top .logo{flex:none}
 @media (max-width:374px){header.top nav.main .opt{display:none}}
 @media (max-width:340px){header.top .logo img{height:20px}header.top nav.main{gap:7px}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"おしゃれ文字ジェネレーター(フォント変換・取り消し線・記号)","url":"https://www.namigroove.com/tools/cooltext/","description":"入力した文字を80種類以上のおしゃれ文字に変換。取り消し線・下線の線づけと、記号・シンボルの選択も同じページで。コピペで使える無料ツール。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"文字変換","operatingSystem":"Windows, macOS, iOS, Android(Webブラウザ)","browserRequirements":"JavaScriptが有効なブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"featureList":["80種類以上のおしゃれ文字・フォント変換","取り消し線・下線・斜線などの線づけ","記号・シンボルの選択","ワンタップでコピー"],"author":{"@type":"Person","name":"なみぐる","alternateName":"namigroove","url":"https://www.namigroove.com/"},"image":"https://namigroove.github.io/namigroove-site/img/cooltext/ogp.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"なみぐる！","item":"https://www.namigroove.com/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://www.namigroove.com/tools/"},{"@type":"ListItem","position":3,"name":"おしゃれ文字ジェネレーター","item":"https://www.namigroove.com/tools/cooltext/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"おしゃれ文字ジェネレーター(フォント変換・取り消し線・記号・顔文字)","url":"https://www.namigroove.com/tools/cooltext/","description":"入力した文字を80種類以上のおしゃれ文字に変換。取り消し線・下線の線づけと、記号・シンボルの選択も同じページで。コピペで使える無料ツール。","applicationCategory":"UtilitiesApplication","applicationSubCategory":"文字変換","operatingSystem":"Windows, macOS, iOS, Android(Webブラウザ)","browserRequirements":"JavaScriptが有効なブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"featureList":["80種類以上のおしゃれ文字・フォント変換","取り消し線・下線・斜線などの線づけ","記号・シンボルの選択","ワンタップでコピー"],"author":{"@type":"Person","name":"なみぐる","alternateName":"namigroove","url":"https://www.namigroove.com/"},"image":"https://namigroove.github.io/namigroove-site/img/cooltext/ogp.png"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"なみぐる！","item":"https://www.namigroove.com/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://www.namigroove.com/tools/"},{"@type":"ListItem","position":3,"name":"おしゃれ文字ジェネレーター","item":"https://www.namigroove.com/tools/cooltext/"}]}]}</script>
 </head>
 <body>
 
@@ -208,7 +215,7 @@ header.top .logo{flex:none}
   <div class="intro">
     <p class="eyebrow"><a class="eb-link" href="tools.html" title="ツール一覧へ">TOOLS ›</a></p>
     <h1>おしゃれ文字ジェネレーター</h1>
-    <p class="lead">文字を入れると、ふつうの文字として貼り付けられる「おしゃれ文字」に変換します。取り消し線をつけたり、記号を選んだりもできます。X・Instagram・LINE・Discordにそのままコピペできます。</p>
+    <p class="lead">文字を入れると、ふつうの文字として貼り付けられる「おしゃれ文字」に変換します。取り消し線をつけたり、記号や顔文字を選んだりもできます。X・Instagram・LINE・Discordにそのままコピペできます。</p>
   </div>
 
   <div class="inbox">
@@ -221,6 +228,7 @@ header.top .logo{flex:none}
     <button type="button" role="tab" id="t-font" aria-selected="true" data-tab="font">おしゃれ文字</button>
     <button type="button" role="tab" id="t-line" aria-selected="false" data-tab="line">取り消し線</button>
     <button type="button" role="tab" id="t-symbol" aria-selected="false" data-tab="symbol">記号・シンボル</button>
+    <button type="button" role="tab" id="t-kaomoji" aria-selected="false" data-tab="kaomoji">顔文字・絵文字</button>
   </div>
 
   <!-- おしゃれ文字 -->
@@ -279,6 +287,31 @@ header.top .logo{flex:none}
       <div class="syms" id="recentGrid"></div>
     </div>
     <p class="note-s">表示できる記号は、使うアプリやフォントによって変わります。□や?で表示される場合は、その環境のフォントにない記号です。</p>
+  </section>
+
+  <!-- 顔文字・絵文字 -->
+  <section class="panel" id="p-kaomoji" aria-labelledby="t-kaomoji" hidden>
+    <div class="seg" id="kType" role="group" aria-label="種類">
+      <button type="button" data-kt="k" aria-pressed="true">顔文字</button>
+      <button type="button" data-kt="e" aria-pressed="false">絵文字</button>
+    </div>
+    <textarea class="tray" id="kTray" rows="2" placeholder="タップするとここに入ります" spellcheck="false" aria-label="選んだ顔文字・絵文字" style="margin-top:12px"></textarea>
+    <div class="row" style="margin-top:10px">
+      <button class="go" type="button" id="kTrayCopy">コピー</button>
+      <button class="btn" type="button" id="kTrayToSrc">入力欄に入れる</button>
+      <button class="btn" type="button" id="kTrayClear">消す</button>
+      <label class="chk"><input type="checkbox" id="kQuick"> タップですぐコピー</label>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <input class="search" id="q3" type="search" placeholder="カテゴリを検索(例: 喜び, 泣き, 猫)" aria-label="カテゴリを検索">
+    </div>
+    <div class="chips" id="kChips"></div>
+    <div class="kgrid" id="kGrid"></div>
+    <div class="recent" id="kRecentBox" hidden>
+      <p class="lb">最近使った顔文字・絵文字</p>
+      <div class="kgrid" id="kRecentGrid"></div>
+    </div>
+    <p class="note-s">顔文字・絵文字は、使うアプリや端末によって見え方が変わります。□や?で表示される場合は、その環境にない文字です。</p>
   </section>
 
   <section class="how">
@@ -698,8 +731,8 @@ function track(name, label){ try{ if(window.ngTrack) window.ngTrack(name,{label:
 const isEN = () => !!(window.NamiI18n && NamiI18n.lang === "en");
 const T = s => (window.NamiI18n && NamiI18n.tr) ? NamiI18n.tr(s) : s;
 /* 履歴・トーストのラベル("線: 取り消し線+下線" / "記法: Slack" / "記号 ★")を部品ごとに訳す */
-function labelText(l){ l=String(l); let m=l.match(/^(線|記法): (.*)$/); if(m) return T(m[1]+":")+" "+m[2].split("+").map(T).join("+"); m=l.match(/^記号 (.+)$/); if(m) return T("記号")+" "+m[1]; return T(l); }
-function labelHTML(l){ l=String(l); let m=l.match(/^(線|記法): (.*)$/); if(m) return `<span>${m[1]}:</span> `+m[2].split("+").map(p=>`<span>${esc(p)}</span>`).join("+"); m=l.match(/^記号 (.+)$/); if(m) return `<span>記号</span> ${esc(m[1])}`; return `<span>${esc(l)}</span>`; }
+function labelText(l){ l=String(l); let m=l.match(/^(線|記法): (.*)$/); if(m) return T(m[1]+":")+" "+m[2].split("+").map(T).join("+"); m=l.match(/^(記号|顔文字|絵文字) (.+)$/); if(m) return T(m[1])+" "+m[2]; return T(l); }
+function labelHTML(l){ l=String(l); let m=l.match(/^(線|記法): (.*)$/); if(m) return `<span>${m[1]}:</span> `+m[2].split("+").map(p=>`<span>${esc(p)}</span>`).join("+"); m=l.match(/^(記号|顔文字|絵文字) (.+)$/); if(m) return `<span>${m[1]}</span> ${esc(m[2])}`; return `<span>${esc(l)}</span>`; }
 const copied = l => toast(T("コピーしました:") + (isEN() ? " " : "") + labelText(l));
 function pushHist(t, id, label){
   hist = hist.filter(h => !(h.t===t && h.label===label));
@@ -733,7 +766,7 @@ async function copyPlain(label, text){
 function flash(el){ if(!el) return; el.classList.add("copied"); setTimeout(()=>el.classList.remove("copied"),600); }
 
 /* ============ タブ ============ */
-const TABS = ["font","line","symbol"];
+const TABS = ["font","line","symbol","kaomoji"];
 let tab = LS.get("tab","font");
 function setTab(t, keepHash){
   if (!TABS.includes(t)) t = "font";
@@ -742,7 +775,7 @@ function setTab(t, keepHash){
   if (!keepHash){ try{ history.replaceState(null,"","#"+t); }catch(e){} }
   renderCurrent();
 }
-function renderCurrent(){ if (tab==="font") renderFont(); else if (tab==="line") renderLine(); else renderSym(); }
+function renderCurrent(){ if (tab==="font") renderFont(); else if (tab==="line") renderLine(); else if (tab==="kaomoji") renderKao(); else renderSym(); }
 document.querySelector(".tabs").addEventListener("click", e => { const b=e.target.closest("[data-tab]"); if(b) setTab(b.dataset.tab); });
 addEventListener("hashchange", () => { const h=location.hash.slice(1); if (TABS.includes(h) && h!==tab) setTab(h,true); });
 
@@ -932,6 +965,74 @@ $("trayClear").addEventListener("click", () => { tray.value=""; LS.set("tray",""
 $("trayToSrc").addEventListener("click", () => {
   if(!tray.value){ toast(T("記号を選んでください")); return; }
   src.value += tray.value; LS.set("input", src.value); updateCounter(); toast(T("入力欄に入れました"));
+});
+
+/* ============ 顔文字・絵文字 ============ */
+const KO = s => s.split("|");
+const EM = s => s.trim().split(/\s+/);
+const KAO = [
+  {t:"k", id:"kjoy",    name:"喜び・笑顔",         kw:"joy smile happy 笑顔 嬉しい うれしい 楽しい", s:KO("(＾▽＾)|(≧▽≦)|(*^‿^*)|(´▽`)|(^o^)|(＾ω＾)|(*´∀`*)|(^_^)|(・∀・)|(*≧ω≦)|(´∀`)|＼(^o^)／|ヽ(´▽`)/|(☆▽☆)|(^∇^)|(〃^∇^)|ヾ(＾∇＾)|٩(◕‿◕)۶|(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧|(๑>◡<๑)|(◕‿◕)|(*^▽^*)|(＾ｰ＾)|(*´ω`*)|(｡･ω･｡)|ヾ(*´∀`*)ﾉ|(๑˃̵ᴗ˂̵)و|(*^ー^)ノ♪|＼(≧▽≦)／")},
+  {t:"k", id:"klove",   name:"照れ・好き",         kw:"love shy blush 照れる 好き ハート 恥ずかしい", s:KO("(〃▽〃)|(//▽//)|(*ﾉωﾉ)|(⁄ ⁄•⁄ω⁄•⁄ ⁄)|(/ω＼)|(*´艸`*)|(♡´▽`♡)|(*˘︶˘*).｡.:*♡|(◍•ᴗ•◍)❤|(｡♥‿♥｡)|(´,,•ω•,,)♡|(⁄ ⁄>⁄ ▽ ⁄<⁄ ⁄)|(*´∀`)~♥|(๑•́ ₃ •̀๑)|(´∀`*)|(*'ω'*)|(〃ω〃)|(*^^*)|(ノ∀`*)|(´• ω •`) ♡|(●´ω｀●)|(*ﾟ∀ﾟ*)|(๑′ᴗ‵๑)|(´｡• ᵕ •｡`) ♡")},
+  {t:"k", id:"ksad",    name:"悲しみ・泣き",       kw:"sad cry tears 泣く 悲しい しょんぼり", s:KO("(´；ω；`)|(T_T)|(；_；)|(ToT)|(╥﹏╥)|(つω`｡)|｡･ﾟ･(ノД`)･ﾟ･｡|(｡•́︿•̀｡)|(ノ_<。)|(´Д｀)|(；へ：)|(;´Д`)|(T▽T)|(´-ω-`)|(；￣Д￣)|(´；д；`)|(ﾉД`)ｼｸｼｸ|(ｏ´_｀ｏ)|(ﾉ_・、)|(´･_･`)|(*ﾉД`*)|( ; ; )|(;ω;)|(TдT)")},
+  {t:"k", id:"kangry",  name:"怒り",               kw:"angry mad 怒る 激おこ ぷんぷん", s:KO("(｀へ´)|(#`Д´)|(╬ Ò﹏Ó)|(＃｀д´)|ヽ(`Д´)ﾉ|(｀皿´)|(`ε´)|(▼皿▼#)|ヽ(#`Д´)ﾉ|(ーー;)|(￣^￣)|(=_=#)|(｀Д´)|(#￣ω￣)|(`ー´)|(＃`ロ´)|(`⌒´メ)|(ﾒ｀ﾛ´)|(*`へ´*)")},
+  {t:"k", id:"ksurp",   name:"驚き・困惑",         kw:"surprise confused shock 驚く びっくり 困る 焦る 汗", s:KO("(ﾟДﾟ)|Σ(ﾟДﾟ)|(ﾟﾛﾟ;)|(◎_◎;)|(°◇°;)|Σ(°△°;)|(；ﾟДﾟ)|(・_・;)|(゜-゜)|(⊙_⊙)|(°ロ°)|(O_O)|(；一_一)|(´⊙ω⊙`)|(;ﾟ◇ﾟ)|(・・;)|(・o・)|(；´∀｀)|(^_^;)|(^^;)|(ﾟ∀ﾟ;)|(゜ロ゜;)|(´⊙｀)")},
+  {t:"k", id:"kgreet",  name:"あいさつ・お礼",     kw:"hello bye thanks sorry greeting あいさつ ありがとう ごめん お辞儀 バイバイ", s:KO("m(_ _)m|(_ _)|(*_ _)ﾉ|(＿　＿)ﾉ|ヾ(･ω･*)ﾉ|(^^)/|(・ω・)ノ|( ^o^)ﾉ|(｡･ω･｡)ﾉ|ヽ(´▽`)ノ|(^_^)v|(o_ _)o|(*´ω`*)ﾉ|(´∀｀)ﾉ|(-ω-)/|(￣▽￣)ゞ|(＾ー＾)ノ~~|(`･ω･´)ゞ|m(｡≧Д≦｡)m|(*_ _)人")},
+  {t:"k", id:"ktired",  name:"寝る・疲れ",         kw:"sleep tired 寝る 眠い 疲れた おやすみ ぐったり", s:KO("(-_-)zzz|( ˘ω˘ )ｽﾔｧ|(￣ρ￣)..zzZZ|(´～`;)|(＠_＠;)|(;´Д`)ﾊｧﾊｧ|(´ー｀)ﾌｩ|_(:3」∠)_|orz|OTL|(._.)|(´・ω・`)|(;ﾟдﾟ)|(´-ω-`)|(｡-_-｡)|(-。-)y-゜゜゜|(ｰ_ｰ)!!|(´Д`)=3|(;￣Д￣)")},
+  {t:"k", id:"kanimal", name:"動物",               kw:"animal cat dog bear 動物 猫 犬 くま うさぎ", s:KO("(=^･ω･^=)|(＾・ω・＾)|ฅ(＾・ω・＾ฅ)|(=･ω･=)|U・ᴥ・U|ʕ•ᴥ•ʔ|(ΦωΦ)|(^._.^)ﾉ|₍ᐢ•ﻌ•ᐢ₎|(∪･ω･∪)|(ฅ•ω•ฅ)|V●ᴥ●V|(=ФェФ=)|(=^‥^=)|(´(ｪ)`)|(•ө•)|ʕ•̫͡•ʔ|/ᐠ｡ꞈ｡ᐟ＼|(=´ω｀=)|⊂((・▽・))⊃|(◕ᴥ◕ʋ)|(°ᴥ°)|(=^-ω-^=)")},
+  {t:"k", id:"kpose",   name:"ポーズ・動作",       kw:"pose action peace dance 手 ポーズ ピース ばんざい", s:KO("( ・∀・)つ旦|(ง •̀_•́)ง|(ﾉ´▽｀)ﾉ♪|(๑•̀ㅁ•́๑)✧|ヽ(*⌒∇⌒*)ﾉ|(｀・ω・´)b|(b ᵔ▽ᵔ)b|(^-^)b|(/・ω・)/|(ノ°ο°)ノ|ヽ(´ー｀)ノ|┬┴┬┴┤(･_├┬┴┬┴|(☞ﾟヮﾟ)☞|☜(ﾟヮﾟ☜)|(*ﾟーﾟ)ゞ|¯\\_(ツ)_/¯|(╯°□°）╯︵ ┻━┻|┬─┬ ノ( ゜-゜ノ)|(ノ≧∀≦)ノ|σ(・∀・)σ|(´ω｀)ﾉｼ|(ﾉ´∀`)ﾉ|⊂(・ω・)⊃|(*ﾟ▽ﾟ)ﾉ")},
+  {t:"k", id:"kdoya",   name:"ドヤ・ニヤリ",       kw:"smug grin ドヤ顔 にやり ふっ ネットスラング", s:KO("(｀・ω・´)キリッ|(￣ー￣)ﾆﾔﾘ|(・∀・)ﾆﾔﾆﾔ|(´∀｀)ｳﾌﾌ|(*´艸`)ﾑﾌﾌ|ｷﾀ━━━(ﾟ∀ﾟ)━━━!!|（ ´,_ゝ`)ﾌｯ|(ﾟ∀ﾟ)|ʅ（◞‿◟）ʃ|(｀∀´)|(・`ω´・)|(￣▽￣)|(*￣∇￣)ノ|( ´_ゝ`)|(๑•̀ㅂ•́)و✧|(ΦзΦ)")},
+  {t:"k", id:"kyume",   name:"ゆめかわ・キラキラ", kw:"sparkle cute dreamy キラキラ ゆめかわ かわいい 星", s:KO("☆彡|ﾟ+｡:.ﾟヽ(*´∀`)ﾉﾟ.:｡+ﾟ|(*ﾟ▽ﾟ*)☆|✧*。٩(ˊᗜˋ*)و✧*。|✧･ﾟ: *✧･ﾟ:*|*:.｡. o(≧▽≦)o .｡.:*|☆.｡.:*・ﾟ|.｡*ﾟ+.*.｡ ﾟ+..｡*ﾟ+|ଘ(੭*ˊᵕˋ)੭* ੈ✩‧₊˚|⸜(*ˊᗜˋ*)⸝|(๑•̀ㅂ•́)و✧|꒰ ๑˃͈꒵˂͈๑ ꒱|₍₍ ◝(●˙꒳˙●)◜ ₎₎|(੭ ˃̵ᴗ˂̵)੭")},
+  {t:"e", id:"eface",   name:"顔・感情",           kw:"face emotion smile 顔 感情 笑顔", s:EM("😀 😃 😄 😁 😆 😅 😂 🤣 😊 😇 🙂 🙃 😉 😌 😍 🥰 😘 😗 😙 😚 😋 😛 😝 😜 🤪 🤨 🧐 🤓 😎 🤩 🥳 😏 😒 😞 😔 😟 😕 🙁 ☹️ 😣 😖 😫 😩 🥺 😢 😭 😤 😠 😡 🤬 🤯 😳 🥵 🥶 😱 😨 😰 😥 😓 🤗 🤔 🤭 🤫 🤥 😶 😐 😑 😬 🙄 😯 😦 😧 😮 😲 🥱 😴 🤤 😪 😵 🤐 🥴 🤢 🤮 🤧 😷 🤒 🤕 🤑 🤠 😈 👿 👹 👺 🤡 💩 👻 💀 ☠️ 👽 👾 🤖 🎃")},
+  {t:"e", id:"eheart",  name:"ハート・きらきら",   kw:"heart sparkle love ハート きらきら 星 愛", s:EM("❤️ 🧡 💛 💚 💙 💜 🖤 🤍 🤎 💔 ❣️ 💕 💞 💓 💗 💖 💘 💝 💟 💯 💢 💥 💫 💦 💨 💬 💭 💤 ✨ ⭐ 🌟 🌠 ⚡ 🔥 🎉 🎊")},
+  {t:"e", id:"ehand",   name:"手・ジェスチャー",   kw:"hand gesture 手 ジェスチャー ピース いいね", s:EM("👍 👎 👌 🤌 ✌️ 🤞 🤟 🤘 🤙 👈 👉 👆 👇 ☝️ ✋ 🤚 🖐️ 🖖 👋 🤝 🙏 👏 🙌 🤲 👐 ✍️ 💪 🦾")},
+  {t:"e", id:"eanimal", name:"動物",               kw:"animal 動物 猫 犬 うさぎ くま 鳥 魚", s:EM("🐶 🐱 🐭 🐹 🐰 🦊 🐻 🐼 🐨 🐯 🦁 🐮 🐷 🐸 🐵 🙈 🙉 🙊 🐔 🐧 🐦 🐤 🦆 🦅 🦉 🦇 🐺 🐗 🐴 🦄 🐝 🐛 🦋 🐌 🐞 🐜 🐢 🐍 🦎 🐙 🦑 🦐 🦀 🐡 🐠 🐟 🐬 🐳 🐋 🦈 🐊 🐅 🐆 🦓 🦍 🐘 🦏 🐪 🐫 🦒 🐃 🐂 🐄 🐎 🐖 🐏 🐑 🐐 🦌 🐕 🐩 🐈 🐓 🦃 🕊️ 🐇 🐁 🐀 🐿️ 🦔")},
+  {t:"e", id:"efood",   name:"食べ物・飲み物",     kw:"food drink 食べ物 飲み物 ごはん おやつ お酒 コーヒー", s:EM("🍎 🍐 🍊 🍋 🍌 🍉 🍇 🍓 🍈 🍒 🍑 🥭 🍍 🥥 🥝 🍅 🍆 🥑 🥦 🥕 🌽 🌶️ 🥔 🍠 🥐 🍞 🥖 🧀 🥚 🍳 🥞 🥓 🥩 🍗 🍖 🌭 🍔 🍟 🍕 🥪 🌮 🌯 🍝 🍜 🍲 🍛 🍣 🍱 🥟 🍤 🍙 🍚 🍘 🍥 🥠 🍢 🍡 🍧 🍨 🍦 🥧 🧁 🍰 🎂 🍮 🍭 🍬 🍫 🍿 🍩 🍪 🌰 🥜 🍯 🥛 🍼 ☕ 🍵 🍶 🍺 🍻 🥂 🍷 🥃 🍸 🍹 🍾 🧊")},
+  {t:"e", id:"enature", name:"天気・自然",         kw:"weather nature flower 天気 自然 花 月 太陽 雨 雪", s:EM("☀️ 🌤️ ⛅ 🌥️ ☁️ 🌦️ 🌧️ ⛈️ 🌩️ 🌨️ ❄️ ☃️ ⛄ 🌬️ 💨 🌪️ 🌫️ 🌈 ☔ 💧 🌊 🌙 🌕 🌖 🌗 🌘 🌑 🌒 🌓 🌔 🌸 🌹 🌺 🌻 🌼 🌷 🌱 🌲 🌳 🌴 🌵 🍀 🍁 🍂 🍃 🍄")},
+  {t:"e", id:"etravel", name:"乗り物・場所",       kw:"vehicle place car train plane 乗り物 場所 電車 飛行機 家", s:EM("🚗 🚕 🚙 🚌 🚎 🏎️ 🚓 🚑 🚒 🚐 🚚 🚛 🚜 🛵 🏍️ 🚲 🛴 🚂 🚆 🚄 🚅 🚈 🚇 🚊 ✈️ 🛫 🛬 🚀 🛸 🚁 ⛵ 🚤 🛳️ 🚢 ⚓ 🏠 🏡 🏢 🏣 🏥 🏦 🏨 🏪 🏫 🏭 🏯 🏰 ⛪ 🕌 🗼 🗽 🗻 🏔️ 🏕️ 🏖️ 🏝️ 🏜️ 🌋 🎡 🎢 🎠 ⛲")},
+  {t:"e", id:"emusic",  name:"音楽・イベント",     kw:"music event party sport 音楽 楽器 イベント パーティー スポーツ", s:EM("🎵 🎶 🎼 🎤 🎧 🎷 🎸 🎹 🎺 🎻 🥁 📻 🎙️ 🎚️ 🎛️ 🎬 🎞️ 📽️ 🎭 🎨 🎪 🎫 🎟️ 🎁 🎀 🎂 🎉 🎊 🎈 🏆 🥇 🥈 🥉 🏅 🎯 🎮 🕹️ 🎲 ♟️ 🎳 ⚽ 🏀 🏈 ⚾ 🎾 🏐 🏉 🎱 🏓 🏸 🥊")},
+];
+let kType = LS.get("kType","k");
+if (kType!=="k" && kType!=="e") kType = "k";
+let kCat = Object.assign({k:"kjoy", e:"eface"}, LS.get("kCat",{}));
+let kRecent = LS.get("kRecent", []);
+let kQuick = LS.get("kQuick", true);
+const kTray = $("kTray");
+kTray.value = LS.get("kTray","");
+$("kQuick").checked = kQuick;
+const isEmojiStr = c => /^[\p{Extended_Pictographic}\u200d\ufe0f\u20e3]+$/u.test(c);
+const kBtn = c => `<button type="button" class="${isEmojiStr(c)?"sy":"ko"}" data-c="${esc(c)}" translate="no">${esc(c)}</button>`;
+function renderKao(){
+  document.querySelectorAll("#kType [data-kt]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kt===kType)));
+  const kw = $("q3").value.trim().toLowerCase();
+  const cats = KAO.filter(c => c.t===kType && (!kw || (c.name+" "+c.kw).toLowerCase().includes(kw)));
+  let cur = kCat[kType];
+  if (cats.length && !cats.some(c=>c.id===cur)) cur = cats[0].id;
+  $("kChips").innerHTML = cats.map(c=>`<button type="button" class="chip${c.id===cur?" on":""}" data-kc="${c.id}">${c.name}<span class="n" translate="no">${c.s.length}</span></button>`).join("");
+  const sel = KAO.find(c=>c.id===cur && c.t===kType);
+  $("kGrid").innerHTML = (cats.length && sel) ? sel.s.map(kBtn).join("") : `<div class="empty">該当するカテゴリがありません。</div>`;
+  $("kRecentBox").hidden = !kRecent.length;
+  $("kRecentGrid").innerHTML = kRecent.map(kBtn).join("");
+}
+async function kClick(c){
+  kRecent = [c, ...kRecent.filter(x=>x!==c)].slice(0,30); LS.set("kRecent", kRecent);
+  const em = isEmojiStr(c);
+  if (kQuick){ await copyPlain((em?"絵文字 ":"顔文字 ")+c, c); }
+  else { kTray.value += (kTray.value && !em ? " " : "") + c; LS.set("kTray", kTray.value); }
+  $("kRecentBox").hidden = false; $("kRecentGrid").innerHTML = kRecent.map(kBtn).join("");
+}
+function kDelegate(e){ const b=e.target.closest("[data-c]"); if(b) kClick(b.dataset.c); }
+$("kGrid").addEventListener("click", kDelegate);
+$("kRecentGrid").addEventListener("click", kDelegate);
+$("kChips").addEventListener("click", e => { const b=e.target.closest("[data-kc]"); if(!b) return; kCat[kType]=b.dataset.kc; LS.set("kCat",kCat); renderKao(); });
+$("kType").addEventListener("click", e => { const b=e.target.closest("[data-kt]"); if(!b) return; kType=b.dataset.kt; LS.set("kType",kType); $("q3").value=""; renderKao(); });
+$("q3").addEventListener("input", renderKao);
+$("kQuick").addEventListener("change", () => { kQuick=$("kQuick").checked; LS.set("kQuick",kQuick); });
+kTray.addEventListener("input", () => LS.set("kTray", kTray.value));
+$("kTrayCopy").addEventListener("click", () => { if(!kTray.value){ toast(T("選んでください")); return; } copyPlain("顔文字・絵文字セット", kTray.value); });
+$("kTrayClear").addEventListener("click", () => { kTray.value=""; LS.set("kTray",""); });
+$("kTrayToSrc").addEventListener("click", () => {
+  if(!kTray.value){ toast(T("選んでください")); return; }
+  src.value += kTray.value; LS.set("input", src.value); updateCounter(); toast(T("入力欄に入れました"));
 });
 
 /* ============ ランキング・履歴 ============ */
