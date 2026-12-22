@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ゴールド文字ジェネレーター(パチンコ風の金ピカ文字を画像で作る) – なみぐる！</title>
+<link rel="alternate" hreflang="ja" href="https://www.namigroove.com/tools/gold/">
+<link rel="alternate" hreflang="en" href="https://www.namigroove.com/en/tools/gold/">
+<link rel="alternate" hreflang="x-default" href="https://www.namigroove.com/tools/gold/">
+<link rel="canonical" href="https://www.namigroove.com/tools/gold/">
+<meta name="description" content="入力した文字を、パチンコの液晶のような金ピカの縁取り文字にして、背景が透明なPNG画像で保存。ゴールド・シルバー・ピンクゴールドなど6色。動画のタイトルやサムネイルに使える無料ツールです。">
+<meta property="og:title" content="ゴールド文字ジェネレーター(パチンコ風の金ピカ文字を画像で作る) – なみぐる！">
+<meta property="og:description" content="文字を入れるだけで、金ピカの縁取り文字をPNG画像に。6色・フォント選択・仕上げの調整つき。無料ツールです。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.namigroove.com/tools/gold/">
+<meta property="og:image" content="https://namigroove.github.io/namigroove-site/img/gold/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script src="https://namigroove.github.io/namigroove-site/nami-cursor.js"></script>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="https://www.namigroove.com/wp-content/uploads/2021/05/cropped-%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-2021-05-08-191247-32x32.png" sizes="32x32">
+<link rel="icon" href="https://www.namigroove.com/wp-content/uploads/2021/05/cropped-%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88-2021-05-08-191247-192x192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="https://namigroove.github.io/namigroove-site/img/icons/cooltext-180.png">
+<meta name="apple-mobile-web-app-title" content="ゴールド文字">
+<meta name="theme-color" content="#396cdf">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Zen+Old+Mincho:wght@900&family=Shippori+Mincho+B1:wght@800&family=Noto+Serif+JP:wght@900&family=Zen+Kaku+Gothic+New:wght@900&family=DM+Mono:wght@400;500&display=swap">
+<style>
+[hidden]{display:none!important}img{max-width:100%}
+@font-face{font-family:"MaruMinyaM";src:url("fonts/x12y12pxMaruMinyaM.woff2") format("woff2");font-display:swap}
+:root{
+  --paper:#f5f8fe;--ink:#101f45;--ink-soft:#4a5a80;--line:#d5e0f5;
+  --sea:#2c5ccc;--wash:#e3ebfb;--coral:#a2511f;--chip:#ffffff;--head:#396cdf;
+  --ok:#0e8a6c;--warn:#d0436b;--panel:#ffffff;--gold:#c98a12;
+  --f-display:"MaruMinyaM","Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;
+  --f-body:"MaruMinyaM","Zen Maru Gothic","Hiragino Maru Gothic ProN",system-ui,sans-serif;
+  --f-mono:"MaruMinyaM","DM Mono",ui-monospace,monospace;
+  /* 変換結果の表示用。ドット絵フォントには数学記号や結合文字がないので、ここだけ記号に強いフォントを使う */
+  --f-out:"Segoe UI","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Segoe UI Symbol","Segoe UI Emoji","Noto Sans Math","Cambria Math","Apple Symbols",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0b1430;--ink:#e6ecfb;--ink-soft:#9fb0d6;--line:#22305a;--sea:#7fa3f5;--wash:#142350;--coral:#f0a36b;--chip:#121d40;--head:#396cdf;
+  --ok:#4fd1ac;--warn:#f48aa6;--panel:#101b3d;--gold:#f0c05a;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0b1430;--ink:#e6ecfb;--ink-soft:#9fb0d6;--line:#22305a;--sea:#7fa3f5;--wash:#142350;--coral:#f0a36b;--chip:#121d40;--head:#396cdf;
+  --ok:#4fd1ac;--warn:#f48aa6;--panel:#101b3d;--gold:#f0c05a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.75;font-synthesis:none}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid var(--coral);outline-offset:3px;border-radius:4px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--head);color:#fff}
+header.top .wrap{max-width:1080px}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
+.logo{display:flex;align-items:center;text-decoration:none;color:#fff;font-family:var(--f-display);font-size:20px}
+.logo img{display:block;height:40px;width:auto}
+header.top nav.main{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;font-weight:500}
+header.top nav a{color:rgba(255,255,255,.82);text-decoration:none}
+header.top nav a:hover,header.top nav a[aria-current]{color:#fff}
+@media (max-width:640px){header.top nav.main{gap:10px;font-size:12px;flex-wrap:nowrap;white-space:nowrap}}
+.lang{border:1px solid rgba(255,255,255,.6);border-radius:999px;padding:0 8px;line-height:1.6;font-family:"DM Mono",ui-monospace,monospace;font-size:11px!important;letter-spacing:.05em}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;color:var(--sea);margin:0}
+.eb-link{color:inherit;text-decoration:none;border-bottom:1px dashed currentColor}
+.eb-link:hover{border-bottom-style:solid}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.25;margin-top:8px}
+h2{font-family:var(--f-display);font-weight:400;font-size:20px}
+h3{font-family:var(--f-display);font-weight:400;font-size:16px;margin:22px 0 8px;color:var(--ink)}
+.intro{padding-block:40px 16px}
+.intro p.lead{margin:12px 0 0;color:var(--ink-soft);font-size:14px}
+.note-s{font-size:12px;color:var(--ink-soft);margin:12px 0 0}
+
+/* 入力 */
+.inbox{position:relative;margin-bottom:16px}
+textarea{font:inherit;color:inherit}
+#src{display:block;width:100%;min-height:92px;max-height:40vh;resize:vertical;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:14px 44px 34px 16px;font-size:17px;line-height:1.6;outline:none;font-family:var(--f-out)}
+#src:focus{border-color:var(--sea)}
+.clearbtn{position:absolute;right:8px;top:8px;width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:var(--ink-soft);font-size:18px;cursor:pointer}
+.clearbtn:hover{background:var(--wash)}
+.counter{position:absolute;right:14px;bottom:8px;display:flex;gap:12px;font:11px var(--f-mono);color:var(--ink-soft);pointer-events:none}
+.counter .over{color:var(--warn);font-weight:700}
+
+/* タブ */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:4px;border-radius:999px;background:var(--wash);margin-bottom:20px}
+.tabs button{font:500 15px var(--f-body);border:0;border-radius:999px;padding:10px 4px;background:transparent;color:var(--ink-soft);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(16,31,69,.12)}
+@media (max-width:480px){.tabs button{font-size:13px}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 18px 18px;margin-bottom:24px}
+@media (max-width:480px){.panel{padding:16px 12px 14px}}
+
+/* 操作部品 */
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn,.seg button,.chip{font:500 13px var(--f-body);padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);cursor:pointer;line-height:1.5;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.btn:hover,.chip:hover,.seg button:hover{border-color:var(--sea)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button[aria-pressed="true"],.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-top:10px;scrollbar-width:thin}
+.chip{flex:none}
+.chip .n{opacity:.6;margin-left:4px;font-size:11px}
+.search,select{font:inherit;font-size:14px;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:7px 14px;outline:none}
+.search{flex:1 1 160px;min-width:120px}
+.search:focus,select:focus{border-color:var(--sea)}
+.go{font:700 15px var(--f-body);border:0;border-radius:999px;padding:11px 30px;background:var(--head);color:#fff;cursor:pointer}
+.chk{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);cursor:pointer}
+.meta{font-size:12px;color:var(--ink-soft);margin:6px 0 10px}
+
+/* 変換結果のカード */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:10px}
+.sc{border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:10px 12px;cursor:pointer;min-width:0;transition:border-color .15s,transform .08s;outline:none;text-align:left;font:inherit;color:inherit;display:block;width:100%}
+.sc:hover,.sc:focus-visible{border-color:var(--sea)}
+.sc:active{transform:scale(.99)}
+.sc.copied{border-color:var(--ok);box-shadow:0 0 0 1px var(--ok) inset}
+.sc .hd{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft)}
+.sc .nm{font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc .sp{flex:1}
+.sc .rank{color:var(--gold);font-weight:700}
+.badge{font-size:11px;border:1px solid var(--line);border-radius:999px;padding:0 7px;background:var(--wash)}
+.star{border:0;background:transparent;color:var(--ink-soft);font-size:17px;line-height:1;padding:2px 4px;cursor:pointer}
+.star.on{color:var(--gold)}
+.sc .out{margin-top:6px;font:19px/1.55 var(--f-out);white-space:pre-wrap;overflow-wrap:anywhere;max-height:220px;overflow:auto}
+.sc .ft{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:11px;color:var(--ink-soft)}
+.empty{color:var(--ink-soft);text-align:center;padding:36px 0;font-size:14px}
+.bigout{margin:14px 0;border:1px dashed var(--line);border-radius:14px;background:var(--wash);padding:16px;font:26px/1.7 var(--f-out);white-space:pre-wrap;overflow-wrap:anywhere;min-height:76px}
+
+/* 記号 */
+.tray{display:block;width:100%;min-height:64px;resize:vertical;background:var(--chip);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font:22px/1.5 var(--f-out);outline:none}
+.tray:focus{border-color:var(--sea)}
+.syms{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px;margin-top:6px}
+.sy{border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font:22px/1 var(--f-out);height:46px;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sy:hover{border-color:var(--sea);background:var(--wash)}
+.sy:active{transform:scale(.94)}
+.recent{margin-top:14px}
+.recent .lb{font-size:12px;color:var(--ink-soft);margin:0 0 4px}
+.sy.bl{grid-column:span 3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:12px/1.2 var(--f-body);padding:2px 4px}
+.sy.bl b{font-weight:600}
+.sy.bl small,.sy.cp small{font:10px/1 var(--f-body);color:var(--ink-soft)}
+.syms.wide{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.syms.wide .sy.bl{grid-column:auto}
+.sy.cp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:56px}
+.sy.cp span{font:20px/1 var(--f-out)}
+.kgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kgrid .sy{width:46px;flex:none}
+.ko{border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font:16px/1.2 var(--f-out);min-height:42px;padding:6px 12px;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.ko:hover{border-color:var(--sea);background:var(--wash)}
+.ko:active{transform:scale(.96)}
+@media (max-width:600px){.tabs{grid-template-columns:repeat(2,1fr);border-radius:22px}}
+
+
+/* シート(ランキング・履歴) */
+.overlay{position:fixed;inset:0;background:rgba(10,20,50,.5);z-index:50;display:none}
+.overlay.show{display:block}
+.sheet{position:fixed;z-index:60;background:var(--panel);border:1px solid var(--line);display:none;flex-direction:column;right:0;top:0;bottom:0;width:min(440px,100vw);border-radius:16px 0 0 16px}
+.sheet.show{display:flex}
+@media (max-width:640px){.sheet{top:auto;left:0;right:0;width:100%;max-height:82vh;border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom)}}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line)}
+.sheet-b{overflow:auto;padding:10px 16px 20px}
+.note{font-size:12px;color:var(--ink-soft);line-height:1.6;margin:0 0 8px}
+.rk{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.rk:hover .rkname{color:var(--sea)}
+.rknum{font-family:var(--f-display);font-size:18px;text-align:center;color:var(--ink-soft)}
+.rkname{font-size:13px;font-weight:700}
+.rkprev{font:15px var(--f-out);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.bar{height:4px;background:var(--wash);border-radius:4px;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sea)}
+.rkc{font-size:12px;color:var(--ink-soft);text-align:right}
+.hi{padding:10px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.hi:hover .hitext{color:var(--sea)}
+.hitext{font:16px var(--f-out);white-space:pre-wrap;overflow-wrap:anywhere;max-height:4.8em;overflow:hidden}
+.himeta{font-size:11px;color:var(--ink-soft);margin-top:3px}
+
+.how{font-size:13px;color:var(--ink-soft);line-height:1.8}
+.how h2{font-size:15px;color:var(--ink);margin:0 0 8px}
+.how ul{margin:0 0 14px;padding-left:1.2em}
+.how li{margin-bottom:6px}
+.how li b{color:var(--ink)}
+
+footer{padding-block:28px 40px;font-size:12px;color:var(--ink-soft)}
+footer a{color:var(--sea)}
+.share-row{display:flex;justify-content:center;align-items:center;gap:14px;padding:4px 16px 24px;flex-wrap:wrap}
+.share-label{font-size:12px;color:var(--ink-soft);width:100%;text-align:center;margin-bottom:2px}
+.sh{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;border:0;padding:0;cursor:pointer;text-decoration:none;transition:transform .15s}
+.sh:hover{transform:translateY(-2px)}
+.sh svg{width:20px;height:20px}
+.sh-x{background:#000}.sh-line{background:#06c755}.sh-line svg{width:26px;height:26px}.sh-share{background:#396cdf}
+.ng-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:#101f45;color:#fff;font-size:13px;padding:10px 16px;border-radius:999px;z-index:99;transition:all .25s;max-width:90vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ng-toast.show{opacity:1;transform:translate(-50%,0)}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap}
+.foot-links a{display:inline-flex;align-items:center;gap:4px}.foot-links .fi{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.foot-links .fi .fill{fill:currentColor;stroke:none}
+</style>
+<!-- アクセス解析(旧WordPressのSite Kitと同じタグ) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PZKLX0PTPC"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("set","linker",{"domains":["www.namigroove.com"]});gtag("js",new Date());gtag("config","G-PZKLX0PTPC");</script>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-PTZ6VW4');</script>
+<style id="hdr-fit">
+/* ヘッダー:スマホではロゴを少し小さくしてメニューと並べる */
+header.top .logo{flex:none}
+@media (max-width:640px){header.top .wrap{gap:10px}header.top .logo img{height:30px}header.top nav.main{gap:9px}}
+@media (max-width:430px){header.top .logo img{height:24px}header.top nav.main{gap:8px;font-size:11.5px}}
+@media (max-width:374px){header.top nav.main .opt{display:none}}
+@media (max-width:340px){header.top .logo img{height:20px}header.top nav.main{gap:7px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ゴールド文字ジェネレーター","url":"https://www.namigroove.com/tools/gold/","description":"文字を入れるだけで、パチンコ風の金ピカ縁取り文字を背景透明のPNG画像で作れる無料ツール。6色・フォント選択・仕上げの調整つき。","applicationCategory":"MultimediaApplication","applicationSubCategory":"画像作成","operatingSystem":"Windows, macOS, iOS, Android(Webブラウザ)","browserRequirements":"JavaScriptが有効なブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"featureList":["金属の縁取り文字をPNGで保存","6色のカラーパレット","フォント選択と自分のフォントの読み込み","仕上げのスライダー調整と設定の保存"],"author":{"@type":"Person","name":"なみぐる","alternateName":"namigroove","url":"https://www.namigroove.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"なみぐる！","item":"https://www.namigroove.com/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://www.namigroove.com/tools/"},{"@type":"ListItem","position":3,"name":"ゴールド文字ジェネレーター","item":"https://www.namigroove.com/tools/gold/"}]}]}</script>
+<style id="gold-css">
+#src{min-height:58px;max-height:58px;padding-bottom:14px;resize:none;font-size:20px;line-height:1.5;overflow:hidden}
+.stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:200px;padding:20px;border:1px dashed var(--line);border-radius:14px;overflow:auto;background-color:#fff;background-image:linear-gradient(45deg,#e4e8f0 25%,transparent 25%,transparent 75%,#e4e8f0 75%),linear-gradient(45deg,#e4e8f0 25%,transparent 25%,transparent 75%,#e4e8f0 75%);background-size:20px 20px;background-position:0 0,10px 10px}
+.stage[data-bg="w"]{background:#fff}
+.stage[data-bg="k"]{background:#000}
+.stage canvas{display:block;max-width:100%;height:auto}
+.busy{position:absolute;right:10px;top:8px;font-size:12px;color:#555;background:rgba(255,255,255,.85);border-radius:999px;padding:1px 10px}
+.stage[data-bg="k"] .busy{color:#ddd;background:rgba(0,0,0,.6)}
+.bar2{margin-top:12px}.bar2 .sp{flex:1}
+.stat{font:12px var(--f-mono);color:var(--ink-soft)}
+.err{color:var(--warn);font-size:13px;margin:8px 0 0;min-height:1.2em}
+.savebar{margin-top:6px}
+.savebar input[type=number]{width:74px;font:inherit;font-size:14px;background:var(--chip);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 10px;text-align:right}
+.h3first{margin-top:0}
+.pals .chip,.pals button{display:inline-flex;align-items:center;gap:6px}
+.pals i{display:inline-block;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.pals button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.sliders{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px 22px}
+.sl label{display:flex;justify-content:space-between;font-size:13px;color:var(--ink-soft)}
+.sl output{font:12px var(--f-mono);color:var(--ink)}
+.sl input[type=range]{width:100%;accent-color:var(--head)}
+.filebtn{cursor:pointer}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo-still.webp?v=1" data-anim="img/logo.webp?v=2" alt="なみぐる！" width="180" height="40" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>なみぐる！</span></a>
+    <nav class="main" aria-label="メインメニュー">
+      <a href="works.html" translate="no">Works</a>
+      <a href="tools.html" translate="no">Tools</a>
+      <a href="index.html#notes"><span class="mochi" translate="no">₺ƾらせ</span></a>
+      <a href="index.html#links" class="opt">リンク</a>
+      <a href="index.html#contact">依頼</a>
+      <a href="/en/tools/gold/" class="lang" id="toEN" data-en lang="en" hreflang="en" translate="no" title="Switch to English">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="intro">
+    <p class="eyebrow"><a class="eb-link" href="tools.html" title="ツール一覧へ">TOOLS ›</a></p>
+    <h1>ゴールド文字ジェネレーター</h1>
+    <p class="lead">文字を入れると、パチンコの液晶のような金ピカの縁取り文字を、背景が透明なPNG画像で作ります。ゴールド・シルバー・ピンクゴールドなど6色。動画のタイトルやサムネイルに重ねて使えます。</p>
+  </div>
+
+  <div class="inbox">
+    <textarea id="src" rows="1" maxlength="24" placeholder="ここに文字を入力(例: ド七五サンバ)" spellcheck="false" autocomplete="off" aria-label="文字"></textarea>
+    <button class="clearbtn" id="clear" type="button" title="クリア" aria-label="入力をクリア">×</button>
+  </div>
+
+  <section class="panel">
+    <div class="stage" id="stage" data-bg="t"><canvas id="pv" width="2" height="2" aria-label="できあがりのプレビュー"></canvas><div class="busy" id="busy" hidden></div></div>
+    <div class="row bar2">
+      <div class="seg" role="group" aria-label="プレビューの背景">
+        <button type="button" data-bg="t" aria-pressed="true">透過</button>
+        <button type="button" data-bg="w" aria-pressed="false">白</button>
+        <button type="button" data-bg="k" aria-pressed="false">黒</button>
+      </div>
+      <span class="sp"></span>
+      <span class="stat" id="stat" translate="no"></span>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+    <div class="row savebar">
+      <label class="chk">保存サイズ<input type="number" id="size" min="60" max="700" step="10" value="300" inputmode="numeric"><span translate="no">px</span></label>
+      <button class="go" id="save" type="button">PNGで保存</button>
+      <button class="btn" id="copyimg" type="button">画像をコピー</button>
+    </div>
+    <p class="note-s" id="sizeNote">保存サイズは文字1つあたりの大きさです。大きいほど細かく仕上がり、時間もかかります。</p>
+  </section>
+
+  <section class="panel">
+    <h3 class="h3first">色</h3>
+    <div class="seg pals" id="pals" role="group" aria-label="色">
+      <button type="button" data-pal="gold" aria-pressed="true"><i style="background:linear-gradient(135deg,#fff2a6,#ffc61a 45%,#b45f00)"></i>ゴールド</button>
+      <button type="button" data-pal="silver" aria-pressed="false"><i style="background:linear-gradient(135deg,#fff,#c3cde0 45%,#566178)"></i>シルバー</button>
+      <button type="button" data-pal="pink" aria-pressed="false"><i style="background:linear-gradient(135deg,#fff4ee,#f0a898 45%,#a8504a)"></i>ピンクゴールド</button>
+      <button type="button" data-pal="red" aria-pressed="false"><i style="background:linear-gradient(135deg,#ffe0c0,#f04a28 45%,#8a0a0c)"></i>赤(赤金)</button>
+      <button type="button" data-pal="blue" aria-pressed="false"><i style="background:linear-gradient(135deg,#e8f6ff,#3f95ee 45%,#0c2c78)"></i>ブルー</button>
+      <button type="button" data-pal="green" aria-pressed="false"><i style="background:linear-gradient(135deg,#eafff0,#4cba68 45%,#0a4a22)"></i>グリーン</button>
+    </div>
+
+    <h3>フォント</h3>
+    <div class="row">
+      <select id="font" aria-label="フォント">
+        <option value="zenold">極太明朝(Zen Old Mincho)</option>
+        <option value="shippori">太明朝(Shippori Mincho)</option>
+        <option value="notoserif">太明朝(Noto Serif JP)</option>
+        <option value="zenkaku">極太ゴシック(Zen Kaku Gothic)</option>
+        <option value="zenmaru">極太丸ゴシック(Zen Maru Gothic)</option>
+      </select>
+      <label class="btn filebtn">自分のフォントを使う<input type="file" id="fontfile" accept=".ttf,.otf,.woff,.woff2" hidden></label>
+    </div>
+    <p class="note-s">パチンコ風のいちばん近い見た目は「極太明朝」です。読み込んだフォントはこのページの中だけで使い、送信はしません。</p>
+
+    <h3>仕上げを調整</h3>
+    <div class="sliders">
+      <div class="sl"><label for="s_spacing">文字間隔<output id="o_spacing" translate="no"></output></label><input type="range" id="s_spacing" data-k="spacing" min="-40" max="40" step="1" value="-2"></div>
+      <div class="sl"><label for="s_grad">左右の色の差<output id="o_grad" translate="no"></output></label><input type="range" id="s_grad" data-k="grad" min="0" max="1.5" step="0.05" value="0.7"></div>
+      <div class="sl"><label for="s_facet">三角の斜面の幅<output id="o_facet" translate="no"></output></label><input type="range" id="s_facet" data-k="facet" min="0.02" max="0.14" step="0.005" value="0.095"></div>
+      <div class="sl"><label for="s_shine">面の明暗<output id="o_shine" translate="no"></output></label><input type="range" id="s_shine" data-k="shine" min="0.5" max="3.5" step="0.1" value="1.9"></div>
+      <div class="sl"><label for="s_reflect">映り込み<output id="o_reflect" translate="no"></output></label><input type="range" id="s_reflect" data-k="reflect" min="0" max="2.5" step="0.05" value="1"></div>
+      <div class="sl"><label for="s_sparkle">きらめき<output id="o_sparkle" translate="no"></output></label><input type="range" id="s_sparkle" data-k="sparkle" min="0" max="2.5" step="0.05" value="1"></div>
+      <div class="sl"><label for="s_rim">ふちの太さ<output id="o_rim" translate="no"></output></label><input type="range" id="s_rim" data-k="rim" min="0.5" max="1.8" step="0.05" value="1"></div>
+      <div class="sl"><label for="s_glow">外側の光<output id="o_glow" translate="no"></output></label><input type="range" id="s_glow" data-k="glow" min="0" max="2.5" step="0.05" value="1"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label class="chk"><input type="checkbox" id="shadow" checked>影をつける</label>
+      <button class="btn" id="seed" type="button">模様を変える</button>
+      <button class="btn" id="reset" type="button">初期設定にもどす</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3 class="h3first">設定の保存</h3>
+    <p class="note-s" style="margin-top:0">いまの色・フォント・スライダーの設定に名前をつけて、この端末に保存できます。</p>
+    <div class="row">
+      <input class="search" id="pname" type="text" maxlength="20" placeholder="名前(例: 動画タイトル用)" aria-label="設定の名前" autocomplete="off">
+      <button class="btn" id="psave" type="button">保存</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <select id="plist" aria-label="保存した設定"><option value="">保存した設定を選ぶ</option></select>
+      <button class="btn" id="pdel" type="button">削除</button>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>使うときのヒント</h2>
+    <ul>
+      <li><b>文字の数</b>:2〜8文字くらいがきれいに仕上がります。長くすると、書き出しに時間がかかります。</li>
+      <li><b>色が合わないとき</b>:「左右の色の差」を0にすると、全体が同じ色味になります。「映り込み」を下げると、落ち着いた金属になります。</li>
+      <li><b>フォントにない文字</b>:選んだフォントに入っていない文字は表示されません。そのときは別のフォントを選ぶか、自分のフォントを読み込んでください。</li>
+      <li><b>保存したPNG</b>:背景は透明です。動画編集ソフトやCanvaなどに、そのまま重ねられます。</li>
+    </ul>
+  </section>
+</main>
+
+
+<footer>
+<div class="share-row">
+  <span class="share-label">このページをシェア</span>
+  <a class="sh sh-x" href="https://x.com/intent/post?text=%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%89%E6%96%87%E5%AD%97%E3%82%B8%E3%82%A7%E3%83%8D%E3%83%AC%E3%83%BC%E3%82%BF%E3%83%BC%20%E2%80%93%20%E3%81%AA%E3%81%BF%E3%81%90%E3%82%8B%EF%BC%81%20%23namigroovetools&amp;url=https%3A%2F%2Fwww.namigroove.com%2Ftools%2Fgold%2F" target="_blank" rel="noopener" aria-label="Xでシェア"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+  <a class="sh sh-line" href="https://social-plugins.line.me/lineit/share?url=https%3A%2F%2Fwww.namigroove.com%2Ftools%2Fgold%2F" target="_blank" rel="noopener" aria-label="LINEで送る"><svg viewBox="2.2 3 19.6 19" aria-hidden="true"><path fill="#fff" d="M12 3.5c-5.2 0-9.3 3.4-9.3 7.6 0 3.8 3.3 6.9 7.7 7.5.4.1.6.3.6.6l-.1 2.1c0 .4.3.6.7.4 2.4-1.4 7.7-4.6 9.3-7.7.6-1 .9-1.9.9-2.9 0-4.2-4.2-7.6-9.8-7.6z"/><text x="12" y="13.6" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="6.2" fill="#06c755">LINE</text></svg></a>
+  <button class="sh sh-share" type="button" id="shareBtn" aria-label="リンクを共有"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></svg></button>
+</div>
+<div class="wrap foot"><a href="tools.html">← ツール一覧</a><nav class="foot-links" aria-label="サイト情報"><a href="https://www.namigroove.com/privacy-policy/"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/><path d="M12 16.2s-3.2-2-3.2-4.2a1.7 1.7 0 0 1 3.2-.8 1.7 1.7 0 0 1 3.2.8c0 2.2-3.2 4.2-3.2 4.2z" class="fill"/></svg>プライバシーポリシー</a><a href="https://www.namigroove.com/links/"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg>相互リンク</a></nav></div></footer>
+
+<script type="text/plain" id="goldcore">
+/* ゴールド縁取り文字 描画コア(Web Worker 用)
+   gold_text.py(Python版)の描画をブラウザ向けに移したもの。numpy / OpenCV の代わりに、距離変換・ぼかし・ノイズを自前で持つ */
+"use strict";
+/* ---------- 色(Python版と同じ値) ---------- */
+const GOLD_RIM=[[0,[130,110,25]],[0.35,[205,180,80]],[0.55,[240,220,130]],[0.8,[253,243,185]],[1,[255,253,235]]];
+const GOLD_BAND=[[0,[175,85,0]],[0.4,[235,125,0]],[0.6,[255,165,10]],[0.85,[255,200,40]],[1,[255,230,120]]];
+const GOLD_FACE=[[0,[215,120,0]],[0.3,[250,170,10]],[0.55,[255,212,20]],[0.8,[255,240,70]],[1,[255,253,190]]];
+const SIL_RIM=[[0,[78,84,96]],[0.35,[150,158,172]],[0.55,[205,212,224]],[0.8,[240,244,250]],[1,[255,255,255]]];
+const GOLD_LINES={groove:[62,46,6],hl:[255,238,150],dark:[110,52,0],glow:[255,196,64]};
+function P(rim,band,face,kw){return Object.assign({RIM:rim,BAND:band,FACE:face},GOLD_LINES,kw||{})}
+const PALETTES={
+ gold:P(GOLD_RIM,GOLD_BAND,GOLD_FACE),
+ silver:P(SIL_RIM,[[0,[52,60,78]],[0.4,[108,121,145]],[0.6,[162,177,202]],[0.85,[208,222,242]],[1,[242,249,255]]],
+  [[0,[112,122,142]],[0.3,[172,184,207]],[0.55,[216,226,241]],[0.8,[241,247,255]],[1,[255,255,255]]],
+  {groove:[44,50,62],hl:[236,246,255],dark:[48,56,74],glow:[190,215,255]}),
+ pink:P([[0,[124,84,74]],[0.35,[202,152,138]],[0.55,[239,202,188]],[0.8,[252,233,224]],[1,[255,250,247]]],
+  [[0,[134,58,54]],[0.4,[204,98,88]],[0.6,[237,133,118]],[0.85,[251,173,154]],[1,[255,212,198]]],
+  [[0,[208,108,98]],[0.3,[238,148,134]],[0.55,[251,188,168]],[0.8,[255,222,208]],[1,[255,251,247]]],
+  {groove:[76,44,40],hl:[255,226,214],dark:[120,56,50],glow:[255,190,175]}),
+ red:P(GOLD_RIM,[[0,[112,6,10]],[0.4,[176,18,18]],[0.6,[222,44,28]],[0.85,[250,92,56]],[1,[255,160,120]]],
+  [[0,[150,10,12]],[0.3,[214,30,22]],[0.55,[248,74,40]],[0.8,[255,150,92]],[1,[255,236,214]]],
+  {dark:[80,8,6],glow:[255,120,70]}),
+ blue:P(SIL_RIM,[[0,[10,38,98]],[0.4,[26,90,188]],[0.6,[52,142,236]],[0.85,[112,196,255]],[1,[204,236,255]]],
+  [[0,[14,58,148]],[0.3,[40,120,226]],[0.55,[82,182,255]],[0.8,[172,226,255]],[1,[246,252,255]]],
+  {groove:[30,44,70],hl:[225,243,255],dark:[8,30,80],glow:[120,190,255]}),
+ green:P(GOLD_RIM,[[0,[10,68,30]],[0.4,[26,128,56]],[0.6,[62,178,92]],[0.85,[130,224,142]],[1,[210,250,216]]],
+  [[0,[18,98,44]],[0.3,[50,164,80]],[0.55,[110,214,122]],[0.8,[190,244,192]],[1,[250,255,250]]],
+  {dark:[8,52,24],glow:[140,230,150]})
+};
+const LUTN=1024;
+function makeLut(keys){const o=new Float32Array(LUTN*3);for(let i=0;i<LUTN;i++){const v=i/(LUTN-1);let k=0;while(k<keys.length-2&&v>keys[k+1][0])k++;
+ const a=keys[k],b=keys[k+1];let t=(v-a[0])/(b[0]-a[0]);t=t<0?0:t>1?1:t;for(let c=0;c<3;c++)o[i*3+c]=a[1][c]+(b[1][c]-a[1][c])*t}return o}
+
+/* ---------- 乱数 ---------- */
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gaussRnd(r){let u=0;while(u===0)u=r();const v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283185307179586*v)}
+
+/* ---------- ぼかし ---------- */
+function boxesForGauss(sigma,n){const wi=Math.sqrt(12*sigma*sigma/n+1);let wl=Math.floor(wi);if(wl%2===0)wl--;const wu=wl+2;
+ const mi=(12*sigma*sigma-n*wl*wl-4*n*wl-3*n)/(-4*wl-4);const m=Math.round(mi);const s=[];for(let i=0;i<n;i++)s.push(i<m?wl:wu);return s}
+function boxH(src,dst,w,h,r){const inv=1/(2*r+1);for(let y=0;y<h;y++){const o=y*w;let acc=0;for(let k=-r;k<=r;k++)acc+=src[o+Math.min(w-1,Math.max(0,k))];
+ dst[o]=acc*inv;for(let x=1;x<w;x++){acc+=src[o+Math.min(w-1,x+r)]-src[o+Math.max(0,x-r-1)];dst[o+x]=acc*inv}}}
+function boxV(src,dst,w,h,r){const inv=1/(2*r+1);const acc=new Float64Array(w);
+ for(let k=-r;k<=r;k++){const o=Math.min(h-1,Math.max(0,k))*w;for(let x=0;x<w;x++)acc[x]+=src[o+x]}
+ for(let x=0;x<w;x++)dst[x]=acc[x]*inv;
+ for(let y=1;y<h;y++){const a=Math.min(h-1,y+r)*w,b=Math.max(0,y-r-1)*w,o=y*w;for(let x=0;x<w;x++){acc[x]+=src[a+x]-src[b+x];dst[o+x]=acc[x]*inv}}}
+function kernelBlur(src,w,h,sigma){const R=Math.max(1,Math.ceil(sigma*3));const k=new Float32Array(2*R+1);let s=0;for(let i=-R;i<=R;i++){k[i+R]=Math.exp(-i*i/(2*sigma*sigma));s+=k[i+R]}for(let i=0;i<k.length;i++)k[i]/=s;
+ const tmp=new Float32Array(src.length),out=new Float32Array(src.length);
+ for(let y=0;y<h;y++){const o=y*w;for(let x=0;x<w;x++){let a=0;for(let i=-R;i<=R;i++)a+=k[i+R]*src[o+Math.min(w-1,Math.max(0,x+i))];tmp[o+x]=a}}
+ for(let y=0;y<h;y++){for(let x=0;x<w;x++){let a=0;for(let i=-R;i<=R;i++)a+=k[i+R]*tmp[Math.min(h-1,Math.max(0,y+i))*w+x];out[y*w+x]=a}}
+ return out}
+function gaussBlur(src,w,h,sigma){if(sigma<0.25)return Float32Array.from(src);if(sigma<2.2)return kernelBlur(src,w,h,sigma);
+ const bx=boxesForGauss(sigma,3);let a=Float32Array.from(src),b=new Float32Array(src.length);
+ for(const sz of bx){const r=(sz-1)>>1;boxH(a,b,w,h,r);boxV(b,a,w,h,r)}return a}
+
+/* ---------- 距離変換(ユークリッド距離。最も近い点の位置つき) ---------- */
+const INF=1e10;
+function dt1d(f,n,d,arg,v,z){let k=0;v[0]=0;z[0]=-1e30;z[1]=1e30;
+ for(let q=1;q<n;q++){let s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]);
+  while(s<=z[k]){k--;s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k])}
+  k++;v[k]=q;z[k]=s;z[k+1]=1e30}
+ k=0;for(let q=0;q<n;q++){while(z[k+1]<q)k++;const p=v[k];d[q]=(q-p)*(q-p)+f[p];arg[q]=p}}
+/* feat: 1 の画素までの距離²を返す。wantIdx なら最も近い画素の番号も返す */
+function edt(feat,w,h,wantIdx){const n=w*h,D=new Float32Array(n),NY=wantIdx?new Int32Array(n):null;const m=Math.max(w,h);
+ const f=new Float32Array(m),d=new Float32Array(m),arg=new Int32Array(m),v=new Int32Array(m),z=new Float32Array(m+1);
+ for(let x=0;x<w;x++){for(let y=0;y<h;y++)f[y]=feat[y*w+x]?0:INF;dt1d(f,h,d,arg,v,z);for(let y=0;y<h;y++){D[y*w+x]=d[y];if(wantIdx)NY[y*w+x]=arg[y]}}
+ const idx=wantIdx?new Int32Array(n):null;
+ for(let y=0;y<h;y++){const o=y*w;for(let x=0;x<w;x++)f[x]=D[o+x];dt1d(f,w,d,arg,v,z);
+  for(let x=0;x<w;x++){const p=arg[x];D[o+x]=d[x];if(wantIdx)idx[o+x]=NY[o+p]*w+p}}
+ return wantIdx?{D,idx}:D}
+
+/* ---------- ノイズ(σ の大きいものは小さく作って拡大する) ---------- */
+function rnd(w,h,sigma,rng){const f=Math.max(1,Math.floor(sigma/3));
+ if(f===1){let n=new Float32Array(w*h);for(let i=0;i<n.length;i++)n[i]=gaussRnd(rng);n=gaussBlur(n,w,h,sigma);return norm(n)}
+ const lw=Math.ceil(w/f)+2,lh=Math.ceil(h/f)+2;let n=new Float32Array(lw*lh);for(let i=0;i<n.length;i++)n[i]=gaussRnd(rng);
+ n=norm(gaussBlur(n,lw,lh,sigma/f));const o=new Float32Array(w*h);
+ for(let y=0;y<h;y++){const fy=y/f,y0=Math.floor(fy),ty=fy-y0;for(let x=0;x<w;x++){const fx=x/f,x0=Math.floor(fx),tx=fx-x0;const i=y0*lw+x0;
+  o[y*w+x]=(n[i]*(1-tx)+n[i+1]*tx)*(1-ty)+(n[i+lw]*(1-tx)+n[i+lw+1]*tx)*ty}}
+ return o}
+function norm(a){let m=0;for(let i=0;i<a.length;i++)m+=a[i];m/=a.length;let s=0;for(let i=0;i<a.length;i++){const d=a[i]-m;s+=d*d}s=Math.sqrt(s/a.length)+1e-6;
+ for(let i=0;i<a.length;i++)a[i]=(a[i]-m)/s;return a}
+
+const clamp=(v,a,b)=>v<a?a:v>b?b:v;
+function interpKeys(ks){const xs=ks.map(k=>k[0]),ys=ks.map(k=>k[1]);return function(s){if(s<=xs[0])return ys[0];const L=xs.length-1;if(s>=xs[L])return ys[L];
+ let i=0;while(i<L-1&&s>xs[i+1])i++;return ys[i]+(ys[i+1]-ys[i])*(s-xs[i])/(xs[i+1]-xs[i])}}
+
+/* ---------- 本体 ---------- */
+/* mask: 文字の形(0〜255)。W×Hh。fp: 文字の大きさ(超解像のピクセル数)。ss: 超解像の倍率 */
+function render(mask,W,Hh,o){
+ const fp=o.fp,ss=o.ss,RS=o.RS,REFL=o.REFL,SPARK=o.SPARK,GLOW=o.GLOW,GRAD=o.GRAD,FB=o.FB,SHG=o.SHG;
+ const rng=mulberry32(o.seed|0),n=W*Hh,prog=o.progress||function(){};
+ const pl=PALETTES[o.PAL]||PALETTES.gold;
+ const inside=new Uint8Array(n),outside=new Uint8Array(n);for(let i=0;i<n;i++){const t=mask[i]>127?1:0;inside[i]=t;outside[i]=1-t}
+ prog(0.05);
+ const dIn=edt(inside,W,Hh,false),dOut=edt(outside,W,Hh,false);
+ const S=new Float32Array(n);for(let i=0;i<n;i++)S[i]=Math.sqrt(dIn[i])-Math.sqrt(dOut[i]);
+ prog(0.2);
+ const g=0.011*fp,w1=0.046*fp*RS,c1=0.020*fp*RS,w2=w1+0.060*fp*RS,w3=w2+0.022*fp*RS,fb=FB*fp;
+ const ks=[[w3+3,0],[w3,0.0],[w3-0.006*fp,0.85],[w2+0.008*fp,0.85],[w2+0.003*fp,0.1],[w2,0.1],[w2-c1,0.95],[w1+0.006*fp,1.0],[w1,0.85],[0.0,0.18],[-0.5*g,0.05],[-g,0.12],[-g-fb,1.25],[-fp,1.25]];
+ ks.sort((a,b)=>a[0]-b[0]);const hf=interpKeys(ks);
+ let H=new Float32Array(n);for(let i=0;i<n;i++)H[i]=hf(S[i]);
+ H=gaussBlur(H,W,Hh,0.0008*fp);
+ /* ふちの放射状ブラシ目: いちばん近いふちの画素を探す */
+ const edge=new Uint8Array(n);
+ for(let y=0;y<Hh;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!inside[i])continue;
+  if(x===0||y===0||x===W-1||y===Hh-1){continue}
+  if(!inside[i-1]||!inside[i+1]||!inside[i-W]||!inside[i+W]||!inside[i-W-1]||!inside[i-W+1]||!inside[i+W-1]||!inside[i+W+1])edge[i]=1}
+ const near=edt(edge,W,Hh,true).idx;
+ prog(0.35);
+ const ny=rnd(W,Hh,0.6,rng),nlow=rnd(W,Hh,0.045*fp,rng);
+ const r1=rnd(W,Hh,0.022*fp,rng),r2=rnd(W,Hh,0.012*fp,rng);
+ const q1=rnd(W,Hh,0.100*fp,rng),q2=rnd(W,Hh,0.048*fp,rng),q3=rnd(W,Hh,0.008*fp,rng);
+ prog(0.5);
+ const kS=0.060*fp;let Lx=-0.55,Ly=-0.65,Lz=0.55;const Ll=Math.hypot(Lx,Ly,Lz);Lx/=Ll;Ly/=Ll;Lz/=Ll;const d0=Lz;
+ let hx=Lx,hy=Ly,hz=Lz+1;const hl=Math.hypot(hx,hy,hz);hx/=hl;hy/=hl;hz/=hl;
+ const rimL=makeLut(pl.RIM),bandL=makeLut(pl.BAND),faceL=makeLut(pl.FACE);
+ const col=new Float32Array(n*3),alpha=new Float32Array(n);
+ const TAU=6.283185307179586;
+ for(let y=0;y<Hh;y++){const yy=Hh>1?y/(Hh-1):0;
+  for(let x=0;x<W;x++){const i=y*W+x,s=S[i];
+   const gxv=x===0?H[i+1]-H[i]:x===W-1?H[i]-H[i-1]:(H[i+1]-H[i-1])*0.5;
+   const gyv=y===0?H[i+W]-H[i]:y===Hh-1?H[i]-H[i-W]:(H[i+W]-H[i-W])*0.5;
+   let ax=-kS*gxv,ay=-kS*gyv,az=1;const nl=Math.sqrt(ax*ax+ay*ay+1);ax/=nl;ay/=nl;az/=nl;
+   const diff=ax*Lx+ay*Ly+az*Lz-d0;
+   const nh=clamp(ax*hx+ay*hy+az*hz,0,1);const spec=Math.pow(nh,60);
+   const ni=near[i];const streak=clamp(ny[ni],-2.5,2.5)/2.5,sect=clamp(nlow[ni],-2,2)/2;
+   const a1=clamp(((1-Math.abs(r1[i]))-0.88)/0.12,0,1),a2=clamp(((1-Math.abs(r2[i]))-0.9)/0.1,0,1);
+   const fil=a1*a1*0.6+a2*a2*0.4;
+   const grad=((W>1?x/(W-1):0)-0.5)*GRAD;
+   const sh=diff*SHG;
+   const Q1=q1[i],Q2=q2[i],Q3=q3[i];
+   const px=ax*1.2+0.42*Q1+0.10*Q2+0.006*Q3,py=ay*1.2+0.42*Q2-0.12*Q1+0.006*Q3;
+   let ef=0.5+0.33*Math.sin(TAU*(0.42*px+0.55*py+0.10))+0.22*Math.sin(TAU*(0.55*1.7*px-0.42*1.3*py+0.4*Q1+0.20));ef=clamp(ef,0,1);ef=ef*ef*(3-2*ef);
+   let eb=0.5+0.33*Math.sin(TAU*(0.50*px+0.62*py+0.35))+0.22*Math.sin(TAU*(0.62*1.7*px-0.50*1.3*py+0.4*Q1+0.70));eb=clamp(eb,0,1);eb=eb*eb*(3-2*eb);
+   let er=0.5+0.33*Math.sin(TAU*(0.40*px+0.46*py+0.60))+0.22*Math.sin(TAU*(0.46*1.7*px-0.40*1.3*py+0.4*Q1+1.20));er=clamp(er,0,1);er=er*er*(3-2*er);
+   const vRim=0.56+sh*1.0+0.24*streak+0.30*sect+REFL*0.65*(er-0.5);
+   const vBand=0.74+sh*0.8+0.10*streak+grad+REFL*0.60*(eb-0.5);
+   let vFace=0.68+sh*0.7+0.30*Math.pow(nh,14)+0.12*(0.5-yy)+0.20*fil+grad+REFL*0.62*(ef-0.5);
+   if(s<-g){const gl=clamp((ef-0.80)/0.14,0,1);vFace+=SPARK*0.40*gl*gl}
+   const dark=clamp(1-Math.abs(s+g*0.5)/(g*0.7),0,1);
+   const ir=(clamp(vRim,0,1)*(LUTN-1)+0.5|0)*3,ib=(clamp(vBand,0,1)*(LUTN-1)+0.5|0)*3,ifc=(clamp(vFace,0,1)*(LUTN-1)+0.5|0)*3;
+   const sp=spec*160;
+   const aF=clamp(0.5-s,0,1),aB=clamp(0.5-(s-w1),0,1);
+   const gr=clamp(1-Math.abs(s-(w2+0.0015*fp))/(0.006*fp),0,1)*0.55;
+   const hlw=clamp(1-Math.abs(s-(w1-0.004*fp))/(0.005*fp),0,1)*0.65;
+   const dk=dark*0.5;
+   for(let c=0;c<3;c++){
+    let v=rimL[ir+c]*(1-aB)+bandL[ib+c]*aB;
+    v=v*(1-aF)+faceL[ifc+c]*aF;
+    v=v*(1-gr)+pl.groove[c]*gr;
+    v=v*(1-hlw)+pl.hl[c]*hlw;
+    v=v*(1-dk)+pl.dark[c]*dk;
+    col[i*3+c]=clamp(v+sp,0,255)}
+   alpha[i]=clamp(0.5-(s-w3),0,1)}}
+ prog(0.75);
+ /* ---- 影と外側の光、合成 ---- */
+ const out=new Float32Array(n*4);
+ if(o.shadow){const sh0=Math.round(0.014*fp);const rolled=new Float32Array(n);
+  for(let y=0;y<Hh;y++){const ys=(y-sh0+Hh*4)%Hh;rolled.set(alpha.subarray(ys*W,ys*W+W),y*W)}
+  const sa=gaussBlur(rolled,W,Hh,0.012*fp),gw=gaussBlur(alpha,W,Hh,0.035*fp);
+  const gc=pl.glow;
+  for(let i=0;i<n;i++){const A=sa[i]*0.45*255,G=gw[i]*0.38*GLOW*255,tot=A+G+1e-6;const k=G/tot;
+   out[i*4]=gc[0]*k;out[i*4+1]=gc[1]*k;out[i*4+2]=gc[2]*k;out[i*4+3]=clamp(A+G*(1-A/255),0,255)}}
+ for(let i=0;i<n;i++){const a=alpha[i];
+  out[i*4]=out[i*4]*(1-a)+col[i*3]*a;out[i*4+1]=out[i*4+1]*(1-a)+col[i*3+1]*a;out[i*4+2]=out[i*4+2]*(1-a)+col[i*3+2]*a;
+  out[i*4+3]=out[i*4+3]*(1-a)+a*255}
+ prog(0.88);
+ /* ---- 縮小(面積平均)と仕上げのシャープ ---- */
+ const ow=Math.floor(W/ss),oh=Math.floor(Hh/ss),m=ow*oh;const ch=[new Float32Array(m),new Float32Array(m),new Float32Array(m)],al=new Float32Array(m);const inv=1/(ss*ss);
+ for(let y=0;y<oh;y++)for(let x=0;x<ow;x++){let r=0,gg=0,b=0,a=0;for(let dy=0;dy<ss;dy++)for(let dx=0;dx<ss;dx++){const j=((y*ss+dy)*W+x*ss+dx)*4;r+=out[j];gg+=out[j+1];b+=out[j+2];a+=out[j+3]}
+  const k=y*ow+x;ch[0][k]=r*inv;ch[1][k]=gg*inv;ch[2][k]=b*inv;al[k]=a*inv}
+ const res=new Uint8ClampedArray(m*4);
+ for(let c=0;c<3;c++){const bl=gaussBlur(ch[c],ow,oh,1.2);for(let k=0;k<m;k++)res[k*4+c]=ch[c][k]+0.6*(ch[c][k]-bl[k])}
+ for(let k=0;k<m;k++)res[k*4+3]=al[k];
+ prog(1);
+ return {data:res,width:ow,height:oh}}
+
+if(typeof self!=="undefined"&&typeof window==="undefined"){
+ self.onmessage=function(e){const d=e.data;try{
+  const r=render(d.mask,d.W,d.H,Object.assign({},d.opt,{progress:p=>self.postMessage({id:d.id,progress:p})}));
+  self.postMessage({id:d.id,done:true,width:r.width,height:r.height,data:r.data.buffer},[r.data.buffer])}
+ catch(err){self.postMessage({id:d.id,error:String(err&&err.stack||err)})}}}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const LS = { get(k, d){ try{ const v=localStorage.getItem("gold:"+k); return v==null?d:JSON.parse(v);}catch(e){return d;} },
+             set(k, v){ try{ localStorage.setItem("gold:"+k, JSON.stringify(v)); }catch(e){} } };
+const T = s => (window.NamiI18n && NamiI18n.tr) ? NamiI18n.tr(s) : s;
+function toast(t){ const d=document.createElement("div"); d.className="ng-toast"; d.textContent=t; document.body.appendChild(d); requestAnimationFrame(()=>d.classList.add("show")); setTimeout(()=>{ d.classList.remove("show"); setTimeout(()=>d.remove(),300); },2200); }
+function track(name, label){ try{ if(window.ngTrack) window.ngTrack(name,{label:String(label||"").slice(0,60)}); }catch(e){} }
+
+/* ---------- 設定 ---------- */
+const FONTS = {
+  zenold:{family:"Zen Old Mincho",weight:900}, shippori:{family:"Shippori Mincho B1",weight:800}, notoserif:{family:"Noto Serif JP",weight:900},
+  zenkaku:{family:"Zen Kaku Gothic New",weight:900}, zenmaru:{family:"Zen Maru Gothic",weight:900}
+};
+const SLIDERS = ["spacing","grad","facet","shine","reflect","sparkle","rim","glow"];
+const DEFAULTS = {text:"ド七五サンバ", pal:"gold", font:"zenold", spacing:-2, grad:0.7, facet:0.095, shine:1.9, reflect:1, sparkle:1, rim:1, glow:1, shadow:true, seed:3, bg:"t", size:300};
+let st = Object.assign({}, DEFAULTS, LS.get("state", {}));
+let customFont = null, worker = null, jobId = 0, last = null, timer = null, workerUrl = null;
+const fmt = (k,v) => (k==="spacing"?String(Math.round(v)):(+v).toFixed(k==="facet"?3:2).replace(/0+$/,"").replace(/\.$/,""));
+
+function applyState(){
+  $("src").value = st.text;
+  document.querySelectorAll("#pals [data-pal]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.pal===st.pal));
+  $("font").value = FONTS[st.font] ? st.font : "zenold";
+  for(const k of SLIDERS){ $("s_"+k).value = st[k]; $("o_"+k).textContent = fmt(k, st[k]); }
+  $("shadow").checked = !!st.shadow; $("size").value = st.size; setBg(st.bg, true);
+}
+function readState(){
+  st.text = $("src").value.replace(/[\r\n]+/g,"");
+  for(const k of SLIDERS) st[k] = +$("s_"+k).value;
+  st.shadow = $("shadow").checked; st.size = Math.max(60, Math.min(700, +$("size").value || 300));
+  if($("font").value!=="custom") st.font = $("font").value;
+  LS.set("state", st);
+}
+function setBg(b, quiet){ st.bg=b; $("stage").dataset.bg=b; document.querySelectorAll("[data-bg].seg button, .seg [data-bg]").forEach(x=>x.setAttribute("aria-pressed", x.dataset.bg===b)); if(!quiet) LS.set("state", st); }
+
+/* ---------- 描画(Worker) ---------- */
+function getWorker(){
+  if(!workerUrl) workerUrl = URL.createObjectURL(new Blob([$("goldcore").textContent], {type:"text/javascript"}));
+  return new Worker(workerUrl);
+}
+function fontInfo(){ return ($("font").value==="custom" && customFont) ? customFont : (FONTS[$("font").value] || FONTS.zenold); }
+async function makeMask(text, fi, fp, spacing, ss){
+  const spec = `${fi.weight||400} ${fp}px "${fi.family}"`;
+  try{ await document.fonts.load(spec, text); }catch(e){}
+  const cv = document.createElement("canvas"), cx = cv.getContext("2d"); cx.font = spec;
+  const chars = Array.from(text), widths = chars.map(c => cx.measureText(c).width);
+  const m0 = cx.measureText("あ"), asc = m0.fontBoundingBoxAscent || fp*0.88, desc = m0.fontBoundingBoxDescent || fp*0.12;
+  const tw = widths.reduce((a,b)=>a+b,0) + spacing*ss*(chars.length-1), pad = Math.round(fp*0.35);
+  const W = Math.ceil(tw+pad*2), H = Math.ceil(asc+desc+pad*2); cv.width = W; cv.height = H;
+  const c2 = cv.getContext("2d", {willReadFrequently:true}); c2.font = spec; c2.fillStyle = "#fff"; c2.textBaseline = "alphabetic";
+  let x = pad; chars.forEach((c,i)=>{ c2.fillText(c, x, pad+asc); x += widths[i] + spacing*ss; });
+  const id = c2.getImageData(0,0,W,H).data; let x0=W, x1=0, y0=H, y1=0;
+  for(let y=0;y<H;y++) for(let xx=0;xx<W;xx++){ if(id[(y*W+xx)*4+3]>127){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(y<y0)y0=y; if(y>y1)y1=y; } }
+  if(x1<x0) throw new Error("nofont");
+  const mg = Math.round(fp*0.2); x0=Math.max(x0-mg,0); y0=Math.max(y0-mg,0); x1=Math.min(x1+mg+1,W); y1=Math.min(y1+mg+1,H);
+  const w=x1-x0, h=y1-y0, out=new Uint8Array(w*h);
+  for(let y=0;y<h;y++) for(let xx=0;xx<w;xx++) out[y*w+xx]=id[((y+y0)*W+xx+x0)*4+3];
+  return {mask:out, W:w, H:h};
+}
+function coreOpts(fp, ss){ return {fp, ss, seed:st.seed, shadow:st.shadow, GRAD:st.grad, FB:st.facet, SHG:st.shine, REFL:st.reflect, SPARK:st.sparkle, RS:st.rim, GLOW:st.glow, PAL:st.pal}; }
+function setErr(msg){ $("err").textContent = msg ? T(msg) : ""; }
+function setBusy(p, full){ const b=$("busy"); if(p==null){ b.hidden=true; return; } b.hidden=false; b.textContent = T(full?"書き出し中":"生成中")+" "+Math.round(p*100)+"%"; }
+
+async function run(full){
+  readState();
+  const text = st.text;
+  if(!text.trim()){ setErr("文字を入力してください"); return null; }
+  setErr(""); const my = ++jobId, t0 = performance.now(), len = Array.from(text).length, ss = 2;
+  let size = full ? st.size : Math.max(50, Math.min(110, Math.round(560/len)));
+  const budget = full ? (matchMedia("(pointer:coarse)").matches ? 1.6e6 : 3.4e6) : 0.8e6;
+  const est = s => { const fp=s*ss; return (len*fp*0.95+fp*0.8)*(fp*1.35); };
+  let capped = false; while(est(size) > budget && size > 40){ size = Math.floor(size*0.93); capped = true; }
+  const fp = size*ss, fi = fontInfo();
+  setBusy(0, full);
+  let mk; try{ mk = await makeMask(text, fi, fp, st.spacing, ss); }
+  catch(e){ setBusy(null); setErr(e.message==="nofont" ? "選んだフォントにこの文字がありません。別のフォントを選んでください" : "生成に失敗しました"); return null; }
+  if(my !== jobId) return null;
+  if(worker) worker.terminate(); worker = getWorker();
+  const res = await new Promise((ok, ng) => {
+    worker.onmessage = e => { const d=e.data; if(d.progress!=null && !d.done){ if(my===jobId) setBusy(d.progress, full); return; } if(d.error) ng(new Error(d.error)); else ok(d); };
+    worker.onerror = e => ng(new Error(e.message));
+    worker.postMessage({id:my, mask:mk.mask, W:mk.W, H:mk.H, opt:coreOpts(fp, ss)}, [mk.mask.buffer]);
+  }).catch(e => { console.error(e); setErr("生成に失敗しました"); return null; });
+  if(my === jobId) setBusy(null);
+  if(!res || my !== jobId) return null;
+  const img = new ImageData(new Uint8ClampedArray(res.data), res.width, res.height);
+  last = img; const cv = $("pv"); cv.width = res.width; cv.height = res.height; cv.getContext("2d").putImageData(img, 0, 0);
+  cv.style.width = Math.min(res.width, 900) + "px";
+  $("stat").textContent = `${res.width}×${res.height}px · ${((performance.now()-t0)/1000).toFixed(1)}s`;
+  if(capped && full) toast(T("端末の負担を減らすため、サイズを自動で小さくしました"));
+  return img;
+}
+function sched(){ clearTimeout(timer); timer = setTimeout(()=>run(false), 280); }
+
+/* ---------- 書き出し ---------- */
+async function exportBlob(){
+  const img = await run(true); if(!img) return null;
+  const cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height; const cx = cv.getContext("2d");
+  if(st.bg === "w"){ cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height); } else if(st.bg === "k"){ cx.fillStyle="#000"; cx.fillRect(0,0,cv.width,cv.height); }
+  const t = document.createElement("canvas"); t.width = img.width; t.height = img.height; t.getContext("2d").putImageData(img,0,0); cx.drawImage(t,0,0);
+  const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+  run(false); /* プレビューを元の大きさに戻す */
+  return blob;
+}
+$("save").onclick = async () => { $("save").disabled = true; try{
+  const b = await exportBlob(); if(!b) return;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(b);
+  a.download = ((st.text.replace(/[\\\/:*?"<>|\s]/g,"")||"gold") + "_" + st.pal + ".png"); document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  track("save_png", st.pal);
+} finally { $("save").disabled = false; } };
+$("copyimg").onclick = async () => { $("copyimg").disabled = true; try{
+  const b = await exportBlob(); if(!b) return;
+  try{ await navigator.clipboard.write([new ClipboardItem({"image/png": b})]); toast(T("画像をコピーしました")); track("copy_png", st.pal); }
+  catch(e){ toast(T("コピーできませんでした。PNGで保存してください")); }
+} finally { $("copyimg").disabled = false; } };
+
+/* ---------- 入力まわり ---------- */
+$("src").addEventListener("input", () => { const v=$("src").value; if(/[\r\n]/.test(v)) $("src").value = v.replace(/[\r\n]+/g,""); sched(); });
+$("src").addEventListener("keydown", e => { if(e.key==="Enter") e.preventDefault(); });
+$("clear").onclick = () => { $("src").value = ""; $("src").focus(); readState(); };
+document.querySelectorAll("#pals [data-pal]").forEach(b => b.addEventListener("click", () => { st.pal = b.dataset.pal; document.querySelectorAll("#pals [data-pal]").forEach(x=>x.setAttribute("aria-pressed", x===b)); LS.set("state", st); sched(); }));
+$("font").addEventListener("change", sched);
+$("shadow").addEventListener("change", sched);
+$("size").addEventListener("change", readState);
+for(const k of SLIDERS) $("s_"+k).addEventListener("input", () => { $("o_"+k).textContent = fmt(k, $("s_"+k).value); sched(); });
+document.querySelectorAll(".seg [data-bg]").forEach(b => b.addEventListener("click", () => setBg(b.dataset.bg)));
+$("seed").onclick = () => { st.seed = Math.floor(Math.random()*9999); LS.set("state", st); sched(); };
+$("reset").onclick = () => { const keep = {text:st.text, bg:st.bg, size:st.size}; st = Object.assign({}, DEFAULTS, keep); customFont = null; applyState(); LS.set("state", st); run(false); };
+$("fontfile").addEventListener("change", async e => {
+  const f = e.target.files[0]; if(!f) return;
+  try{
+    const name = "UserFont" + Date.now(); const ff = new FontFace(name, await f.arrayBuffer()); await ff.load(); document.fonts.add(ff); customFont = {family:name, weight:400};
+    let o = [...$("font").options].find(x => x.value==="custom"); if(!o){ o = document.createElement("option"); o.value = "custom"; $("font").appendChild(o); }
+    o.textContent = f.name; $("font").value = "custom"; sched(); track("font_upload","");
+  }catch(err){ setErr("フォントを読み込めませんでした"); }
+  e.target.value = "";
+});
+
+/* ---------- 設定の保存(名前つき) ---------- */
+let presets = LS.get("presets", {});
+const PKEYS = ["pal","font","spacing","grad","facet","shine","reflect","sparkle","rim","glow","shadow","seed"];
+function renderPresets(sel){
+  const s = $("plist"); const keep = sel != null ? sel : s.value;
+  s.innerHTML = ""; const o0 = document.createElement("option"); o0.value=""; o0.textContent = T("保存した設定を選ぶ"); s.appendChild(o0);
+  Object.keys(presets).forEach(n => { const o=document.createElement("option"); o.value=n; o.textContent=n; s.appendChild(o); });
+  s.value = presets[keep] ? keep : "";
+}
+$("psave").onclick = () => {
+  const n = $("pname").value.trim(); if(!n){ toast(T("名前を入れてください")); $("pname").focus(); return; }
+  if(presets[n] && !confirm(T("同じ名前の設定を上書きしますか?"))) return;
+  readState(); const p = {}; PKEYS.forEach(k => p[k] = st[k]); if(p.font==="custom") p.font = "zenold";
+  presets[n] = p; LS.set("presets", presets); renderPresets(n); toast(T("保存しました")); track("preset_save","");
+};
+$("plist").addEventListener("change", () => {
+  const p = presets[$("plist").value]; if(!p) return; Object.assign(st, p); customFont = null;
+  applyState(); LS.set("state", st); run(false); $("pname").value = $("plist").value; track("preset_load","");
+});
+$("pdel").onclick = () => {
+  const n = $("plist").value; if(!n){ return; }
+  if(!confirm(T("この設定を削除しますか?"))) return;
+  delete presets[n]; LS.set("presets", presets); renderPresets(""); $("pname").value = "";
+};
+
+/* ---------- 起動 ---------- */
+{ const sh = document.querySelector(".sh-x"), al = document.querySelector(".sh-line");
+  const canon = () => (document.querySelector('link[rel="canonical"]')||{}).href || "https://www.namigroove.com/tools/gold/";
+  const fix = () => { if(sh) sh.href = "https://x.com/intent/post?text="+encodeURIComponent(T("ゴールド文字ジェネレーター")+" – "+T("なみぐる！")+" #namigroovetools")+"&url="+encodeURIComponent(canon()); if(al) al.href = "https://social-plugins.line.me/lineit/share?url="+encodeURIComponent(canon()); };
+  [sh,al].forEach(a => a && ["pointerdown","focus","click","touchstart"].forEach(ev => a.addEventListener(ev, fix, {passive:true}))); }
+$("shareBtn").addEventListener("click", async () => {
+  const url = (document.querySelector('link[rel="canonical"]')||{}).href || location.href;
+  try{ if(navigator.share){ await navigator.share({title:document.title, text:document.title+" #namigroovetools", url}); return; } await navigator.clipboard.writeText(url); toast(T("リンクをコピーしました")); }catch(e){}
+});
+applyState(); renderPresets(""); run(false);
+</script>
+<script>/* 使われ方の計測(Googleアナリティクスのイベント)。どの機能が使われたかだけを記録します */
+(()=>{const tool="gold";
+window.ngTrack=(name,p)=>{try{if(window.gtag)gtag("event",name,Object.assign({tool},p||{}));}catch(e){}};})();
+</script>
+<script>/* オフライン対応(一度開いたツールは電波がなくても使える) */
+if("serviceWorker" in navigator&&!/translate\.goog$/.test(location.hostname)){addEventListener("load",()=>{const gh=/github\.io$/.test(location.hostname);navigator.serviceWorker.register(gh?"sw.js":"/tools/sw.js",{scope:gh?"./":"/tools/"}).catch(()=>{});});}
+</script>
+<script src="https://namigroove.github.io/namigroove-site/favs.js?v=4"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=8"></script>
+<script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
+</body>
+</html>
