@@ -131,6 +131,13 @@ textarea{font:inherit;color:inherit}
 .sy:active{transform:scale(.94)}
 .recent{margin-top:14px}
 .recent .lb{font-size:12px;color:var(--ink-soft);margin:0 0 4px}
+.sy.bl{grid-column:span 3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:12px/1.2 var(--f-body);padding:2px 4px}
+.sy.bl b{font-weight:600}
+.sy.bl small,.sy.cp small{font:10px/1 var(--f-body);color:var(--ink-soft)}
+.syms.wide{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}
+.syms.wide .sy.bl{grid-column:auto}
+.sy.cp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:56px}
+.sy.cp span{font:20px/1 var(--f-out)}
 .kgrid{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 .kgrid .sy{width:46px;flex:none}
 .ko{border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font:16px/1.2 var(--f-out);min-height:42px;padding:6px 12px;cursor:pointer;white-space:nowrap;max-width:100%;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -237,7 +244,7 @@ header.top .logo{flex:none}
       <input class="search" id="q" type="search" placeholder="スタイル名で検索(例: 筆記体, bold, 縦)" aria-label="スタイルを検索">
       <select id="sort" aria-label="並び順">
         <option value="default">おすすめ順</option>
-        <option value="popular">人気順(コピー数)</option>
+        <option value="popular">よく使う順</option>
         <option value="recent">最近使った順</option>
         <option value="name">名前順</option>
       </select>
@@ -247,7 +254,7 @@ header.top .logo{flex:none}
     <div class="chips" id="chips"></div>
     <div class="meta" id="meta"></div>
     <div class="sgrid" id="grid"></div>
-    <p class="note-s">カードをタップするとコピーできます。☆でお気に入り。人気・お気に入り・履歴はこの端末のブラウザにだけ保存されます。</p>
+    <p class="note-s">カードをタップするとコピーできます。☆でお気に入り。使った回数・お気に入り・履歴はこの端末のブラウザにだけ保存されます。</p>
   </section>
 
   <!-- 取り消し線 -->
@@ -278,10 +285,11 @@ header.top .logo{flex:none}
       <label class="chk"><input type="checkbox" id="symQuick"> タップですぐコピー</label>
     </div>
     <div class="row" style="margin-top:14px">
-      <input class="search" id="q2" type="search" placeholder="カテゴリを検索(例: 矢印, ハート, 音符)" aria-label="カテゴリを検索">
+      <input class="search" id="q2" type="search" placeholder="カテゴリ・文字コードを検索(例: 矢印, U+2605, 2600-26FF)" aria-label="カテゴリ・文字コードを検索">
     </div>
     <div class="chips" id="symChips"></div>
     <div class="syms" id="symGrid"></div>
+    <p class="note-s" id="blankNote" hidden>見えない文字は、コピーして名前欄などに貼って使えます。サービスによっては、空白として扱われず使えないことがあります。</p>
     <div class="recent" id="recentBox" hidden>
       <p class="lb">最近使った記号</p>
       <div class="syms" id="recentGrid"></div>
@@ -325,8 +333,8 @@ header.top .logo{flex:none}
 </main>
 
 <div class="overlay" id="overlay"></div>
-<section class="sheet" id="rankSheet" aria-label="人気ランキング">
-  <div class="sheet-h"><h2>人気ランキング</h2><button class="btn" type="button" data-close>閉じる</button></div>
+<section class="sheet" id="rankSheet" aria-label="よく使う順ランキング">
+  <div class="sheet-h"><h2>よく使う順ランキング</h2><button class="btn" type="button" data-close>閉じる</button></div>
   <div class="sheet-b">
     <p class="note">コピー回数で集計します(この端末のみ)。行をタップすると、そのスタイルでコピーします。</p>
     <div id="rankList"></div>
@@ -731,8 +739,8 @@ function track(name, label){ try{ if(window.ngTrack) window.ngTrack(name,{label:
 const isEN = () => !!(window.NamiI18n && NamiI18n.lang === "en");
 const T = s => (window.NamiI18n && NamiI18n.tr) ? NamiI18n.tr(s) : s;
 /* 履歴・トーストのラベル("線: 取り消し線+下線" / "記法: Slack" / "記号 ★")を部品ごとに訳す */
-function labelText(l){ l=String(l); let m=l.match(/^(線|記法): (.*)$/); if(m) return T(m[1]+":")+" "+m[2].split("+").map(T).join("+"); m=l.match(/^(記号|顔文字|絵文字) (.+)$/); if(m) return T(m[1])+" "+m[2]; return T(l); }
-function labelHTML(l){ l=String(l); let m=l.match(/^(線|記法): (.*)$/); if(m) return `<span>${m[1]}:</span> `+m[2].split("+").map(p=>`<span>${esc(p)}</span>`).join("+"); m=l.match(/^(記号|顔文字|絵文字) (.+)$/); if(m) return `<span>${m[1]}</span> ${esc(m[2])}`; return `<span>${esc(l)}</span>`; }
+function labelText(l){ l=String(l); let m=l.match(/^(線|記法|空白): (.*)$/); if(m) return T(m[1]+":")+" "+m[2].split("+").map(T).join("+"); m=l.match(/^(記号|顔文字|絵文字) (.+)$/); if(m) return T(m[1])+" "+m[2]; return T(l); }
+function labelHTML(l){ l=String(l); let m=l.match(/^(線|記法|空白): (.*)$/); if(m) return `<span>${m[1]}:</span> `+m[2].split("+").map(p=>`<span>${esc(p)}</span>`).join("+"); m=l.match(/^(記号|顔文字|絵文字) (.+)$/); if(m) return `<span>${m[1]}</span> ${esc(m[2])}`; return `<span>${esc(l)}</span>`; }
 const copied = l => toast(T("コピーしました:") + (isEN() ? " " : "") + labelText(l));
 function pushHist(t, id, label){
   hist = hist.filter(h => !(h.t===t && h.label===label));
@@ -903,8 +911,11 @@ $("mdGrid").addEventListener("click", lineCardClick);
 
 /* ============ 記号・シンボル ============ */
 const A = s => Array.from(s);
+const BLANKS = [["\u3000","全角スペース"],["\u2003","EMスペース"],["\u2002","ENスペース"],["\u2009","細いスペース"],["\u200A","極細スペース"],["\u00A0","改行しないスペース"],["\u2800","点字の空白"],["\u3164","ハングルフィラー"],["\uFFA0","半角ハングルフィラー"],["\u200B","幅ゼロのスペース"],["\u200C","幅ゼロの非結合子"],["\u2060","ワードジョイナー"],["\n","改行"]];
+const BLANK_NAME = new Map(BLANKS);
 const SYM = [
   {id:"pop",   name:"よく使う",       kw:"popular 人気", s:A("♡♥★☆♪♫♬✓✔✕✖→←↑↓※〒◎○●◇◆□■△▲▽▼♀♂☺✿❀✧✦☀☁☂☎✉✂✈❄☕♨")},
+  {id:"blank", name:"空白・改行用",   kw:"blank space invisible newline 空白 スペース 改行 見えない 透明 余白", s:BLANKS.map(x=>x[0])},
   {id:"star",  name:"星・キラキラ",   kw:"star sparkle 星", s:A("★☆✦✧✩✪✫✬✭✮✯✰⋆✶✷✸✹✺✻✼✽✾❇❈❉❊❋⁂✢✣✤✥✱✲✳✴✵※")},
   {id:"heart", name:"ハート・花",     kw:"heart flower ハート 花", s:A("♡♥❤❥❣❦❧☙✿❀❁❂❃❖⚘☘☮☯✾")},
   {id:"music", name:"音楽・音符",     kw:"music note 音符 楽譜", s:[...A("♩♪♫♬♭♮♯"), ...range(0x1D11E,0x1D11E), ...range(0x1D122,0x1D122), ...range(0x1D12A,0x1D12B), ...range(0x1D10B,0x1D10C), ...range(0x1D110,0x1D110)]},
@@ -932,14 +943,52 @@ let symQuick = LS.get("symQuick", false);
 const tray = $("tray");
 tray.value = LS.get("tray","");
 $("symQuick").checked = symQuick;
-const symBtn = c => `<button type="button" class="sy" data-c="${esc(c)}" title="U+${c.codePointAt(0).toString(16).toUpperCase().padStart(4,"0")}">${esc(c)}</button>`;
+const hex4 = n => n.toString(16).toUpperCase().padStart(4,"0");
+const symBtn = c => {
+  const cp = c.codePointAt(0);
+  if (BLANK_NAME.has(c)) return `<button type="button" class="sy bl" data-c="${esc(c)}" title="U+${hex4(cp)}"><b>${BLANK_NAME.get(c)}</b><small translate="no">U+${hex4(cp)}</small></button>`;
+  return `<button type="button" class="sy" data-c="${esc(c)}" title="U+${hex4(cp)}">${esc(c)}</button>`;
+};
+const symCpBtn = c => `<button type="button" class="sy cp" data-c="${esc(c)}" title="U+${hex4(c.codePointAt(0))}" translate="no"><span>${esc(c)}</span><small>${hex4(c.codePointAt(0))}</small></button>`;
+const okCp = n => n>=0x20 && n<=0x10FFFF && !(n>=0x7F && n<=0x9F) && !(n>=0xD800 && n<=0xDFFF);
+/* 文字コード(U+2605 / 2605 / 2600-26FF)や、貼り付けた記号そのものから探す */
+function symLookup(raw, hasCats){
+  const q = raw.trim(); if (!q) return null;
+  const PRE = "(?:u\\+|0x|\\\\u|&#x)";
+  const reRange = new RegExp("^"+PRE+"?([0-9a-f]{4,6});?\\s*[-–~〜]\\s*"+PRE+"?([0-9a-f]{4,6});?$","i");
+  const reOne = new RegExp("^"+PRE+"([0-9a-f]{1,6});?$","i");
+  const reBare = /^([0-9a-f]{4,6})$/i;
+  const cps = []; let ok = true;
+  for (const tk of q.split(/[\s,、]+/).filter(Boolean)){
+    let m;
+    if ((m = tk.match(reRange))){ let a=parseInt(m[1],16), b=parseInt(m[2],16); if (b<a) [a,b]=[b,a]; b = Math.min(b, a+511); for (let n=a;n<=b;n++) cps.push(n); }
+    else if ((m = tk.match(reOne))) cps.push(parseInt(m[1],16));
+    else if (!hasCats && (m = tk.match(reBare))) cps.push(parseInt(m[1],16));
+    else { ok = false; break; }
+  }
+  if (ok && cps.length) return [...new Set(cps)].filter(okCp).slice(0,512).map(n=>String.fromCodePoint(n));
+  if (!hasCats && Array.from(q).length <= 40 && /[^\u3040-\u30ff\u4e00-\u9fffA-Za-z0-9\s]/u.test(q)){
+    return [...new Set(Array.from(q).filter(ch=>/\S/.test(ch) && okCp(ch.codePointAt(0))))];
+  }
+  return null;
+}
 function renderSym(){
-  const kw = $("q2").value.trim().toLowerCase();
+  const raw = $("q2").value, kw = raw.trim().toLowerCase();
   const cats = SYM.filter(c => !kw || (c.name+" "+c.kw).toLowerCase().includes(kw));
-  if (cats.length && !cats.some(c=>c.id===symCat) && kw) symCat = cats[0].id;
-  $("symChips").innerHTML = cats.map(c=>`<button type="button" class="chip${c.id===symCat?" on":""}" data-sc="${c.id}">${c.name}<span class="n">${c.s.length}</span></button>`).join("");
-  const cur = SYM.find(c=>c.id===symCat) || SYM[0];
-  $("symGrid").innerHTML = cats.length ? cur.s.map(symBtn).join("") : `<div class="empty" style="grid-column:1/-1">該当するカテゴリがありません。</div>`;
+  const found = symLookup(raw, cats.length>0);
+  const grid = $("symGrid");
+  if (found){
+    $("symChips").innerHTML = "";
+    grid.classList.remove("wide"); $("blankNote").hidden = true;
+    grid.innerHTML = found.length ? found.map(symCpBtn).join("") : `<div class="empty" style="grid-column:1/-1">該当するカテゴリがありません。</div>`;
+  } else {
+    if (cats.length && !cats.some(c=>c.id===symCat) && kw) symCat = cats[0].id;
+    $("symChips").innerHTML = cats.map(c=>`<button type="button" class="chip${c.id===symCat?" on":""}" data-sc="${c.id}">${c.name}<span class="n">${c.s.length}</span></button>`).join("");
+    const cur = SYM.find(c=>c.id===symCat) || SYM[0];
+    grid.classList.toggle("wide", cats.length>0 && cur.id==="blank");
+    $("blankNote").hidden = !(cats.length>0 && cur.id==="blank");
+    grid.innerHTML = cats.length ? cur.s.map(symBtn).join("") : `<div class="empty" style="grid-column:1/-1">該当するカテゴリがありません。</div>`;
+  }
   $("recentBox").hidden = !symRecent.length;
   $("recentGrid").innerHTML = symRecent.map(symBtn).join("");
 }
@@ -948,7 +997,7 @@ function trayAdd(c){
 }
 async function symClick(c){
   symRecent = [c, ...symRecent.filter(x=>x!==c)].slice(0,30); LS.set("symRecent", symRecent);
-  if (symQuick){ if (await copyPlain("記号 "+c, c)){ /* コピー済み */ } }
+  if (symQuick){ if (await copyPlain(BLANK_NAME.has(c) ? "空白: "+BLANK_NAME.get(c) : "記号 "+c, c)){ /* コピー済み */ } }
   else trayAdd(c);
   $("recentBox").hidden = false; $("recentGrid").innerHTML = symRecent.map(symBtn).join("");
 }
@@ -1057,7 +1106,7 @@ document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeSheets(); });
 $("rankList").addEventListener("click", e=>{ const r=e.target.closest("[data-rk]"); if(r) doCopy(r.dataset.rk); });
 $("histList").addEventListener("click", e=>{ const h=e.target.closest("[data-hi]"); if(!h) return; const item=hist[+h.dataset.hi]; if(item) copyText(item.t).then(ok=>toast(T(ok?"コピーしました":"コピーできませんでした"))); });
-$("resetRank").addEventListener("click", ()=>{ if(confirm(T("人気ランキングの集計をリセットしますか?"))){ counts={}; lastUsed={}; LS.set("counts",counts); LS.set("lastUsed",lastUsed); renderRank(); renderFont(); } });
+$("resetRank").addEventListener("click", ()=>{ if(confirm(T("使った回数の集計をリセットしますか?"))){ counts={}; lastUsed={}; LS.set("counts",counts); LS.set("lastUsed",lastUsed); renderRank(); renderFont(); } });
 $("clearHist").addEventListener("click", ()=>{ if(confirm(T("コピー履歴をすべて消しますか?"))){ hist=[]; LS.set("history",hist); renderHist(); } });
 
 /* ============ シェア・起動 ============ */

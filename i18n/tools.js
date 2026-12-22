@@ -29,6 +29,7 @@ NamiI18n.add({
 "おしゃれ文字ジェネレーター": "Stylish text generator",
 "入力した文字を、太字・筆記体・バブル・縦書きなど80種類以上のおしゃれ文字に変換。取り消し線・下線をつけたり、記号や顔文字を選んだりも同じページで。": "Turn what you type into 80+ stylish text styles such as bold, script, bubble and vertical. Add strikethrough or underline, and pick symbols and kaomoji, all on the same page.",
 "おしゃれ文字ジェネレーターに「顔文字・絵文字」タブを追加。顔文字11カテゴリ、絵文字8カテゴリをタップでコピーできます": "Added a Kaomoji & Emoji tab to the stylish text generator: 11 kaomoji categories and 8 emoji categories, tap to copy.",
+"記号タブに「空白・改行用」を追加し、U+2605 や 2600-26FF のような文字コードでも探せるようにしました。「人気順」は実際の使い方に合わせて「よく使う順」に名前を変えました": "Added \"Blanks & line breaks\" to the Symbols tab, and you can now search by character code such as U+2605 or 2600-26FF. \"Popularity\" sorting is now called \"Most used\" to match how it works.",
 "文字変換": "Text styles",
 "取り消し線": "Strikethrough",
 "記号": "Symbols",
