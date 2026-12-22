@@ -242,7 +242,7 @@ header.top .logo{flex:none}
     </div>
     <button class="puni" type="button" aria-label="なみぐるをぷにぷにする"><img src="img/namigroove-3d.webp" alt="なみぐる" width="640" height="565"><span class="bpm" aria-live="polite">タップでBPM計測</span></button>
   </div>
-  <nav class="hub-nav" aria-label="カテゴリ"><a href="#play">練習・演奏</a><a href="#write">曲づくり・作詞</a><a href="#convert">ファイル変換</a><a href="#text">文字あそび</a><a href="#reference">楽器のしらべもの</a><a href="#daw">DAWで使うツール</a></nav>
+  <nav class="hub-nav" aria-label="カテゴリ"><a href="#play">練習・演奏</a><a href="#write">曲づくり・作詞</a><a href="#convert">ファイル変換</a><a href="#text">文字・記号</a><a href="#reference">楽器のしらべもの</a><a href="#daw">DAWで使うツール</a></nav>
   <div class="hub-sec" id="play">
     <p class="eyebrow">PLAY</p>
     <h2 class="hub-h">練習・演奏</h2>
@@ -265,6 +265,7 @@ header.top .logo{flex:none}
   <ul class="cards">
     <li><a class="card" href="gacha.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="10" r="6"/><path d="M6 10h12"/><path d="M8 20h8M12 16v4"/><circle class="f" cx="12" cy="10" r="1.6"/></svg></span><div><h2>お題ガチャ</h2><p>テーマ・ジャンル・歌声(合成音声)・キーワード・縛りをランダムに出す、作詞と曲づくりのお題メーカー。</p><span class="tags"><span>作詞</span><span>お題</span><span>ジャンル</span></span></div><span class="go-ar" aria-hidden="true">›</span></a></li>
     <li><a class="card" href="mora.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/><circle class="f" cx="18" cy="16" r="3.2"/></svg></span><div><h2>歌詞の音数カウンター</h2><p>歌詞の1行ごとのモーラ数を数えます。拗音は1音、「っ」「ん」「ー」も1音。漢字のひらがな化、ボカロ系ソフトのファイル(VSQX・VPR・SVP・USTXなど)の読み込み・書き出しもできます。</p><span class="tags"><span>作詞</span><span>モーラ</span><span>ボカロ</span></span></div><span class="go-ar" aria-hidden="true">›</span></a></li>
+    <li><a class="card" href="cooltext.html#symbol"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle class="f" cx="7" cy="18" r="2.4"/><circle class="f" cx="17" cy="16" r="2.4"/></svg></span><div><h2>記号・特殊文字(♪・♡・空白文字)</h2><p>♪や♡などの記号、空白・改行用の見えない文字、顔文字・絵文字をタップでコピー。U+2605 のような文字コードでも探せます。作詞中の記号探しに。</p><span class="tags"><span>記号</span><span>特殊文字</span><span>空白</span></span></div><span class="go-ar" aria-hidden="true">›</span></a></li>
     <li><a class="card" href="voicevox-pitch.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c3 0 3-6 6-6s3 8 6 8 3-5 6-5"/></svg></span><div><h2>VOICEVOX トーク音程エディタ</h2><p>VOICEVOXのトークの音程・長さを、ピアノロールでモーラごとに編集して合成。ローカルのVOICEVOXエンジンにつないで使います。</p><span class="tags"><span>VOICEVOX</span><span>音程</span><span>合成音声</span></span></div><span class="go-ar" aria-hidden="true">›</span></a></li>
     <li><a class="card" href="tabmaker.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7h17M3.5 10.5h17M3.5 14h17M3.5 17.5h17"/><path d="M8 5v14M15 5v14"/></svg></span><div><h2>TAB譜メーカー</h2><p>ギター・ベースのTAB譜を、タップで数字を打って作ります。コードの押さえ方を一気に入力、再生、PNG・テキストで保存。</p></div></a></li>
     <li><a class="card" href="bpmms.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M10 2h4"/></svg></span><div><h2>BPMmsCalculator</h2><p>BPMから1拍・半拍などのミリ秒を計算。ディレイやリバーブの設定に。</p><span class="tags"><span>付点</span><span>3連</span></span></div><span class="go-ar" aria-hidden="true">›</span></a></li>
@@ -284,8 +285,8 @@ header.top .logo{flex:none}
   </ul>
   <div class="hub-sec" id="text">
     <p class="eyebrow">TEXT</p>
-    <h2 class="hub-h">文字あそび</h2>
-    <p class="hub-p">SNSなどにコピペできる、文字の変換と記号のツールです。</p>
+    <h2 class="hub-h">文字・記号</h2>
+    <p class="hub-p">SNSや歌詞にコピペできる、文字の変換と記号・顔文字のツールです。</p>
   </div>
   <ul class="cards">
     <li><a class="card" href="cooltext.html"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19 9.5 5 15 19M6.3 14h6.4"/><path d="M17 8h4M17 12h4M17 16h4"/></svg></span><div><h2>おしゃれ文字ジェネレーター</h2><p>入力した文字を、太字・筆記体・バブル・縦書きなど80種類以上のおしゃれ文字に変換。取り消し線・下線をつけたり、記号や顔文字を選んだりも同じページで。</p><span class="tags"><span>文字変換</span><span>取り消し線</span><span>記号</span><span>顔文字</span></span></div><span class="go-ar" aria-hidden="true">›</span></a></li>
@@ -319,11 +320,12 @@ header.top .logo{flex:none}
     <h3>2026.12.22</h3>
     <ul>
       <li>おしゃれ文字ジェネレーターに「顔文字・絵文字」タブを追加。顔文字11カテゴリ、絵文字8カテゴリをタップでコピーできます</li>
+      <li>おしゃれ文字ジェネレーターの名前を「おしゃれ文字・特殊文字コピペ」寄りに見直し、「曲づくり・作詞」にも記号・特殊文字の入口を追加しました</li>
       <li>記号タブに「空白・改行用」を追加し、U+2605 や 2600-26FF のような文字コードでも探せるようにしました。「人気順」は実際の使い方に合わせて「よく使う順」に名前を変えました</li>
     </ul>
     <h3>2026.12.20</h3>
     <ul>
-      <li>「文字あそび」に、おしゃれ文字ジェネレーターを追加。80種類以上の文字変換、取り消し線・下線などの線づけ、記号の選択が1ページで使えます</li>
+      <li>「文字・記号」(旧「文字あそび」)に、おしゃれ文字ジェネレーターを追加。80種類以上の文字変換、取り消し線・下線などの線づけ、記号の選択が1ページで使えます</li>
     </ul>
     <h3>2026.11.20</h3>
     <ul>
