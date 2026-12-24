@@ -27,7 +27,7 @@
 `router/worker.js` の考え方で、namigroove.com をCloudflareに置き、記事系パスだけEmDashへ振り分けます。
 `/music/works/` は今のサイトのままにする必要があります(ルーターで除外済み)。
 
-※ 試験環境は R2(画像保存)を使いません。管理画面からの画像アップロードは使えません(記事内の画像は今のサイトのURLを参照)。
+※ 画像は R2(バケット my-emdash-media)に保存されます。管理画面のメディアから上げた画像は `/_emdash/api/media/file/…`(表示時は `/_image`)で配信されるので、本番ドメインでもこの2つのパスを router/worker.js で EmDash に通しています。昔の画像(wp-content)は今のサイト(GitHub Pages)のまま参照します。
 
 ## 本番切り替え手順(DNSはCloudflare移管済み)
 1. `cd emdash && pnpm deploy`   (本体の更新。workers.dev では noindex のまま、本番ドメインでは noindex が外れて canonical が付く)
