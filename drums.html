@@ -262,6 +262,7 @@ footer a{color:var(--sea)}
 .eb-link{color:inherit;text-decoration:none;border-bottom:1px dashed currentColor}
 .eb-link:hover{border-bottom-style:solid}
 .faq{margin:18px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.8}.faq h2{font-size:15px;color:var(--ink);margin:0 0 8px}.faq details{border-bottom:1px solid var(--line,#d6def0);padding:6px 0}.faq summary{cursor:pointer;color:var(--ink)}.faq details p{margin:4px 0 2px}
+.ng-music{margin-top:26px}.ng-music ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px}.ng-music li{margin:0}.ng-music a{color:var(--accent,#396cdf)}
 </style>
 <!-- アクセス解析(旧WordPressのSite Kitと同じタグ) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZKLX0PTPC"></script>
@@ -456,6 +457,11 @@ header.top .logo{flex:none}
     <details><summary>ブラウザで叩けるドラムパッドはありますか?</summary><p>このページのドラムパッドは、808・909風のキットとファミコン風のチップチューンキットを叩けます。16ステップのシーケンサーで、ビートも組めます。</p></details>
     <details><summary>演奏を録音して保存できますか?</summary><p>できます。パッドやシーケンサーの音を、そのままMP3かWAVで保存できます。叩いた演奏やパターンは、MIDIファイルでも保存できます。</p></details>
     <details><summary>自分の音に差し替えられますか?</summary><p>サンプラーで、パッドごとに好きな音に差し替えられます。読み込んだ音はこの端末のブラウザの中だけに保存され、どこにも送信されません。</p></details>
+  </section>
+  <section class="how ng-music">
+    <h2>このツールを作った人の曲</h2>
+    <p>テンポやリズムを確かめたあとは、なみぐる(ボカロP・サックスDJ)のダンスミュージックも聴いてみてください。</p>
+    <ul><li><a href="works.html">Works(楽曲・実績の一覧)</a></li><li><a href="https://www.youtube.com/@namigroove" target="_blank" rel="noopener">YouTubeチャンネル</a></li><li><a href="https://open.spotify.com/artist/32ljht9dPnlZACgqyVTn6c" target="_blank" rel="noopener">Spotify</a></li><li><a href="https://www.nicovideo.jp/user/120201228" target="_blank" rel="noopener">ニコニコ動画</a></li></ul>
   </section>
 </main>
 
@@ -1107,7 +1113,7 @@ document.addEventListener("click",e=>{for(const [sel,name] of T){const el=e.targ
 if("serviceWorker" in navigator&&!/translate\.goog$/.test(location.hostname)){addEventListener("load",()=>{const gh=/github\.io$/.test(location.hostname);navigator.serviceWorker.register(gh?"sw.js":"/tools/sw.js",{scope:gh?"./":"/tools/"}).catch(()=>{});});}
 </script>
 <script src="https://namigroove.github.io/namigroove-site/favs.js?v=4"></script>
-<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=7"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=8"></script>
 <script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
 </body>
 </html>

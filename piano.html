@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>オンラインピアノ(コード名表示・おしゃれコード進行・MIDI書き出し) – なみぐる！</title>
+<title>オンラインピアノ 無料(ブラウザで弾ける・コード名表示・おしゃれコード進行・MIDI書き出し) – なみぐる！</title>
 <meta name="description" content="ブラウザで弾ける無料のピアノ。和音のコード名表示、M9・m11などのおしゃれコードの順引き、ネオソウル・ジャズ・ボサノバ・アニソンなどのコード進行集(MIDI書き出し・共有リンク対応)、22の音色、サンプラー、録音、MIDIキーボード対応。">
-<meta property="og:title" content="オンラインピアノ(コード名表示・おしゃれコード進行・MIDI書き出し) – なみぐる！">
+<meta property="og:title" content="オンラインピアノ 無料(ブラウザで弾ける・コード名表示・おしゃれコード進行・MIDI書き出し) – なみぐる！">
 <meta property="og:description" content="ブラウザで弾ける無料のピアノ。和音のコード名表示、M9・m11などのおしゃれコードの順引き、ネオソウル・ジャズ・ボサノバ・アニソンなどのコード進行集(MIDI書き出し・共有リンク対応)、22の音色、サンプラー、録音、MIDIキーボード対応。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.namigroove.com/tools/piano/">
@@ -304,6 +304,7 @@ footer a{color:var(--sea)}
 .eb-link{color:inherit;text-decoration:none;border-bottom:1px dashed currentColor}
 .eb-link:hover{border-bottom-style:solid}
 .faq{margin:18px 0 0;font-size:13px;color:var(--ink-soft);line-height:1.8}.faq h2{font-size:15px;color:var(--ink);margin:0 0 8px}.faq details{border-bottom:1px solid var(--line,#d6def0);padding:6px 0}.faq summary{cursor:pointer;color:var(--ink)}.faq details p{margin:4px 0 2px}
+.ng-music{margin-top:26px}.ng-music ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px}.ng-music li{margin:0}.ng-music a{color:var(--accent,#396cdf)}
 </style>
 <!-- アクセス解析(旧WordPressのSite Kitと同じタグ) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZKLX0PTPC"></script>
@@ -558,6 +559,11 @@ header.top .logo{flex:none}
     <details><summary>ブラウザで弾けるピアノはありますか?</summary><p>このページのピアノは、ブラウザで弾けます。スマホでは複数の指で和音も弾けます。22の音色と、MIDIキーボードに対応しています。</p></details>
     <details><summary>コード名や押さえる鍵盤を調べられますか?</summary><p>「コードを調べる」で、コード名を選ぶと、鍵盤に押さえる場所を出して鳴らします。ネオソウル・ジャズ・ボサノバなどのコード進行集もあります。</p></details>
     <details><summary>演奏を録音して保存できますか?</summary><p>できます。演奏をMP3かWAVで保存できて、弾いた鍵盤はMIDIファイルでも保存できます。録音はこの端末の中だけで処理します。</p></details>
+  </section>
+  <section class="how ng-music">
+    <h2>このツールを作った人の曲</h2>
+    <p>コードやスケールの感覚は、曲づくりにそのままつながります。ツールで試したあとは、なみぐる(ボカロP・サックスDJ)の曲でも聴いてみてください。</p>
+    <ul><li><a href="works.html">Works(楽曲・実績の一覧)</a></li><li><a href="https://www.youtube.com/@namigroove" target="_blank" rel="noopener">YouTubeチャンネル</a></li><li><a href="https://open.spotify.com/artist/32ljht9dPnlZACgqyVTn6c" target="_blank" rel="noopener">Spotify</a></li><li><a href="https://www.nicovideo.jp/user/120201228" target="_blank" rel="noopener">ニコニコ動画</a></li></ul>
   </section>
 </main>
 
@@ -1674,7 +1680,7 @@ document.addEventListener("click",e=>{for(const [sel,name] of T){const el=e.targ
 <script>/* オフライン対応(一度開いたツールは電波がなくても使える) */
 if("serviceWorker" in navigator&&!/translate\.goog$/.test(location.hostname)){addEventListener("load",()=>{const gh=/github\.io$/.test(location.hostname);navigator.serviceWorker.register(gh?"sw.js":"/tools/sw.js",{scope:gh?"./":"/tools/"}).catch(()=>{});});}
 </script>
-<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=7"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=8"></script>
 <script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
 </body>
 </html>

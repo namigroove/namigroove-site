@@ -1,6 +1,6 @@
 /* i18n: piano */
 NamiI18n.add({
-"オンラインピアノ(コード名表示・おしゃれコード進行・MIDI書き出し) – なみぐる！": "Online Piano (Chord Names, Stylish Progressions, MIDI Export) – namigroove!",
+"オンラインピアノ 無料(ブラウザで弾ける・コード名表示・おしゃれコード進行・MIDI書き出し) – なみぐる！": "Free Online Piano (Play in Your Browser, Chord Names, Stylish Progressions, MIDI Export) – namigroove!",
 "ブラウザだけで弾けるピアノです。和音のコード名と、サックスなど移調楽器での音名も表示します。": "A piano you can play right in your browser. Shows chord names for what you play, and note names for transposing instruments like sax.",
 "鍵盤を弾いてみてね": "Try playing the keys",
 "音色のジャンル": "Sound genre",

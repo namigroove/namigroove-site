@@ -1,6 +1,6 @@
 /* i18n: scales */
 NamiI18n.add({
-"スケール表(ギター・ピアノ・サックス運指/モード・ペンタ) – なみぐる！": "Scale Chart (Guitar, Piano, Sax Fingerings / Modes & Pentatonic) – namigroove!",
+"スケール表 無料(ギター・ピアノ・サックス運指/モード・ペンタ) – なみぐる！": "Free Scale Chart (Guitar, Piano, Sax Fingerings / Modes & Pentatonic) – namigroove!",
 "アドリブや作曲で使うスケールを、鍵盤・ギター・ベース・サックスの運指でまとめて確認できます。合うコードもわかります。": "Check the scales you use for improvisation and songwriting on keys, guitar, bass and sax fingerings all at once. Shows matching chords too.",
 "スケールを選ぶ": "Choose a scale",
 "ルート(主音)": "Root (tonic)",

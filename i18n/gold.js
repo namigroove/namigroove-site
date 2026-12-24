@@ -1,8 +1,8 @@
 /* i18n: gold(ゴールド文字ジェネレーター) */
 NamiI18n.add({
 /* ---- タイトル・説明・構造化データ ---- */
-"ゴールド文字ジェネレーター(パチンコ風の金ピカ文字を画像で作る) – なみぐる！": "Gold Text Generator (Make Shiny Metallic Pachinko-Style Text as an Image) – namigroove!",
-"入力した文字を、パチンコの液晶のような金ピカの縁取り文字にして、背景が透明なPNG画像で保存。ゴールド・シルバー・ピンクゴールドなど6色。動画のタイトルやサムネイルに使える無料ツールです。": "Turn your text into shiny, bevelled metallic lettering like a pachinko screen and save it as a PNG with a transparent background. Six colors including gold, silver and rose gold. A free tool for video titles and thumbnails.",
+"ゴールド文字ジェネレーター 無料(パチンコ風の金ピカ文字を画像で作る) – なみぐる！": "Free Gold Text Generator (Make Shiny Metallic Pachinko-Style Text as an Image) – namigroove!",
+"入力した文字を、パチンコの液晶のような金ピカの縁取り文字にして、背景が透明なPNG画像で保存。ゴールド・シルバー・ピンクゴールドなど6色。動画のタイトルやサムネイルに使える無料ツールです。ブラウザで使えて、インストール不要・スマホ対応。": "Turn your text into shiny, bevelled metallic lettering like a pachinko screen and save it as a PNG with a transparent background. Six colors including gold, silver and rose gold. A free tool for video titles and thumbnails. Runs in your browser, no install needed, mobile-friendly.",
 "文字を入れるだけで、金ピカの縁取り文字をPNG画像に。6色・フォント選択・仕上げの調整つき。無料ツールです。": "Just type some text to get shiny metallic lettering as a PNG image. Six colors, font choices and fine-tuning included. A free tool.",
 "ゴールド文字ジェネレーター": "Gold text generator",
 "文字を入れるだけで、パチンコ風の金ピカ縁取り文字を背景透明のPNG画像で作れる無料ツール。6色・フォント選択・仕上げの調整つき。": "A free tool that turns your text into shiny pachinko-style metallic lettering as a transparent-background PNG. Six colors, font choices and fine-tuning included.",
@@ -86,5 +86,13 @@ NamiI18n.add({
 "保存しました": "Saved",
 "この設定を削除しますか?": "Delete these settings?",
 "リンクをコピーしました": "Link copied",
-"なみぐる！": "namigroove!"
+"なみぐる！": "namigroove!",
+"ゴールド文字はどうやって作りますか?": "How do I make gold text?",
+"文字を入力して、6色の中から色とフォントを選び、仕上げのスライダーで調整します。できあがったらPNG画像として保存できます。": "Type your text, pick one of 6 colors and a font, then fine-tune the finish with the sliders. When it looks right, save it as a PNG image.",
+"保存した画像は、動画やサムネイルに使えますか?": "Can I use the saved image in videos and thumbnails?",
+"保存したPNGは背景が透明です。動画編集ソフトやCanvaなどに、そのまま重ねられます。": "The saved PNG has a transparent background, so you can layer it directly in video editors, Canva and similar tools.",
+"何文字くらいまで、きれいに作れますか?": "How many characters work best?",
+"2〜8文字くらいがきれいに仕上がります。長くすると、書き出しに時間がかかります。": "About 2 to 8 characters looks best. Longer text takes more time to export.",
+"フォントにない文字が表示されません": "Some characters do not show up.",
+"選んだフォントに入っていない文字は表示されません。別のフォントを選ぶか、自分のフォントを読み込んでください。": "Characters missing from the chosen font are not drawn. Pick another font or load your own."
 });

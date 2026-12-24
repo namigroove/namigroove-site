@@ -56,6 +56,7 @@ const EN={
   "コード表":"Chord chart","すべて":"All","新曲":"New release","や":" or ",
   "更新履歴":"Changelog","#namigroovetools を作った理由":"Why I made #namigroovetools",
   "無料の音楽ツール集(チューナー・ピアノ・コード表ほか) – なみぐる！":"Free Music Tools (Tuner, Piano, Chord Chart & more) – namigroove!",
+  "このツールを作った人の曲":"Music by the maker of this tool","コードやスケールの感覚は、曲づくりにそのままつながります。ツールで試したあとは、なみぐる(ボカロP・サックスDJ)の曲でも聴いてみてください。":"Chords and scales feed straight into songwriting. After trying them here, listen to the music of namigroove (Vocaloid producer and sax DJ).","テンポやリズムを確かめたあとは、なみぐる(ボカロP・サックスDJ)のダンスミュージックも聴いてみてください。":"After checking tempo and rhythm, listen to the dance music of namigroove (Vocaloid producer and sax DJ).","ボカロ曲の作詞・作曲に使えるツールです。作っているのはボカロP・サックスDJのなみぐるで、実際の曲は下のリンクから聴けます。":"A tool for writing Vocaloid songs. It is made by namigroove, a Vocaloid producer and sax DJ. You can hear the actual songs through the links below.","なみぐる(ボカロP・サックスDJ)はサックスも吹きます。サックスの入った曲も、聴いてみてください。":"namigroove (Vocaloid producer and sax DJ) also plays the sax. Give the songs with sax a listen, too.","なみぐる(ボカロP・サックスDJ)が作った無料ツールです。曲もよかったら聴いてみてください。":"A free tool made by namigroove (Vocaloid producer and sax DJ). Have a listen to the music, too, if you like.","Works(楽曲・実績の一覧)":"Works (songs and credits)","YouTubeチャンネル":"YouTube channel","Spotify":"Spotify","ニコニコ動画":"Niconico",
   "閉じる":"Close","もっと見る":"Show more","よくある質問":"FAQ","終わったら音を鳴らす":"Play a sound when finished"
 };
 /* 正規表現ルール(数字や固有名が入る文) */

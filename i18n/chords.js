@@ -1,6 +1,6 @@
 /* i18n: chords */
 NamiI18n.add({
-"ギター・ベース コード表(順引き・逆引き・おしゃれコード進行) – なみぐる！": "Guitar & Bass Chord Chart (Chord → Fingering, Fingering → Chord, Stylish Progressions) – namigroove!",
+"ギター・ベース コード表 無料(順引き・逆引き・おしゃれコード進行) – なみぐる！": "Free Guitar & Bass Chord Chart (Chord → Fingering, Fingering → Chord, Stylish Progressions) – namigroove!",
 "コード名から押さえ方を調べる「順引き」と、押さえた形からコード名を調べる「逆引き」ができます。カポにも対応しています。": "Look up fingerings from a chord name (“Chord → shape”), or find the chord name from a shape you are holding (“Shape → chord”). Capo is supported.",
 "順引き(コード → 押さえ方)": "Chord → shape",
 "逆引き(押さえ方 → コード)": "Shape → chord",
@@ -43,5 +43,5 @@ NamiI18n.add({
 "できます。順引きではその形で押さえると鳴るコード、逆引きでは実際に鳴るコード名を表示します。": "Yes. “Chord → shape” shows the chord you get by holding that shape, and “Shape → chord” shows the chord that actually sounds.",
 "ベースのコード表やおしゃれなコードもありますか?": "Are there bass chords and stylish chords too?",
 "ベースは指板の上にコードの構成音を色分けで出します。M9・m11・13・7(♯9)などのおしゃれコードの定番フォームと、ネオソウル・ジャズ・ボサノバなどのコード進行集もあります。": "For bass, chord tones are color-coded on the fretboard. There are standard voicings for stylish chords such as M9, m11, 13 and 7(♯9), plus progression collections in neo-soul, jazz, bossa nova and more.",
-"ギターとベースのコード表。コード名から押さえ方を調べる順引き、押さえた形からコード名がわかる逆引き、カポ対応。M9・m11・13などのおしゃれコードの定番フォームと、ネオソウル・ジャズ・ボサノバ・アニソンのコード進行集(MIDI書き出し・共有リンク)も。": "A guitar and bass chord chart. Chord → shape, shape → chord, and capo support. Standard voicings for stylish chords such as M9, m11 and 13, plus progression collections for neo-soul, jazz, bossa nova and anime songs (with MIDI export and share links)."
+"ギターとベースのコード表。コード名から押さえ方を調べる順引き、押さえた形からコード名がわかる逆引き、カポ対応。M9・m11・13などのおしゃれコードの定番フォームと、ネオソウル・ジャズ・ボサノバ・アニソンのコード進行集(MIDI書き出し・共有リンク)も。ブラウザで使えて、インストール不要・スマホ対応。": "A guitar and bass chord chart. Chord → shape, shape → chord, and capo support. Standard voicings for stylish chords such as M9, m11 and 13, plus progression collections for neo-soul, jazz, bossa nova and anime songs (with MIDI export and share links). Runs in your browser, no install needed, mobile-friendly."
 });

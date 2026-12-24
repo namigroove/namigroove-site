@@ -1,6 +1,6 @@
 /* i18n: jam */
 NamiI18n.add({
-"ジャムモード(コード進行+ドラム+ベースのループ・MIDI書き出し) – なみぐる！": "Jam Mode (Chord Progression + Drums + Bass Loop, MIDI Export) – namigroove!",
+"ジャムモード 無料(コード進行+ドラム+ベースのループ・MIDI書き出し) – なみぐる！": "Free Jam Mode (Chord Progression + Drums + Bass Loop, MIDI Export) – namigroove!",
 "おしゃれ進行や自分で作った進行を、ドラム・ベース・鍵盤でループ再生。リズムやテンポを変えて曲のスケッチに。そのままMIDIで書き出せます。": "Loop stylish progressions or ones you made yourself with drums, bass and keys. Change the rhythm and tempo to sketch a song, and export it straight to MIDI.",
 "▶ ジャム開始": "▶ Start jam",
 "⬇ MIDI(ドラム入り)": "⬇ MIDI (with drums)",
@@ -42,6 +42,6 @@ NamiI18n.add({
 "「MIDI(ドラム入り)」で、鍵盤・ベース・ドラム(GMドラム配列・10ch)の3トラックを書き出せます。DAWに読み込んで、そのまま曲づくりに使えます。": "“MIDI (with drums)” exports three tracks: keys, bass and drums (GM drum map, channel 10). Load it into your DAW and use it right away for songwriting.",
 "どんなリズムが選べますか?": "What rhythms can I choose?",
 "8ビート・16ビート・ネオソウル・ボサノバ・4つ打ち・ジャズ・3拍子・6/8・5拍子・7拍子など、全部で36種類です。再生中にリズム・キー・テンポを変えられます。": "36 in all, including 8-beat, 16-beat, neo-soul, bossa nova, four on the floor, jazz, 3-beat, 6/8, 5-beat and 7-beat. You can change the rhythm, key and tempo during playback.",
-"おしゃれコード進行を、ドラム・ベース・鍵盤でループ再生できる無料ツール。8ビート・16ビート・ネオソウル・ボサノバ・4つ打ち・ジャズ・3拍子・6/8・5拍子・7拍子のリズム、キーとテンポの変更、ドラム入りMIDI書き出しに対応。曲のスケッチやアドリブ練習に。": "A free tool that loops stylish chord progressions with drums, bass and keys. Rhythms such as 8-beat, 16-beat, neo-soul, bossa nova, four on the floor, jazz, 3-beat, 6/8, 5-beat and 7-beat, key and tempo changes, and MIDI export with drums. For song sketches and improvisation practice.",
+"おしゃれコード進行を、ドラム・ベース・鍵盤でループ再生できる無料ツール。8ビート・16ビート・ネオソウル・ボサノバ・4つ打ち・ジャズ・3拍子・6/8・5拍子・7拍子のリズム、キーとテンポの変更、ドラム入りMIDI書き出しに対応。曲のスケッチやアドリブ練習に。ブラウザで使えて、インストール不要・スマホ対応。": "A free tool that loops stylish chord progressions with drums, bass and keys. Rhythms such as 8-beat, 16-beat, neo-soul, bossa nova, four on the floor, jazz, 3-beat, 6/8, 5-beat and 7-beat, key and tempo changes, and MIDI export with drums. For song sketches and improvisation practice. Runs in your browser, no install needed, mobile-friendly.",
 "ジャムモード – なみぐる！": "Jam Mode – namigroove!"
 });

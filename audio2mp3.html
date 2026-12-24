@@ -262,6 +262,7 @@ footer a{color:var(--sea)}
 .fl li.done .st{color:var(--ok)}.fl li.err .st{color:var(--warn)}
 .fl a.btn{text-decoration:none;display:inline-block}
 .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.ng-music{margin-top:26px}.ng-music ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px}.ng-music li{margin:0}.ng-music a{color:var(--accent,#396cdf)}
 </style>
 <!-- アクセス解析(旧WordPressのSite Kitと同じタグ) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PZKLX0PTPC"></script>
@@ -370,6 +371,11 @@ header.top .logo{flex:none}
       <li>MP3は圧縮で音が少し変わります。納品や編集に使うデータは、WAVのまま残しておくのがおすすめです。</li>
       <li>変換には <a href="https://github.com/zhuker/lamejs" target="_blank" rel="noopener">lamejs</a>(LAME のJavaScript版)を使っています。</li>
     </ul>
+  </section>
+  <section class="how ng-music">
+    <h2>このツールを作った人の曲</h2>
+    <p>なみぐる(ボカロP・サックスDJ)が作った無料ツールです。曲もよかったら聴いてみてください。</p>
+    <ul><li><a href="works.html">Works(楽曲・実績の一覧)</a></li><li><a href="https://www.youtube.com/@namigroove" target="_blank" rel="noopener">YouTubeチャンネル</a></li><li><a href="https://open.spotify.com/artist/32ljht9dPnlZACgqyVTn6c" target="_blank" rel="noopener">Spotify</a></li><li><a href="https://www.nicovideo.jp/user/120201228" target="_blank" rel="noopener">ニコニコ動画</a></li></ul>
   </section>
 </main>
 
@@ -514,7 +520,7 @@ if("serviceWorker" in navigator&&!/translate\.goog$/.test(location.hostname)){ad
 <script src="https://namigroove.github.io/namigroove-site/favs.js?v=4"></script>
 <script src="https://namigroove.github.io/namigroove-site/doneSound.js?v=2"></script>
 <script src="https://namigroove.github.io/namigroove-site/linePromo.js?v=1"></script>
-<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=7"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=8"></script>
 <script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
 </body>
 </html>

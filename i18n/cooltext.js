@@ -243,7 +243,7 @@ NamiI18n.add({
 "音楽・イベント": "Music & events",
 "おしゃれ文字ジェネレーター(フォント変換・取り消し線・記号・顔文字) – なみぐる！": "Stylish Text Generator (Fancy Fonts, Strikethrough, Symbols & Kaomoji) – namigroove!",
 "おしゃれ文字ジェネレーター(フォント変換・取り消し線・記号・顔文字)": "Stylish Text Generator (Fancy Fonts, Strikethrough, Symbols & Kaomoji)",
-"入力した文字を、太字・筆記体・バブル・縦書き・ローマ字など80種類以上のおしゃれ文字に変換。取り消し線・下線などの線づけと、記号・顔文字・絵文字の選択も同じページで。X・Instagram・LINE・Discordにそのままコピペできる無料ツール。": "Turn your text into 80+ stylish text styles such as bold, script, bubble, vertical and romaji. Add strikethrough or underline and pick symbols, kaomoji and emoji on the same page. A free tool whose output you can paste straight into X, Instagram, LINE and Discord.",
+"入力した文字を、太字・筆記体・バブル・縦書き・ローマ字など80種類以上のおしゃれ文字に変換。取り消し線・下線などの線づけと、記号・顔文字・絵文字の選択も同じページで。X・Instagram・LINE・Discordにそのままコピペできる無料ツール。ブラウザで使えて、インストール不要・スマホ対応。": "Turn your text into 80+ stylish text styles such as bold, script, bubble, vertical and romaji. Add strikethrough or underline and pick symbols, kaomoji and emoji on the same page. A free tool whose output you can paste straight into X, Instagram, LINE and Discord. Runs in your browser, no install needed, mobile-friendly.",
 "文字を入れると、ふつうの文字として貼り付けられる「おしゃれ文字」に変換します。取り消し線をつけたり、記号や顔文字を選んだりもできます。X・Instagram・LINE・Discordにそのままコピペできます。": "Type some text and it's converted into stylish text that pastes as ordinary characters. You can also add strikethrough and pick symbols or kaomoji. Paste it straight into X, Instagram, LINE and Discord.",
 /* ---- 空白・改行用 / 文字コード検索 ---- */
 "カテゴリ・文字コードを検索": "Search categories or character codes",
@@ -264,5 +264,13 @@ NamiI18n.add({
 "ワードジョイナー": "Word joiner",
 "改行": "Line break",
 "フォント変換・特殊文字コピペ(おしゃれ文字・記号・顔文字) – なみぐる！": "Font Converter & Special Characters Copy-Paste (Fancy Text, Symbols & Kaomoji) – namigroove!",
-"フォント変換・特殊文字コピペ(おしゃれ文字・記号・顔文字)": "Font Converter & Special Characters Copy-Paste (Fancy Text, Symbols & Kaomoji)"
+"フォント変換・特殊文字コピペ(おしゃれ文字・記号・顔文字)": "Font Converter & Special Characters Copy-Paste (Fancy Text, Symbols & Kaomoji)",
+"おしゃれ文字(フォント変換)はどう使いますか?": "How do I use the stylish text (font) converter?",
+"上の入力欄に文字を入れると、80種類以上のスタイルにまとめて変換されます。気に入ったカードをタップするとコピーされるので、X・Instagram・LINE・Discordなどにそのまま貼れます。": "Type your text in the box above and it is converted into 80+ styles at once. Tap a card you like to copy it, then paste it straight into X, Instagram, LINE, Discord and more.",
+"ひらがなや漢字もおしゃれ文字になりますか?": "Do hiragana and kanji work too?",
+"太字や筆記体に見える文字は英数字にだけ効きます。ひらがな・カタカナ・漢字には、囲み文字・縦書き・ローマ字・飾り枠など、日本語向けのスタイルを使ってください。": "Styles like bold and script only affect letters and numbers. For hiragana, katakana and kanji, use the Japanese-friendly styles such as enclosed characters, vertical text, romaji and decorative frames.",
+"無料ですか?登録は必要ですか?": "Is it free? Do I need to sign up?",
+"無料で、登録も要りません。ブラウザだけで使えて、スマホにも対応しています。": "It is free and needs no sign-up. It works right in your browser, including on phones.",
+"変換した文字を名前やハッシュタグに使っても大丈夫ですか?": "Is it OK to use converted text in names or hashtags?",
+"変換した文字は、文字として検索にかからなかったり、読み上げソフトが読めなかったりします。名前やハッシュタグ、大事な連絡には使いすぎないほうが安心です。": "Converted text may not show up in searches, and screen readers may not read it. It is safer not to overuse it in names, hashtags or important messages."
 });
