@@ -1,0 +1,39 @@
+name: deploy-router
+
+# emdash/router(namigroove.com の振り分けWorker)を、pushしたら自動でCloudflareに反映する。
+# 必要なSecrets(リポジトリの Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN  … 「Edit Cloudflare Workers」テンプレートで作ったAPIトークン
+#   CLOUDFLARE_ACCOUNT_ID … CloudflareのアカウントID
+on:
+  push:
+    branches: [main]
+    paths:
+      - "emdash/router/**"
+      - ".github/workflows/deploy-router.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-router
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check secrets
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$T" ] || [ -z "$A" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN と CLOUDFLARE_ACCOUNT_ID をリポジトリのSecretsに登録してください"
+            exit 1
+          fi
+      - name: Deploy router
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: emdash/router
+          command: deploy
