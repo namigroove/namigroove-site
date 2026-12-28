@@ -20,7 +20,7 @@ NamiI18n.add({
 "青・チャンス": "Blue (chance)",
 "ピンク": "Pink",
 "レインボー": "Rainbow",
-"黒×金": "Black & gold",
+"緑・プレミア": "Green (premium)",
 "行間": "Line spacing",
 "派手な背景を選ぶと、背景つきの横長(16:9)の画像で保存されます。Enterで改行すると、最大5行まで書けます。": "If you pick a flashy background, the image is saved with it in a wide 16:9 frame. Press Enter for a new line, up to 5 lines.",
 "文字": "Text",
