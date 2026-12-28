@@ -204,10 +204,14 @@ header.top .logo{flex:none}
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"ゴールド文字ジェネレーター","url":"https://www.namigroove.com/tools/gold/","description":"文字を入れるだけで、パチンコ風の金ピカ縁取り文字を背景透明のPNG画像で作れる無料ツール。6色・フォント選択・仕上げの調整つき。","applicationCategory":"MultimediaApplication","applicationSubCategory":"画像作成","operatingSystem":"Windows, macOS, iOS, Android(Webブラウザ)","browserRequirements":"JavaScriptが有効なブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"featureList":["金属の縁取り文字をPNGで保存","6色のカラーパレット","フォント選択と自分のフォントの読み込み","仕上げのスライダー調整と設定の保存"],"author":{"@type":"Person","name":"なみぐる","alternateName":"namigroove","url":"https://www.namigroove.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"なみぐる！","item":"https://www.namigroove.com/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://www.namigroove.com/tools/"},{"@type":"ListItem","position":3,"name":"ゴールド文字ジェネレーター","item":"https://www.namigroove.com/tools/gold/"}]}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ゴールド文字はどうやって作りますか?","acceptedAnswer":{"@type":"Answer","text":"文字を入力して、6色の中から色とフォントを選び、仕上げのスライダーで調整します。できあがったらPNG画像として保存できます。"}},{"@type":"Question","name":"保存した画像は、動画やサムネイルに使えますか?","acceptedAnswer":{"@type":"Answer","text":"保存したPNGは背景が透明です。動画編集ソフトやCanvaなどに、そのまま重ねられます。"}},{"@type":"Question","name":"何文字くらいまで、きれいに作れますか?","acceptedAnswer":{"@type":"Answer","text":"2〜8文字くらいがきれいに仕上がります。長くすると、書き出しに時間がかかります。"}},{"@type":"Question","name":"フォントにない文字が表示されません","acceptedAnswer":{"@type":"Answer","text":"選んだフォントに入っていない文字は表示されません。別のフォントを選ぶか、自分のフォントを読み込んでください。"}}]}</script>
 <style id="gold-css">
-#src{min-height:58px;max-height:58px;padding-bottom:14px;resize:none;font-size:20px;line-height:1.5;overflow:hidden}
+#src{min-height:58px;max-height:none;padding-bottom:14px;resize:none;font-size:20px;line-height:30px;overflow:hidden}
+.inbox .clearbtn{top:16px}
 .stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:200px;padding:20px;border:1px dashed var(--line);border-radius:14px;overflow:auto;background-color:#fff;background-image:linear-gradient(45deg,#e4e8f0 25%,transparent 25%,transparent 75%,#e4e8f0 75%),linear-gradient(45deg,#e4e8f0 25%,transparent 25%,transparent 75%,#e4e8f0 75%);background-size:20px 20px;background-position:0 0,10px 10px}
 .stage[data-bg="w"]{background:#fff}
 .stage[data-bg="k"]{background:#000}
+.stage[data-bg^="f"]{background:#1a1a1a}
+.stage[data-bg^="f"] .busy{color:#ddd;background:rgba(0,0,0,.6)}
+.bgrow{margin-top:10px;align-items:center}.bgrow .lab{font-size:13px;color:var(--ink-soft)}
 .stage canvas{display:block;max-width:100%;height:auto}
 .busy{position:absolute;right:10px;top:8px;font-size:12px;color:#555;background:rgba(255,255,255,.85);border-radius:999px;padding:1px 10px}
 .stage[data-bg="k"] .busy{color:#ddd;background:rgba(0,0,0,.6)}
@@ -251,7 +255,7 @@ header.top .logo{flex:none}
   </div>
 
   <div class="inbox">
-    <textarea id="src" rows="1" maxlength="24" placeholder="ここに文字を入力(例: ド七五サンバ)" spellcheck="false" autocomplete="off" aria-label="文字"></textarea>
+    <textarea id="src" rows="1" maxlength="60" placeholder="ここに文字を入力(例: ド七五サンバ / Enterで改行)" spellcheck="false" autocomplete="off" aria-label="文字"></textarea>
     <button class="clearbtn" id="clear" type="button" title="クリア" aria-label="入力をクリア">×</button>
   </div>
 
@@ -266,6 +270,16 @@ header.top .logo{flex:none}
       <span class="sp"></span>
       <span class="stat" id="stat" translate="no"></span>
     </div>
+    <div class="row bgrow">
+      <span class="lab">派手な背景</span>
+      <div class="seg" role="group" aria-label="派手な背景">
+        <button type="button" data-bg="fr" aria-pressed="false">赤・激アツ</button>
+        <button type="button" data-bg="fb" aria-pressed="false">青・チャンス</button>
+        <button type="button" data-bg="fp" aria-pressed="false">ピンク</button>
+        <button type="button" data-bg="fx" aria-pressed="false">レインボー</button>
+        <button type="button" data-bg="fk" aria-pressed="false">黒×金</button>
+      </div>
+    </div>
     <p class="err" id="err" role="alert"></p>
     <div class="row savebar">
       <label class="chk">保存サイズ<input type="number" id="size" min="60" max="700" step="10" value="300" inputmode="numeric"><span translate="no">px</span></label>
@@ -273,6 +287,7 @@ header.top .logo{flex:none}
       <button class="btn" id="copyimg" type="button">画像をコピー</button>
     </div>
     <p class="note-s" id="sizeNote">保存サイズは文字1つあたりの大きさです。大きいほど細かく仕上がり、時間もかかります。</p>
+    <p class="note-s">派手な背景を選ぶと、背景つきの横長(16:9)の画像で保存されます。Enterで改行すると、最大5行まで書けます。</p>
   </section>
 
   <section class="panel">
@@ -302,6 +317,7 @@ header.top .logo{flex:none}
     <h3>仕上げを調整</h3>
     <div class="sliders">
       <div class="sl"><label for="s_spacing">文字間隔<output id="o_spacing" translate="no"></output></label><input type="range" id="s_spacing" data-k="spacing" min="-40" max="40" step="1" value="-2"></div>
+      <div class="sl"><label for="s_lead">行間<output id="o_lead" translate="no"></output></label><input type="range" id="s_lead" data-k="lead" min="-40" max="80" step="1" value="0"></div>
       <div class="sl"><label for="s_grad">左右の色の差<output id="o_grad" translate="no"></output></label><input type="range" id="s_grad" data-k="grad" min="0" max="1.5" step="0.05" value="0.7"></div>
       <div class="sl"><label for="s_facet">三角の斜面の幅<output id="o_facet" translate="no"></output></label><input type="range" id="s_facet" data-k="facet" min="0.02" max="0.14" step="0.005" value="0.095"></div>
       <div class="sl"><label for="s_shine">面の明暗<output id="o_shine" translate="no"></output></label><input type="range" id="s_shine" data-k="shine" min="0.5" max="3.5" step="0.1" value="1.9"></div>
@@ -561,27 +577,27 @@ const FONTS = {
   zenold:{family:"Zen Old Mincho",weight:900}, shippori:{family:"Shippori Mincho B1",weight:800}, notoserif:{family:"Noto Serif JP",weight:900},
   zenkaku:{family:"Zen Kaku Gothic New",weight:900}, zenmaru:{family:"Zen Maru Gothic",weight:900}
 };
-const SLIDERS = ["spacing","grad","facet","shine","reflect","sparkle","rim","glow"];
-const DEFAULTS = {text:"ド七五サンバ", pal:"gold", font:"zenold", spacing:-2, grad:0.7, facet:0.095, shine:1.9, reflect:1, sparkle:1, rim:1, glow:1, shadow:true, seed:3, bg:"t", size:300};
+const SLIDERS = ["spacing","lead","grad","facet","shine","reflect","sparkle","rim","glow"];
+const DEFAULTS = {text:"ド七五サンバ", pal:"gold", font:"zenold", spacing:-2, lead:0, grad:0.7, facet:0.095, shine:1.9, reflect:1, sparkle:1, rim:1, glow:1, shadow:true, seed:3, bg:"t", size:300};
 let st = Object.assign({}, DEFAULTS, LS.get("state", {}));
 let customFont = null, worker = null, jobId = 0, last = null, timer = null, workerUrl = null;
-const fmt = (k,v) => (k==="spacing"?String(Math.round(v)):(+v).toFixed(k==="facet"?3:2).replace(/0+$/,"").replace(/\.$/,""));
+const fmt = (k,v) => ((k==="spacing"||k==="lead")?String(Math.round(v)):(+v).toFixed(k==="facet"?3:2).replace(/0+$/,"").replace(/\.$/,""));
 
 function applyState(){
-  $("src").value = st.text;
+  $("src").value = st.text; growSrc();
   document.querySelectorAll("#pals [data-pal]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.pal===st.pal));
   $("font").value = FONTS[st.font] ? st.font : "zenold";
   for(const k of SLIDERS){ $("s_"+k).value = st[k]; $("o_"+k).textContent = fmt(k, st[k]); }
   $("shadow").checked = !!st.shadow; $("size").value = st.size; setBg(st.bg, true);
 }
 function readState(){
-  st.text = $("src").value.replace(/[\r\n]+/g,"");
+  st.text = $("src").value.replace(/\r/g,"").replace(/^\n+|\n+$/g,"");
   for(const k of SLIDERS) st[k] = +$("s_"+k).value;
   st.shadow = $("shadow").checked; st.size = Math.max(60, Math.min(700, +$("size").value || 300));
   if($("font").value!=="custom") st.font = $("font").value;
   LS.set("state", st);
 }
-function setBg(b, quiet){ st.bg=b; $("stage").dataset.bg=b; document.querySelectorAll("[data-bg].seg button, .seg [data-bg]").forEach(x=>x.setAttribute("aria-pressed", x.dataset.bg===b)); if(!quiet) LS.set("state", st); }
+function setBg(b, quiet){ st.bg=b; $("stage").dataset.bg=b; document.querySelectorAll("[data-bg].seg button, .seg [data-bg]").forEach(x=>x.setAttribute("aria-pressed", x.dataset.bg===b)); if(!quiet) LS.set("state", st); if(!quiet) paintPreview(); }
 
 /* ---------- 描画(Worker) ---------- */
 function getWorker(){
@@ -589,16 +605,17 @@ function getWorker(){
   return new Worker(workerUrl);
 }
 function fontInfo(){ return ($("font").value==="custom" && customFont) ? customFont : (FONTS[$("font").value] || FONTS.zenold); }
-async function makeMask(text, fi, fp, spacing, ss){
+async function makeMask(text, fi, fp, spacing, ss, lead){
   const spec = `${fi.weight||400} ${fp}px "${fi.family}"`;
   try{ await document.fonts.load(spec, text); }catch(e){}
   const cv = document.createElement("canvas"), cx = cv.getContext("2d"); cx.font = spec;
-  const chars = Array.from(text), widths = chars.map(c => cx.measureText(c).width);
+  const lines = text.split("\n").map(l => Array.from(l)), lw = lines.map(ch => ch.map(c => cx.measureText(c).width));
   const m0 = cx.measureText("あ"), asc = m0.fontBoundingBoxAscent || fp*0.88, desc = m0.fontBoundingBoxDescent || fp*0.12;
-  const tw = widths.reduce((a,b)=>a+b,0) + spacing*ss*(chars.length-1), pad = Math.round(fp*0.35);
-  const W = Math.ceil(tw+pad*2), H = Math.ceil(asc+desc+pad*2); cv.width = W; cv.height = H;
+  const tws = lw.map((w,i) => w.reduce((a,b)=>a+b,0) + spacing*ss*Math.max(0, lines[i].length-1)), maxW = Math.max(...tws);
+  const pad = Math.round(fp*0.35), lh = Math.max(fp*0.3, asc+desc+lead*ss);
+  const W = Math.ceil(maxW+pad*2), H = Math.ceil(asc+desc+lh*(lines.length-1)+pad*2); cv.width = W; cv.height = H;
   const c2 = cv.getContext("2d", {willReadFrequently:true}); c2.font = spec; c2.fillStyle = "#fff"; c2.textBaseline = "alphabetic";
-  let x = pad; chars.forEach((c,i)=>{ c2.fillText(c, x, pad+asc); x += widths[i] + spacing*ss; });
+  lines.forEach((chars,li) => { let x = pad + (maxW - tws[li])/2; const y = pad + asc + lh*li; chars.forEach((c,i)=>{ c2.fillText(c, x, y); x += lw[li][i] + spacing*ss; }); });
   const id = c2.getImageData(0,0,W,H).data; let x0=W, x1=0, y0=H, y1=0;
   for(let y=0;y<H;y++) for(let xx=0;xx<W;xx++){ if(id[(y*W+xx)*4+3]>127){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(y<y0)y0=y; if(y>y1)y1=y; } }
   if(x1<x0) throw new Error("nofont");
@@ -615,14 +632,14 @@ async function run(full){
   readState();
   const text = st.text;
   if(!text.trim()){ setErr("文字を入力してください"); return null; }
-  setErr(""); const my = ++jobId, t0 = performance.now(), len = Array.from(text).length, ss = 2;
-  let size = full ? st.size : Math.max(50, Math.min(110, Math.round(560/len)));
+  setErr(""); const my = ++jobId, t0 = performance.now(), lns = text.split("\n"), nl = lns.length, len = Math.max(1, ...lns.map(l => Array.from(l).length)), ss = 2;
+  let size = full ? st.size : Math.max(50, Math.min(110, Math.round(Math.min(560/len, 300/nl))));
   const budget = full ? (matchMedia("(pointer:coarse)").matches ? 1.6e6 : 3.4e6) : 0.8e6;
-  const est = s => { const fp=s*ss; return (len*fp*0.95+fp*0.8)*(fp*1.35); };
+  const est = s => { const fp=s*ss; return (len*fp*0.95+fp*0.8)*(fp*1.35*nl); };
   let capped = false; while(est(size) > budget && size > 40){ size = Math.floor(size*0.93); capped = true; }
   const fp = size*ss, fi = fontInfo();
   setBusy(0, full);
-  let mk; try{ mk = await makeMask(text, fi, fp, st.spacing, ss); }
+  let mk; try{ mk = await makeMask(text, fi, fp, st.spacing, ss, st.lead); }
   catch(e){ setBusy(null); setErr(e.message==="nofont" ? "選んだフォントにこの文字がありません。別のフォントを選んでください" : "生成に失敗しました"); return null; }
   if(my !== jobId) return null;
   if(worker) worker.terminate(); worker = getWorker();
@@ -634,21 +651,70 @@ async function run(full){
   if(my === jobId) setBusy(null);
   if(!res || my !== jobId) return null;
   const img = new ImageData(new Uint8ClampedArray(res.data), res.width, res.height);
-  last = img; const cv = $("pv"); cv.width = res.width; cv.height = res.height; cv.getContext("2d").putImageData(img, 0, 0);
-  cv.style.width = Math.min(res.width, 900) + "px";
-  $("stat").textContent = `${res.width}×${res.height}px · ${((performance.now()-t0)/1000).toFixed(1)}s`;
+  last = img;
+  lastSec = ((performance.now()-t0)/1000).toFixed(1); paintPreview();
   if(capped && full) toast(T("端末の負担を減らすため、サイズを自動で小さくしました"));
   return img;
 }
 function sched(){ clearTimeout(timer); timer = setTimeout(()=>run(false), 280); }
 
+/* ---------- 背景(派手なもの)と合成 ---------- */
+function rng32(a){ return function(){ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+const FANCY = {
+  fr:{c:["#2a0003","#c8101a","#ff7a1c"], ray:"255,226,110", glow:"255,226,120", spark:"255,244,190", n:30},
+  fb:{c:["#00112e","#1250d0","#4cc4ff"], ray:"200,244,255", glow:"190,236,255", spark:"236,252,255", n:30},
+  fp:{c:["#27002c","#c2179a","#ff86d6"], ray:"255,214,244", glow:"255,208,240", spark:"255,240,252", n:30},
+  fx:{c:["#08001c","#2a0a70","#7a3cff"], rainbow:true, glow:"255,255,255", spark:"255,255,255", n:36, ra:1.45, gl:.3},
+  fk:{c:["#000000","#1c1204","#5a3c08"], ray:"255,200,70", glow:"255,200,80", spark:"255,236,160", n:24, dust:2.4, gl:.35}
+};
+function drawFancy(x, W, H, kind, seed){
+  const P = FANCY[kind], r = rng32((seed|0)*7919+13), cx = W/2, cy = H/2, R = Math.hypot(W,H)/2, u = H/360;
+  let g = x.createRadialGradient(cx,cy,0,cx,cy,R); g.addColorStop(0,P.c[2]); g.addColorStop(.5,P.c[1]); g.addColorStop(1,P.c[0]); x.fillStyle = g; x.fillRect(0,0,W,H);
+  const n = P.n, a0 = r()*Math.PI*2, step = Math.PI*2/n;
+  for(let i=0;i<n;i++){
+    if(!P.rainbow && i%2) continue; const a = a0+i*step, col = P.rainbow ? `hsla(${Math.round(i*360/n)},100%,62%,` : `rgba(${P.ray},`;
+    const g2 = x.createRadialGradient(cx,cy,0,cx,cy,R); const ra = P.ra||1; g2.addColorStop(0,col+Math.min(1,.62*ra)+")"); g2.addColorStop(.7,col+Math.min(1,.3*ra)+")"); g2.addColorStop(1,col+"0)");
+    x.fillStyle = g2; x.beginPath(); x.moveTo(cx,cy); x.lineTo(cx+R*1.15*Math.cos(a), cy+R*1.15*Math.sin(a)); x.lineTo(cx+R*1.15*Math.cos(a+step*.98), cy+R*1.15*Math.sin(a+step*.98)); x.closePath(); x.fill();
+  }
+  x.globalCompositeOperation = "lighter";
+  const g3 = x.createRadialGradient(cx,cy,0,cx,cy,H*.95); g3.addColorStop(0,`rgba(${P.glow},${P.gl||.55})`); g3.addColorStop(.45,`rgba(${P.glow},${(P.gl||.55)*.32})`); g3.addColorStop(1,`rgba(${P.glow},0)`); x.fillStyle = g3; x.fillRect(0,0,W,H);
+  for(let i=0;i<3;i++){ x.save(); x.translate(cx,cy); x.rotate(-.35); x.fillStyle = "rgba(255,255,255,.06)"; x.fillRect(-W, (r()-.5)*H*.9, W*2, u*(10+r()*26)); x.restore(); }
+  const cnt = Math.round(Math.min(220, 30+W*H/22000)*(P.dust||1));
+  for(let i=0;i<cnt;i++){
+    const px = r()*W, py = r()*H, rad = u*(1.5+Math.pow(r(),3)*12), al = .5+r()*.5;
+    const g4 = x.createRadialGradient(px,py,0,px,py,rad*2); g4.addColorStop(0,`rgba(${P.spark},${al})`); g4.addColorStop(1,`rgba(${P.spark},0)`); x.fillStyle = g4; x.fillRect(px-rad*2,py-rad*2,rad*4,rad*4);
+    if(rad > u*5){ const L = rad*3.2, q = L*.14; x.fillStyle = `rgba(${P.spark},${al})`; x.beginPath();
+      for(let k=0;k<8;k++){ const ang = k*Math.PI/4, rr = k%2 ? q : L; x.lineTo(px+rr*Math.cos(ang), py+rr*Math.sin(ang)); } x.closePath(); x.fill(); }
+  }
+  x.globalCompositeOperation = "source-over";
+  const g5 = x.createRadialGradient(cx,cy,R*.45,cx,cy,R); g5.addColorStop(0,"rgba(0,0,0,0)"); g5.addColorStop(1,"rgba(0,0,0,.55)"); x.fillStyle = g5; x.fillRect(0,0,W,H);
+  const gf = x.createLinearGradient(0,0,W,H); gf.addColorStop(0,"#fff2a6"); gf.addColorStop(.35,"#ffc61a"); gf.addColorStop(.65,"#b45f00"); gf.addColorStop(1,"#ffe27a");
+  x.strokeStyle = gf; x.lineWidth = u*3; x.strokeRect(u*10,u*10,W-u*20,H-u*20);
+  x.strokeStyle = "rgba(255,255,255,.35)"; x.lineWidth = u*1; x.strokeRect(u*16,u*16,W-u*32,H-u*32);
+}
+function imgCanvas(img){ const t = document.createElement("canvas"); t.width = img.width; t.height = img.height; t.getContext("2d").putImageData(img,0,0); return t; }
+function composeBg(img, bg, forExport){
+  const t = imgCanvas(img);
+  if(FANCY[bg]){
+    const Wc = Math.ceil(Math.max(img.width/0.78, img.height/0.62*16/9)), Hc = Math.ceil(Wc*9/16);
+    const c = document.createElement("canvas"); c.width = Wc; c.height = Hc; const x = c.getContext("2d");
+    drawFancy(x, Wc, Hc, bg, st.seed); x.drawImage(t, Math.round((Wc-img.width)/2), Math.round((Hc-img.height)/2)); return c;
+  }
+  if(forExport && (bg === "w" || bg === "k")){ const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const x = c.getContext("2d"); x.fillStyle = bg==="w" ? "#fff" : "#000"; x.fillRect(0,0,c.width,c.height); x.drawImage(t,0,0); return c; }
+  return t;
+}
+function paintPreview(){
+  if(!last) return; const cv = $("pv"), out = composeBg(last, st.bg, false);
+  cv.width = out.width; cv.height = out.height; cv.getContext("2d").drawImage(out,0,0); cv.style.width = Math.min(out.width, 900) + "px";
+  $("stat").textContent = `${out.width}×${out.height}px` + (lastSec ? " · " + lastSec + "s" : "");
+}
+let lastSec = "";
+
 /* ---------- 書き出し ---------- */
 async function exportBlob(){
   const img = await run(true); if(!img) return null;
-  const cv = document.createElement("canvas"); cv.width = img.width; cv.height = img.height; const cx = cv.getContext("2d");
-  if(st.bg === "w"){ cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height); } else if(st.bg === "k"){ cx.fillStyle="#000"; cx.fillRect(0,0,cv.width,cv.height); }
-  const t = document.createElement("canvas"); t.width = img.width; t.height = img.height; t.getContext("2d").putImageData(img,0,0); cx.drawImage(t,0,0);
-  const blob = await new Promise(r => cv.toBlob(r, "image/png"));
+  const out = composeBg(img, st.bg, true);
+  const blob = await new Promise(r => out.toBlob(r, "image/png"));
   run(false); /* プレビューを元の大きさに戻す */
   return blob;
 }
@@ -665,9 +731,10 @@ $("copyimg").onclick = async () => { $("copyimg").disabled = true; try{
 } finally { $("copyimg").disabled = false; } };
 
 /* ---------- 入力まわり ---------- */
-$("src").addEventListener("input", () => { const v=$("src").value; if(/[\r\n]/.test(v)) $("src").value = v.replace(/[\r\n]+/g,""); sched(); });
-$("src").addEventListener("keydown", e => { if(e.key==="Enter") e.preventDefault(); });
-$("clear").onclick = () => { $("src").value = ""; $("src").focus(); readState(); };
+function growSrc(){ const t=$("src"); t.style.height="auto"; t.style.height=Math.max(58, t.scrollHeight + t.offsetHeight - t.clientHeight) + "px"; }
+$("src").addEventListener("input", () => { let v=$("src").value.replace(/\r/g,""); const ls=v.split("\n"); if(ls.length>5) v=ls.slice(0,5).join("\n"); if(v!==$("src").value) $("src").value=v; growSrc(); sched(); });
+$("src").addEventListener("keydown", e => { if(e.key==="Enter" && !e.isComposing && $("src").value.split("\n").length>=5) e.preventDefault(); });
+$("clear").onclick = () => { $("src").value = ""; growSrc(); $("src").focus(); readState(); };
 document.querySelectorAll("#pals [data-pal]").forEach(b => b.addEventListener("click", () => { st.pal = b.dataset.pal; document.querySelectorAll("#pals [data-pal]").forEach(x=>x.setAttribute("aria-pressed", x===b)); LS.set("state", st); sched(); }));
 $("font").addEventListener("change", sched);
 $("shadow").addEventListener("change", sched);
@@ -688,7 +755,7 @@ $("fontfile").addEventListener("change", async e => {
 
 /* ---------- 設定の保存(名前つき) ---------- */
 let presets = LS.get("presets", {});
-const PKEYS = ["pal","font","spacing","grad","facet","shine","reflect","sparkle","rim","glow","shadow","seed"];
+const PKEYS = ["pal","font","spacing","lead","grad","facet","shine","reflect","sparkle","rim","glow","shadow","seed"];
 function renderPresets(sel){
   const s = $("plist"); const keep = sel != null ? sel : s.value;
   s.innerHTML = ""; const o0 = document.createElement("option"); o0.value=""; o0.textContent = T("保存した設定を選ぶ"); s.appendChild(o0);
