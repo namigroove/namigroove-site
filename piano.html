@@ -560,6 +560,10 @@ header.top .logo{flex:none}
     <details><summary>コード名や押さえる鍵盤を調べられますか?</summary><p>「コードを調べる」で、コード名を選ぶと、鍵盤に押さえる場所を出して鳴らします。ネオソウル・ジャズ・ボサノバなどのコード進行集もあります。</p></details>
     <details><summary>演奏を録音して保存できますか?</summary><p>できます。演奏をMP3かWAVで保存できて、弾いた鍵盤はMIDIファイルでも保存できます。録音はこの端末の中だけで処理します。</p></details>
   </section>
+  <section class="how ng-music ng-rel">
+    <h2>こちらもおすすめ</h2>
+    <ul><li><a href="chords.html">ギター・ベース コード表</a></li><li><a href="scales.html">スケール表</a></li><li><a href="jam.html">ジャムモード</a></li></ul>
+  </section>
   <section class="how ng-music">
     <h2>このツールを作った人の曲</h2>
     <p>コードやスケールの感覚は、曲づくりにそのままつながります。ツールで試したあとは、なみぐる(ボカロP・サックスDJ)の曲でも聴いてみてください。</p>
@@ -1680,7 +1684,7 @@ document.addEventListener("click",e=>{for(const [sel,name] of T){const el=e.targ
 <script>/* オフライン対応(一度開いたツールは電波がなくても使える) */
 if("serviceWorker" in navigator&&!/translate\.goog$/.test(location.hostname)){addEventListener("load",()=>{const gh=/github\.io$/.test(location.hostname);navigator.serviceWorker.register(gh?"sw.js":"/tools/sw.js",{scope:gh?"./":"/tools/"}).catch(()=>{});});}
 </script>
-<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=8"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=9"></script>
 <script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
 </body>
 </html>

@@ -359,6 +359,10 @@ header.top .logo{flex:none}
     <details><summary>判定の基準は?</summary><p>1打ごとに、PERFECT(±15ms以内)・GREAT(±40ms以内)・GOOD(±80ms以内)・MISSで判定します。</p></details>
     <details><summary>Bluetoothイヤホンだとズレますか?</summary><p>音が遅れて届くことがあるので、「自動で測る」で端末の遅れを補正できます。補正値はこの端末に保存されます。</p></details>
   </section>
+  <section class="how ng-music ng-rel">
+    <h2>こちらもおすすめ</h2>
+    <ul><li><a href="drums.html">ドラムパッド</a></li><li><a href="tuner.html">チューナー&amp;メトロノーム</a></li><li><a href="ear.html">耳トレ</a></li></ul>
+  </section>
   <section class="how ng-music">
     <h2>このツールを作った人の曲</h2>
     <p>テンポやリズムを確かめたあとは、なみぐる(ボカロP・サックスDJ)のダンスミュージックも聴いてみてください。</p>
@@ -529,7 +533,7 @@ document.addEventListener("click",e=>{for(const [sel,name] of T){const el=e.targ
 if("serviceWorker" in navigator&&!/translate\.goog$/.test(location.hostname)){addEventListener("load",()=>{const gh=/github\.io$/.test(location.hostname);navigator.serviceWorker.register(gh?"sw.js":"/tools/sw.js",{scope:gh?"./":"/tools/"}).catch(()=>{});});}
 </script>
 <script src="https://namigroove.github.io/namigroove-site/favs.js?v=4"></script>
-<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=8"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=9"></script>
 <script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
 </body>
 </html>

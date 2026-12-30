@@ -263,6 +263,7 @@ header.top .logo{flex:none}
   <p>幸いなことに、私は普段から楽曲制作のご依頼をたくさんいただいています。本業で得た収益をこの場所に再投資したいと考えているので、ツールを有料化してマネタイズしようという考えは最初からありません。</p>
   <p>だけど、理由はそれだけではありません。</p>
 
+  <p>掲載: <a href="https://realsound.jp/tech/2026/11/post-2593928.html" target="_blank" rel="noopener">リアルサウンドテック「ボカロPが公式サイトに実装した“ブラウザ音楽ツール”が話題に 本人に聞く制作背景と「問題意識」」</a></p>
   <h2>1. クリーンなDTMの原体験を作りたい</h2>
   <p>私自身、『メイドイン俺』や『バンブラ』みたいなゲームで遊んでいたことがDTMを始めるきっかけでした。</p>
   <p>ネット上には今でも割れDAWのようなグレーな入り口が散見されますが、DTMの第一歩はもっとクリーンで、手軽であるべきです。インストールも登録もいらず、ブラウザを開けばすぐ音が鳴る。あの頃のゲーム感覚で遊んでいるうちに、自然と音楽の仕組みが身につく場所を作りたいと思いました。</p>
@@ -324,7 +325,7 @@ document.addEventListener("click",e=>{for(const [sel,name] of T){const el=e.targ
 if("serviceWorker" in navigator&&!/translate\.goog$/.test(location.hostname)){addEventListener("load",()=>{const gh=/github\.io$/.test(location.hostname);navigator.serviceWorker.register(gh?"sw.js":"/tools/sw.js",{scope:gh?"./":"/tools/"}).catch(()=>{});});}
 </script>
 <script src="https://namigroove.github.io/namigroove-site/favs.js?v=4"></script>
-<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=8"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=9"></script>
 <script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
 </body>
 </html>

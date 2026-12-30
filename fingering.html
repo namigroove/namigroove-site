@@ -288,6 +288,10 @@ header.top .logo{flex:none}
     <details><summary>替え指やフラジオも載っていますか?</summary><p>替え指のほか、フラジオ・アルティッシモの代表例も載っています。音を聴いて確かめることもできます。</p></details>
     <details><summary>実音と楽譜の音名は何が違いますか?</summary><p>大きく出ている音名は実音(ピアノと同じ高さ)で、小さく出ているのが、その楽器の楽譜での音名(記譜音)です。楽器を切り替えると対応が変わります。</p></details>
   </section>
+  <section class="how ng-music ng-rel">
+    <h2>こちらもおすすめ</h2>
+    <ul><li><a href="brass.html">金管楽器運指表</a></li><li><a href="tuner.html">チューナー&amp;メトロノーム</a></li><li><a href="scales.html">スケール表</a></li></ul>
+  </section>
   <section class="how ng-music">
     <h2>このツールを作った人の曲</h2>
     <p>なみぐる(ボカロP・サックスDJ)はサックスも吹きます。サックスの入った曲も、聴いてみてください。</p>
@@ -390,7 +394,7 @@ document.addEventListener("click",e=>{for(const [sel,name] of T){const el=e.targ
 if("serviceWorker" in navigator&&!/translate\.goog$/.test(location.hostname)){addEventListener("load",()=>{const gh=/github\.io$/.test(location.hostname);navigator.serviceWorker.register(gh?"sw.js":"/tools/sw.js",{scope:gh?"./":"/tools/"}).catch(()=>{});});}
 </script>
 <script src="https://namigroove.github.io/namigroove-site/favs.js?v=4"></script>
-<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=8"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=9"></script>
 <script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
 </body>
 </html>

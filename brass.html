@@ -298,6 +298,10 @@ header.top .logo{flex:none}
     <details><summary>どの金管楽器に対応していますか?</summary><p>トランペット、ホルン、トロンボーン、ユーフォニアム、チューバに対応しています。トロンボーンは1〜7のポジションで表示し、Fアタッチメントつきも選べます。</p></details>
     <details><summary>大きい音名と小さい音名は何が違いますか?</summary><p>大きく出ているのが実音(ピアノと同じ高さ)で、小さく出ているのが、その楽器の楽譜での音名(記譜音)です。</p></details>
   </section>
+  <section class="how ng-music ng-rel">
+    <h2>こちらもおすすめ</h2>
+    <ul><li><a href="fingering.html">木管楽器運指表</a></li><li><a href="tuner.html">チューナー&amp;メトロノーム</a></li><li><a href="scales.html">スケール表</a></li></ul>
+  </section>
   <section class="how ng-music">
     <h2>このツールを作った人の曲</h2>
     <p>なみぐる(ボカロP・サックスDJ)はサックスも吹きます。サックスの入った曲も、聴いてみてください。</p>
@@ -402,7 +406,7 @@ document.addEventListener("click",e=>{for(const [sel,name] of T){const el=e.targ
 if("serviceWorker" in navigator&&!/translate\.goog$/.test(location.hostname)){addEventListener("load",()=>{const gh=/github\.io$/.test(location.hostname);navigator.serviceWorker.register(gh?"sw.js":"/tools/sw.js",{scope:gh?"./":"/tools/"}).catch(()=>{});});}
 </script>
 <script src="https://namigroove.github.io/namigroove-site/favs.js?v=4"></script>
-<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=8"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=9"></script>
 <script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
 </body>
 </html>

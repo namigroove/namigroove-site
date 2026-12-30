@@ -349,6 +349,10 @@ header.top .logo{flex:none}
     <details><summary>カポを付けた場合も調べられますか?</summary><p>できます。順引きではその形で押さえると鳴るコード、逆引きでは実際に鳴るコード名を表示します。</p></details>
     <details><summary>ベースのコード表やおしゃれなコードもありますか?</summary><p>ベースは指板の上にコードの構成音を色分けで出します。M9・m11・13・7(♯9)などのおしゃれコードの定番フォームと、ネオソウル・ジャズ・ボサノバなどのコード進行集もあります。</p></details>
   </section>
+  <section class="how ng-music ng-rel">
+    <h2>こちらもおすすめ</h2>
+    <ul><li><a href="scales.html">スケール表</a></li><li><a href="piano.html">ピアノ</a></li><li><a href="jam.html">ジャムモード</a></li></ul>
+  </section>
   <section class="how ng-music">
     <h2>このツールを作った人の曲</h2>
     <p>コードやスケールの感覚は、曲づくりにそのままつながります。ツールで試したあとは、なみぐる(ボカロP・サックスDJ)の曲でも聴いてみてください。</p>
@@ -831,7 +835,7 @@ document.addEventListener("click",e=>{for(const [sel,name] of T){const el=e.targ
 <script>/* オフライン対応(一度開いたツールは電波がなくても使える) */
 if("serviceWorker" in navigator&&!/translate\.goog$/.test(location.hostname)){addEventListener("load",()=>{const gh=/github\.io$/.test(location.hostname);navigator.serviceWorker.register(gh?"sw.js":"/tools/sw.js",{scope:gh?"./":"/tools/"}).catch(()=>{});});}
 </script>
-<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=8"></script>
+<script src="https://namigroove.github.io/namigroove-site/nami-i18n.js?v=9"></script>
 <script>addEventListener("load",function(){setTimeout(function(){var i=document.querySelector(".logo img[data-anim]");if(!i)return;var a=new Image();a.onload=function(){i.src=a.src};a.src=i.getAttribute("data-anim")},600)})</script>
 </body>
 </html>
