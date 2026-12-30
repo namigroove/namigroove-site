@@ -16,6 +16,17 @@ const TO_EMDASH = [
   /^\/_emdash\/api\/media\/file\//, // R2に上げた画像・ファイルの配信(管理画面 /_emdash/admin は通さない)
 ];
 
+// WordPress時代のURLで、今は404になるものを近いページへ301で送る(Search Consoleの404一覧から)
+const OLD_URLS = [
+  [/^\/tools\/about\.html$/, "/tools/about/"],
+  [/^\/movie\/+page\/\d+\/?$/, "/movie/"],
+  [/^\/music\/+page\/\d+\/?$/, "/music/"],
+  [/^\/page\/\d+\/?$/, "/posts/"],
+  [/^\/category\/(information|diary|knowhow|mynewgear)(\/page\/\d+)?\/?$/, "/posts/"],
+  [/^\/category\/whois\/?$/, "/works/"],
+  [/^\/history\/?$/, "/works/"],
+];
+
 // EmDashで記事を公開・保存したときに呼ばれる受け口。GitHubに「作品一覧を作り直して」と知らせる。
 //  呼び出し: POST https://www.namigroove.com/hooks/works-sync?key=<HOOK_KEY>
 //  必要な秘密の値(wrangler secret put): HOOK_KEY(受け口の合言葉)、GH_TOKEN(GitHubの細かい権限のトークン。Contents: Read and write)
@@ -70,6 +81,8 @@ export default {
     const url = new URL(request.url);
     if (request.method === "POST" && url.pathname === "/hooks/works-sync") return worksSync(request, env);
     if (request.method !== "GET" && request.method !== "HEAD") return fetch(request);
+    const old = OLD_URLS.find(([r]) => r.test(url.pathname));
+    if (old) return Response.redirect(new URL(old[1], url).href, 301);
     if (!TO_EMDASH.some((r) => r.test(url.pathname))) return fetch(request);
     try {
       const res = await env.BLOG.fetch(request.clone());
