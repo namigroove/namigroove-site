@@ -25,6 +25,7 @@ const OLD_URLS = [
   [/^\/category\/(information|diary|knowhow|mynewgear)(\/page\/\d+)?\/?$/, "/posts/"],
   [/^\/category\/whois\/?$/, "/works/"],
   [/^\/history\/?$/, "/works/"],
+  [/^\/archive\/?$/, "/"], // 旧トップ
 ];
 
 // EmDashで記事を公開・保存したときに呼ばれる受け口。GitHubに「作品一覧を作り直して」と知らせる。
