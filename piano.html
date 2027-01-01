@@ -1090,8 +1090,10 @@ segInit($("instSeg"),"i",inst,v=>{bassOct(v);inst=v;siLoad(v);if(v==="piano")psL
 /* 音色のジャンル:選んだジャンルの音色だけ並べる */
 if(!document.querySelector('#instSeg [data-i="'+inst+'"]'))inst="piano";
 let instCat=(document.querySelector('#instSeg [data-i="'+inst+'"]')||{dataset:{c:"key"}}).dataset.c;
-function instCatView(){[...$("instCat").children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===instCat)));[...$("instSeg").children].forEach(b=>b.hidden=b.dataset.c!==instCat);}
+function instCatView(){[...$("instCat").children].forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.c===instCat)));[...$("instSeg").children].forEach(b=>b.hidden=b.dataset.c!==instCat||b.dataset.i==="chip");} /* ゲーム機はチップチューンだけなので、ボタンは出さず波形を直接並べる */
 $("instCat").addEventListener("click",e=>{const b=e.target.closest("button[data-c]");if(!b)return;instCat=b.dataset.c;instCatView();
+if(instCat==="game")$("instSeg").querySelector('[data-i="chip"]').click();
+else if(inst==="chip")$("chipRow").hidden=instCat!=="game";
 if(inst==="piano")setTimeout(psLoad,800);else if(SI[inst])setTimeout(()=>siLoad(inst),800);});
 instCatView();
 let chipWave=store.get("pianoChipWave","sq25");if(!["sq50","sq25","sq12","tri","saw"].includes(chipWave))chipWave="sq25";
