@@ -158,9 +158,12 @@ NamiI18n.add({
 "進行のジャンル": "Progression genre",
 "進行の☆を押すと、ここに集まります(ピアノ・コード表・ジャムモードで共通)。": "Press ☆ on a progression and it will be collected here (shared with Piano, Chord chart and Jam mode).",
 "鍵盤の下の方をタップすると強く、上の方だと弱く鳴ります。スマホでは複数の指で和音も弾けます。": "Tap the lower part of a key to play it strongly, the upper part softly. On a phone you can play chords with several fingers.",
+"ベース": "Bass",
+"エレキベース": "Electric bass",
+"スラップベース": "Slap bass",
 "エレピの録音は": "The electric piano uses recordings from",
 "(Jeffrey Learman/": "(Jeffrey Learman / ",
-"、切り出して使用)、木管・ストリングス・マリンバは VSCO 2 Community Edition(CC0)、クラビは FluidR3_GM(Frank Wen/MIT)です。": ", trimmed). Woodwinds, strings and marimba come from VSCO 2 Community Edition (CC0); clav from FluidR3_GM (Frank Wen / MIT).",
+"、切り出して使用)、木管・ストリングス・マリンバは VSCO 2 Community Edition(CC0)、エレキベースは Growlybass(Karoryfer/CC0)、スラップベースとクラビは FluidR3_GM(Frank Wen/MIT)です。": ", trimmed). Woodwinds, strings and marimba come from VSCO 2 Community Edition (CC0); electric bass from Growlybass (Karoryfer / CC0); slap bass and clav from FluidR3_GM (Frank Wen / MIT).",
 "ピアノの音色は、Salamander Grand Piano(Alexander Holm/": "The piano sound uses recordings of the Salamander Grand Piano (Alexander Holm / ",
 ")の録音を使っています。読み込みが終わるまでは合成のピアノで鳴ります。": "). Until loading finishes, a synthesized piano plays.",
 "サンプラー:音色で「サンプル」を選んで、音声ファイルを読み込むか録音すると、その音を鍵盤の高さで鳴らせます。元の音程は自動で推定します(ずれていたら −/＋ で直せます)。「エフェクト」を開くと、ピッチ(±2オクターブ)・テープストップ(弾くたびに止まるように減速)・ルーズ(弾くたびにピッチがランダムにずれる)・逆再生をかけられます。音はこの端末のブラウザの中だけに保存され、どこにも送信されません。": "Sampler: choose “Sample” as the sound, then load an audio file or record, and that sound plays at the pitch of each key. The original pitch is estimated automatically (fix it with −/＋ if it is off). Open “Effects” to apply pitch (±2 octaves), tape stop (slows down to a stop each note), loose (the pitch drifts randomly each note) and reverse. Sounds are stored only in this device's browser and are never uploaded.",
@@ -174,10 +177,10 @@ NamiI18n.add({
 "チューニングには": "For tuning, try the ",
 "、リズムには": ", and for rhythm, try the ",
 "ブラウザで弾けるピアノはありますか?": "Is there a piano I can play in my browser?",
-"このページのピアノは、ブラウザで弾けます。スマホでは複数の指で和音も弾けます。22の音色と、MIDIキーボードに対応しています。": "The piano on this page can be played in your browser. On a phone you can play chords with several fingers. It has 22 sounds and supports MIDI keyboards.",
+"このページのピアノは、ブラウザで弾けます。スマホでは複数の指で和音も弾けます。24の音色と、MIDIキーボードに対応しています。": "The piano on this page can be played in your browser. On a phone you can play chords with several fingers. It has 24 sounds and supports MIDI keyboards.",
 "コード名や押さえる鍵盤を調べられますか?": "Can I look up chord names and which keys to press?",
 "「コードを調べる」で、コード名を選ぶと、鍵盤に押さえる場所を出して鳴らします。ネオソウル・ジャズ・ボサノバなどのコード進行集もあります。": "In “Look up a chord”, choose a chord name and the keys to press are shown and played. There are also progression collections in neo-soul, jazz, bossa nova and more.",
 "演奏を録音して保存できますか?": "Can I record my playing and save it?",
 "できます。演奏をMP3かWAVで保存できて、弾いた鍵盤はMIDIファイルでも保存できます。録音はこの端末の中だけで処理します。": "Yes. You can save your playing as MP3 or WAV, and the keys you played can also be saved as a MIDI file. Recording is processed only on this device.",
-"ブラウザで弾ける無料のピアノ。和音のコード名表示、M9・m11などのおしゃれコードの順引き、ネオソウル・ジャズ・ボサノバ・アニソンなどのコード進行集(MIDI書き出し・共有リンク対応)、22の音色、サンプラー、録音、MIDIキーボード対応。": "A free piano you can play in your browser. Shows chord names, looks up stylish chords such as M9 and m11, includes progression collections for neo-soul, jazz, bossa nova and anime songs (with MIDI export and share links), 22 sounds, a sampler, recording and MIDI keyboard support."
+"ブラウザで弾ける無料のピアノ。和音のコード名表示、M9・m11などのおしゃれコードの順引き、ネオソウル・ジャズ・ボサノバ・アニソンなどのコード進行集(MIDI書き出し・共有リンク対応)、24の音色、サンプラー、録音、MIDIキーボード対応。": "A free piano you can play in your browser. Shows chord names, looks up stylish chords such as M9 and m11, includes progression collections for neo-soul, jazz, bossa nova and anime songs (with MIDI export and share links), 24 sounds, a sampler, recording and MIDI keyboard support."
 });

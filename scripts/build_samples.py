@@ -5,6 +5,7 @@
   vd/    https://github.com/sfzinstruments/virtuosity_drums   (CC0)
   vsco/  https://github.com/sgossner/VSCO-2-CE                (CC0)
   rh/    https://github.com/sfzinstruments/jlearman.jRhodes3c (CC BY 4.0)
+  karoryfer.growlybass/ https://github.com/sfzinstruments/karoryfer.growlybass (CC0)
   FluidR3_GM.sf2 は Debian の fluid-soundfont-gm               (MIT)
 必要なもの: ffmpeg, fluidsynth, numpy, mido
 """
@@ -178,13 +179,24 @@ def spaced(files, step):
     return out
 
 
+def onset(x, frac):
+    """立ち上がりがゆっくりな録音を、音量が伸びている時の frac 倍になる所から始める(弾いてすぐ鳴るように)"""
+    env = np.sqrt(np.convolve(x.astype(np.float64) ** 2, np.ones(441) / 441, "same"))
+    level = np.median(env[SR:3 * SR])
+    start = max(0, int(np.argmax(env > level * frac)) - int(0.008 * SR))
+    y = x[start:].copy()
+    n = int(0.008 * SR)
+    y[:n] *= np.linspace(0, 1, n)
+    return y
+
+
 def instrument(name, sources, loop, maxlen, tune=True):
     meta = []
     seen = set()
     for midi, x in sources:
         x = trim(x, th=0.02 if loop else 0.01)
-        if name == "strings":  # ゆっくり立ち上がる録音なので、弾いてすぐ鳴るように頭を詰める
-            x = trim(x, th=0.15, pre=0.03)
+        if loop:
+            x = onset(x, 0.55)
         if tune:
             cents = tuning(x, midi)
             if abs(cents) > 3:  # ずれている分は、速さを少し変えて直す
@@ -232,6 +244,16 @@ def rhodes():
     return out
 
 
+def growly():
+    """指弾き(ピック)のエレキベース。ファイル名の音は、鳴っている高さより1オクターブ上の書き方"""
+    flat = {"c": 0, "db": 1, "e": 4, "eb": 3, "gb": 6, "a": 9}
+    out = []
+    for f in glob.glob(f"{SRC}/karoryfer.growlybass/sustain/*_f_rr1.wav"):
+        m = re.match(r"([a-g]b?)(\d)_", os.path.basename(f))
+        out.append((12 * (int(m.group(2)) + 1) + flat[m.group(1)] - 12, load(f)))
+    return out
+
+
 def main():
     kit()
     gm = lambda prog, notes, dur: [(m, render([(m, 0)], program=prog, dur=dur)) for m in notes]
@@ -246,6 +268,9 @@ def main():
                               [s for s in files_of("Strings/Cello Section/susvib", "*_v1_1.wav", 4) if s[0] < 55]
                               + [s for s in files_of("Strings/Violin Section/susVib", "*_v1.wav", 4) if s[0] >= 55],
                               True, 3.4),
+        "ebass": instrument("ebass", growly(), False, 3.5),
+        # スラップ:低い音は親指で叩く音、高い音は指ではじく音(プル)
+        "slap": instrument("slap", [(m, render([(m, 0)], program=36 if m < 48 else 37, dur=2.5, vel=112)) for m in range(28, 68, 3)], False, 2.2, tune=False),
         "marimba": instrument("marimba", files_of("Percussion/Marimba", "*_loud_01.wav", 1), False, 2.5),
     }
     with open(f"{OUT}/inst/map.json", "w") as f:
