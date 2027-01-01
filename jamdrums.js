@@ -42,12 +42,23 @@ var ST={
  "jazz":{g:"soul",n:"ジャズ(スウィング)",sw:1,y:"x...x.x.x...x.x.",f:"....x.......x...",k:"x...............",keys:[[0,3],[6,4]],walk:1}
 };
 var GN=[["std","定番"],["dance","ダンス・クラブ"],["soul","ソウル・ジャズ・ヒップホップ"],["net","ネット・DTM"],["latin","ラテン・ワールド"],["odd","3拍子・変拍子"]];
+/* 生ドラムの録音(Virtuosity Drums/CC0。クラップは FluidR3_GM/MIT)。ダンス・ネット系のリズム以外で使う。読み込むまでは合成の音 */
+var BASE="https://namigroove.github.io/namigroove-site/audio/kit/";
+var FILE={k:"kick",s:"snare",h:"chh",o:"ohh",r:"rim",c:"clap",y:"ride",f:"phh",x:"crash",b:"tamb",w:"cow",z:"shk",t:"conl",u:"conh"};
+var GAIN={k:1.18,s:0.72,h:0.42,o:0.6,r:0.42,c:0.24,y:0.71,f:0.08,x:0.17,b:0.06,w:0.75,z:0.07,t:0.72,u:0.54};
+var BUS={s:"S",r:"S",c:"S",h:"M",o:"M",y:"M",f:"M",x:"M",b:"M",z:"M"};
+var buf={},loading=false;
+function load(){if(loading)return;loading=true;var dc;try{dc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,44100);}catch(e){return;}
+  Object.keys(FILE).forEach(function(d){fetch(BASE+FILE[d]+".mp3").then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})
+    .then(function(ab){return new Promise(function(res,rej){var p=dc.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej);});}).then(function(b){buf[d]=b;}).catch(function(){loading=false;});});}
+/* g=リズムのジャンル。ダンス・ネット系は電子的な音(合成)のままにする */
+function useStyle(S){api.real=!(S&&(S.g==="dance"||S.g==="net"));if(api.real)load();}
 function voices(A){
 const env=(t,pk,dec,att)=>{const g=A.ac().createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(pk,t+(att||0.002));g.gain.setTargetAtTime(0.0001,t+(att||0.002),dec);g.connect(A.D());return g;};
 const envM=(t,pk,dec,att)=>{const g=A.ac().createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(pk,t+(att||0.002));g.gain.setTargetAtTime(0.0001,t+(att||0.002),dec);g.connect(A.M());return g;};
 const envS=(t,pk,dec,att)=>{const g=A.ac().createGain();g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(pk,t+(att||0.002));g.gain.setTargetAtTime(0.0001,t+(att||0.002),dec);g.connect(A.S());return g;};
 const nz=(t,dur,dest,type,f,q)=>{const s=A.ac().createBufferSource(),b=A.ac().createBiquadFilter();s.buffer=A.noise();b.type=type;b.frequency.value=f;if(q)b.Q.value=q;s.connect(b);b.connect(dest);s.start(t,Math.random()*0.5);s.stop(t+dur);};
-return {
+var syn={
  k(t,v){const o=A.ac().createOscillator();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(48,t+0.09);o.connect(env(t,0.9*v,0.18));o.start(t);o.stop(t+0.8);},
  s(t,v){const o=A.ac().createOscillator();o.type="triangle";o.frequency.setValueAtTime(210,t);o.frequency.exponentialRampToValueAtTime(180,t+0.03);o.connect(env(t,0.25*v,0.05));o.start(t);o.stop(t+0.3);nz(t,0.3,envS(t,0.26*v,0.07),"highpass",1600);},
  h(t,v){nz(t,0.08,envM(t,0.09*v,0.02),"highpass",6500);},
@@ -63,11 +74,16 @@ return {
  t(t,v){const o=A.ac().createOscillator();o.frequency.setValueAtTime(205,t);o.frequency.exponentialRampToValueAtTime(185,t+0.08);o.connect(env(t,0.32*v,0.12));o.start(t);o.stop(t+0.6);nz(t,0.02,env(t,0.06*v,0.008),"bandpass",2500,1);},
  u(t,v){const o=A.ac().createOscillator();o.frequency.setValueAtTime(320,t);o.frequency.exponentialRampToValueAtTime(295,t+0.06);o.connect(env(t,0.28*v,0.09));o.start(t);o.stop(t+0.5);nz(t,0.02,env(t,0.06*v,0.008),"bandpass",3000,1);}
 };
+var out={};
+Object.keys(syn).forEach(function(d){out[d]=function(t,v){
+  if(!api.real||!buf[d])return syn[d](t,v);
+  var src=A.ac().createBufferSource(),g=A.ac().createGain();src.buffer=buf[d];g.gain.value=v*GAIN[d];src.connect(g);g.connect((BUS[d]==="M"?A.M:BUS[d]==="S"?A.S:A.D)());src.start(t);};});
+return out;
 }
 /* ac と出口だけ渡せば使えるかんたん版:金物とスネアの高域を丸めるフィルターも中で作る */
 function simple(ac,dest){var nb=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=nb.getChannelData(0);for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   var m=ac.createBiquadFilter();m.type="lowpass";m.frequency.value=7800;m.Q.value=0.5;m.connect(dest);
   var s=ac.createBiquadFilter();s.type="lowpass";s.frequency.value=6000;s.Q.value=0.5;s.connect(dest);
   return voices({ac:function(){return ac;},noise:function(){return nb;},D:function(){return dest;},M:function(){return m;},S:function(){return s;}});}
-window.NamiDrums={ST:ST,GN:GN,voices:voices,simple:simple,KEYS:["k","s","h","o","r","c","y","f","x","b","w","z","t","u"]};
+var api=window.NamiDrums={real:false,useStyle:useStyle,ST:ST,GN:GN,voices:voices,simple:simple,KEYS:["k","s","h","o","r","c","y","f","x","b","w","z","t","u"]};
 })();

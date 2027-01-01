@@ -277,7 +277,7 @@ header.top .logo{flex:none}
 @media (max-width:340px){header.top .logo img{height:20px}header.top nav.main{gap:7px}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"オンラインドラムパッド&リズムマシン(808・909・チップチューン)","url":"https://www.namigroove.com/tools/drums/","description":"ブラウザで叩ける無料のドラムパッド&リズムマシン。808・909風キット、16ステップのシーケンサー、スウィング、サンプラー、演奏の録音(MP3・WAV)、PCキーボード・MIDIパッド対応。","applicationCategory":"MultimediaApplication","applicationSubCategory":"音楽ツール","operatingSystem":"Windows, macOS, iOS, Android(Webブラウザ)","browserRequirements":"JavaScriptが有効なブラウザ","inLanguage":"ja","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"featureList":["16パッド","808・909風キット","16ステップシーケンサー","サンプラー","演奏の録音","MIDI対応"],"author":{"@type":"Person","name":"なみぐる","alternateName":"namigroove","url":"https://www.namigroove.com/"},"image":"https://namigroove.github.io/namigroove-site/img/ogp-tools-2.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"なみぐる！","item":"https://www.namigroove.com/"},{"@type":"ListItem","position":2,"name":"ツール","item":"https://www.namigroove.com/tools/"},{"@type":"ListItem","position":3,"name":"オンラインドラムパッド&リズムマシン(808・909・チップチューン)","item":"https://www.namigroove.com/tools/drums/"}]}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ブラウザで叩けるドラムパッドはありますか?","acceptedAnswer":{"@type":"Answer","text":"このページのドラムパッドは、808・909風のキットとファミコン風のチップチューンキットを叩けます。16ステップのシーケンサーで、ビートも組めます。"}},{"@type":"Question","name":"演奏を録音して保存できますか?","acceptedAnswer":{"@type":"Answer","text":"できます。パッドやシーケンサーの音を、そのままMP3かWAVで保存できます。叩いた演奏やパターンは、MIDIファイルでも保存できます。"}},{"@type":"Question","name":"自分の音に差し替えられますか?","acceptedAnswer":{"@type":"Answer","text":"サンプラーで、パッドごとに好きな音に差し替えられます。読み込んだ音はこの端末のブラウザの中だけに保存され、どこにも送信されません。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"ブラウザで叩けるドラムパッドはありますか?","acceptedAnswer":{"@type":"Answer","text":"このページのドラムパッドは、808・909風のキット、生ドラムのキット、ファミコン風のチップチューンキットを叩けます。16ステップのシーケンサーで、ビートも組めます。"}},{"@type":"Question","name":"演奏を録音して保存できますか?","acceptedAnswer":{"@type":"Answer","text":"できます。パッドやシーケンサーの音を、そのままMP3かWAVで保存できます。叩いた演奏やパターンは、MIDIファイルでも保存できます。"}},{"@type":"Question","name":"自分の音に差し替えられますか?","acceptedAnswer":{"@type":"Answer","text":"サンプラーで、パッドごとに好きな音に差し替えられます。読み込んだ音はこの端末のブラウザの中だけに保存され、どこにも送信されません。"}}]}</script>
 </head>
 <body>
 
@@ -304,7 +304,7 @@ header.top .logo{flex:none}
 
   <section class="panel dr-panel" aria-label="ドラムパッド">
     <div class="dr-top">
-      <label class="kit-sel">キット <select id="kitSel" class="sel" aria-label="キット"><option value="808">808</option><option value="909">909</option><option value="chip">チップ</option></select></label>
+      <label class="kit-sel">キット <select id="kitSel" class="sel" aria-label="キット"><option value="808">808</option><option value="909">909</option><option value="ac">生ドラム</option><option value="chip">チップ</option></select></label>
       <span class="dr-sel" id="selName">キック</span>
     </div>
     <div class="dr-vr" id="drVr">
@@ -440,6 +440,7 @@ header.top .logo{flex:none}
   <section class="how">
     <h2>使い方のメモ</h2>
     <ul>
+      <li>「生ドラム」キットは Virtuosity Drums(CC0)の録音です(クラップは FluidR3_GM/MIT)。スナップと808ベースは808の音で鳴ります。</li>
       <li>パッドは真ん中を叩くと強く、端だと弱く鳴ります。スマホでは複数の指で同時に叩けます。</li>
       <li>シーケンサーは、パッドを叩いて音を選んでから、下のマスをタップして打ち込みます。「● 打ち込み」をオンにして再生中にパッドを叩くと、そのまま打ち込めます。</li>
       <li>サンプラー:パッドを選んで「ファイルから読み込む」か「録音」で、そのパッドの音を好きな音に差し替えられます。頭の無音は自動でカットします。読み込んだ音はこの端末のブラウザの中だけに保存され、どこにも送信されません。「エフェクト」を開くと、パッドごとに音量(0〜150%)・ピッチ(±2オクターブ)・テープストップ(鳴らすたびに止まるように減速)・ルーズ(鳴らすたびにピッチがランダムにずれる)・逆再生をかけられます。内蔵の音にも、差し替えた音にも効きます。</li>
@@ -454,7 +455,7 @@ header.top .logo{flex:none}
 
   <section class="faq">
     <h2>よくある質問</h2>
-    <details><summary>ブラウザで叩けるドラムパッドはありますか?</summary><p>このページのドラムパッドは、808・909風のキットとファミコン風のチップチューンキットを叩けます。16ステップのシーケンサーで、ビートも組めます。</p></details>
+    <details><summary>ブラウザで叩けるドラムパッドはありますか?</summary><p>このページのドラムパッドは、808・909風のキット、生ドラムのキット、ファミコン風のチップチューンキットを叩けます。16ステップのシーケンサーで、ビートも組めます。</p></details>
     <details><summary>演奏を録音して保存できますか?</summary><p>できます。パッドやシーケンサーの音を、そのままMP3かWAVで保存できます。叩いた演奏やパターンは、MIDIファイルでも保存できます。</p></details>
     <details><summary>自分の音に差し替えられますか?</summary><p>サンプラーで、パッドごとに好きな音に差し替えられます。読み込んだ音はこの端末のブラウザの中だけに保存され、どこにも送信されません。</p></details>
   </section>
@@ -597,7 +598,18 @@ const CHIP={
   shk(t,v){cNz(t,0.08,0.6,"long",cLp(5500,cEnv(t,0.17*v,0.08)));},
   cow(t,v){const g=cEnv(t,0.26*v,0.14);cOsc("p50",t,0.14,540,540,g);cOsc("p50",t,0.14,800,800,g);}
 };
-const snd=id=>kit==="chip"&&CHIP[id]?CHIP[id]:SND[id];
+/* ===== 生ドラムのキット:録音(Virtuosity Drums/CC0。クラップは FluidR3_GM/MIT)。読み込むまで・録音がないパッドは808の音 ===== */
+const AC_BASE="https://namigroove.github.io/namigroove-site/audio/kit/";
+const AC_G={kick:1.18,snare:1.13,rim:0.77,chh:0.98,ohh:1.71,ride:1.54,crash:0.31,tomh:1.45,tomm:1.4,toml:1.36,tamb:0.32,shk:0.51,cow:0.7,clap:0.81};
+const acBuf={};let acLoading=false;
+function acLoad(){if(acLoading)return;acLoading=true;let dc;try{dc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,44100);}catch(e){return;}
+  Object.keys(AC_G).forEach(id=>{fetch(AC_BASE+id+".mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();})
+    .then(ab=>new Promise((res,rej)=>{const p=dc.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej);})).then(b=>{acBuf[id]=b;}).catch(()=>{acLoading=false;});});}
+function acPlay(id,t,v){const s=ac.createBufferSource(),g=ac.createGain();s.buffer=acBuf[id];g.gain.value=v*AC_G[id];s.connect(g);g.connect(comp);
+  if((id==="chh"||id==="ohh")&&ohhGain){ohhGain.gain.cancelScheduledValues(t);ohhGain.gain.setTargetAtTime(0.0001,t,0.006);ohhGain=null;} /* ハイハットを閉じると、開いた音は止まる */
+  if(id==="ohh")ohhGain=g;
+  s.start(t);}
+const snd=id=>kit==="chip"&&CHIP[id]?CHIP[id]:kit==="ac"&&acBuf[id]?(t,v)=>acPlay(id,t,v):SND[id];
 /* サンプラーで差し替えた音 */
 const samples={};
 /* パッドごとのピッチ(半音。スライダーで変える) */
@@ -651,7 +663,7 @@ let rvNode=null;function rvBus(){if(rvNode&&rvNode.context===ac)return rvNode;co
   const cv=ac.createConvolver();cv.buffer=b;const lp=ac.createBiquadFilter();lp.type="lowpass";lp.frequency.value=6000;cv.connect(lp);lp.connect(comp);return rvNode=cv;}
 /* 内蔵の音にエフェクトをかけるため、1度だけ裏で録音してバッファにする(キットごと) */
 const built={},BLEN={kick:1.5,sub:2.7,crash:3.2,ride:2.7,ohh:1.5,tomh:1.3,tomm:1.3,toml:1.3};
-function renderBuilt(id){const k=kit+":"+id;if(built[k])return built[k];audio();const rec={};built[k]=rec;
+function renderBuilt(id){if(kit==="ac"&&acBuf[id])return {buffer:acBuf[id],offset:0,gain:AC_G[id]*1.25};const k=kit+":"+id;if(built[k])return built[k];audio();const rec={};built[k]=rec;
   try{const sr=ac.sampleRate,off=new OfflineAudioContext(1,Math.ceil(sr*(BLEN[id]||0.8)),sr),nb=off.createBuffer(1,noiseBuf.length,sr);nb.getChannelData(0).set(noiseBuf.getChannelData(0));
     const sv=[ac,comp,noiseBuf,ohhGain];ac=off;comp=off.createGain();comp.connect(off.destination);noiseBuf=nb;ohhGain=null;
     try{snd(id)(0,1);}finally{[ac,comp,noiseBuf,ohhGain]=sv;}
@@ -863,7 +875,7 @@ function segInit(el,key,cur,on){
   [...el.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset[key]===String(cur)));
   el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;[...el.children].forEach(x=>x.setAttribute("aria-pressed",x===b));on(b.dataset[key]);});
 }
-if(!["808","909","chip"].includes(kit))kit="808";$("kitSel").value=kit;$("kitSel").addEventListener("change",()=>{kit=$("kitSel").value;store.set("drKit",kit);play("kick",0.9);wvDraw();});
+if(!["808","909","chip","ac"].includes(kit))kit="808";if(kit==="ac")acLoad();$("kitSel").value=kit;$("kitSel").addEventListener("change",()=>{kit=$("kitSel").value;store.set("drKit",kit);if(kit==="ac")acLoad();play("kick",0.9);wvDraw();});
 
 /* MIDI */
 const GM={};PADS.forEach(p=>p.gm.forEach(n=>GM[n]=p.id));
@@ -938,7 +950,7 @@ function fxView(){wvDraw();const f=F(sel),fl=f.flt||0;document.querySelectorAll(
 function setFx(key,val){const f=fx[sel]=fx[sel]||{};if(key==="vol"?val===1:!val)delete f[key];else f[key]=val;if(!Object.keys(f).length)delete fx[sel];store.set("drumsFx",fx);fxView();if(fxActive(sel)&&!samples[sel])renderBuilt(sel);}
 const rng=(id,key,conv)=>{const el=$(id);el.addEventListener("input",()=>setFx(key,conv(+el.value)));el.addEventListener("change",()=>play(sel,0.9));};
 rng("fxFlt","flt",v=>Math.round(v));rng("fxFltQ","fq",v=>Math.round(v));rng("fxDl","dl",v=>Math.round(v));rng("fxDs","ds",v=>Math.round(v));rng("fxWah","wh",v=>Math.round(v));$("fxWahQ").addEventListener("input",()=>{const q=Math.round(+$("fxWahQ").value);setFx("whq",q===50?0:q||-1);});$("fxWahQ").addEventListener("change",()=>play(sel,0.9));$("fxWahM").addEventListener("change",()=>{const m=$("fxWahM").value;setFx("whm",m==="e"?0:m);if(!F(sel).wh)setFx("wh",60);play(sel,0.9);});$("fxDlt").addEventListener("change",()=>{setFx("dlt",$("fxDlt").value==="8"?0:$("fxDlt").value);play(sel,0.9);});rng("fxRv","rv",v=>Math.round(v));rng("fxBc","bc",v=>Math.round(v));/* 波形編集 */
-function wvBuf(){const s=samples[sel];if(s&&s.buffer)return s.buffer;if(s)return null;const b=built[kit+":"+sel];if(b&&b.buffer)return b.buffer;if($("fxBox").open&&$("wvBox").open){renderBuilt(sel);setTimeout(wvDraw,150);}return null;}
+function wvBuf(){const s=samples[sel];if(s&&s.buffer)return s.buffer;if(s)return null;const b=kit==="ac"&&acBuf[sel]?{buffer:acBuf[sel]}:built[kit+":"+sel];if(b&&b.buffer)return b.buffer;if($("fxBox").open&&$("wvBox").open){renderBuilt(sel);setTimeout(wvDraw,150);}return null;}
 function wvDraw(){const W=window.NamiWave;if(!W||!$("fxBox").open||!$("wvBox").open)return;const st=W.norm(F(sel).wv);W.draw($("wvCv"),wvBuf(),F(sel).wv);
   $("wvFi").value=st.fi;$("wvFiV").textContent=st.fi?st.fi.toFixed(2)+" 秒":"なし";$("wvFo").value=st.fo;$("wvFoV").textContent=st.fo?st.fo.toFixed(2)+" 秒":"なし";$("wvN").checked=st.n;}
 function setWv(patch,done){const W=window.NamiWave;const st=Object.assign(W.norm(F(sel).wv),patch);setFx("wv",W.isDef(st)?0:st);if(done)play(sel,0.9);}
