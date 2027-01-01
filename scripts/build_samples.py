@@ -4,10 +4,11 @@
 使い方: python3 scripts/build_samples.py 音源を置いたフォルダ
   vd/    https://github.com/sfzinstruments/virtuosity_drums   (CC0)
   vsco/  https://github.com/sgossner/VSCO-2-CE                (CC0)
-  jlearman.jRhodes3d/     https://github.com/sfzinstruments/jlearman.jRhodes3d (CC BY 4.0)
   GregSullivan.E-Pianos/  https://github.com/sfzinstruments/GregSullivan.E-Pianos (CC BY 3.0)
   g/                      https://github.com/mrbumpy409/GeneralUser-GS (GeneralUser GS License v2.0)
   karoryfer.growlybass/ https://github.com/sfzinstruments/karoryfer.growlybass (CC0)
+  mk/3/, mk/7/           Micro Keys (Meat Beats) の 03 ROADIES と 07 FASTORG を、MIDIノート名の flac に書き出したもの。
+                         許可をもらって使っている。音源は本人のPCにあり、公開されていないので別に用意する
   FluidR3_GM.sf2 は Debian の fluid-soundfont-gm               (MIT)
 必要なもの: ffmpeg, fluidsynth, numpy, mido
 """
@@ -235,17 +236,6 @@ def files_of(folder, pattern, step):
     return [(m, load(f)) for m, f in spaced(fs, step)]
 
 
-def rhodes():
-    by = {}
-    for f in glob.glob(f"{SRC}/jlearman.jRhodes3d/jRhodes3d-mono/*.flac"):
-        by.setdefault(int(re.match(r"A_(\d+)__", os.path.basename(f)).group(1)), []).append(f)
-    out = []
-    for m in sorted(by):  # 強めに弾いた層(鐘のような響きと歪みがある)
-        fs = sorted(by[m], key=lambda f: np.abs(load(f)[:SR]).max())
-        out.append((m, load(fs[int((len(fs) - 1) * 0.75)])))
-    return out
-
-
 def wurli():
     semi = {"c": 0, "db": 1, "d": 2, "eb": 3, "e": 4, "f": 5, "gb": 6, "g": 7, "ab": 8, "a": 9, "bb": 10, "b": 11}
     by = {}
@@ -266,25 +256,42 @@ def growly():
     return out
 
 
+def microkeys(program):
+    fs = glob.glob(f"{SRC}/mk/{program}/*.flac")
+    if not fs:
+        raise SystemExit("見つからない: mk/%d" % program)
+    return sorted(((int(os.path.basename(f)[:-5]), load(f)) for f in fs), key=lambda s: s[0])
+
+
+def generaluser(program, notes, dur):
+    return [(m, render([(m, 0)], program=program, dur=dur, sf=f"{SRC}/g/GeneralUser-GS.sf2")) for m in notes]
+
+
 def main():
     kit()
     gm = lambda prog, notes, dur: [(m, render([(m, 0)], program=prog, dur=dur)) for m in notes]
     meta = {
-        "epiano": instrument("epiano", rhodes(), False, 5.0, tune=False),
+        "epiano": instrument("epiano", microkeys(3), False, 5.0, tune=False),
         "wurli": instrument("wurli", wurli(), False, 4.0, tune=False),
-        "organ": instrument("organ", [(m, render([(m, 0)], program=18, dur=5.0, sf=f"{SRC}/g/GeneralUser-GS.sf2", chorus="1")) for m in range(36, 97, 6)], True, 3.4, tune=False),
+        "organ": instrument("organ", microkeys(7), True, 3.4, tune=False),
         "clav": instrument("clav", gm(7, range(36, 97, 6), 2.5), False, 2.0, tune=False),
         "flute": instrument("flute", files_of("Woodwinds/Flute/susvib", "*_v1_1.wav", 3), True, 3.4),
         "clarinet": instrument("clarinet", files_of("Woodwinds/Clarinet/susLong", "*_v2_rr1_sum.wav", 3), True, 3.4),
-        "oboe": instrument("oboe", files_of("Woodwinds/Oboe/Sus", "*_v1_Main.wav", 3), True, 3.4),
-        "bassoon": instrument("bassoon", files_of("Woodwinds/Bassoon/sus", "*_v1_1.wav", 3), True, 3.4),
+        "oboe": instrument("oboe", generaluser(68, range(58, 90, 3), 5.0), True, 3.4, tune=False),
+        "bassoon": instrument("bassoon", generaluser(70, range(34, 74, 3), 5.0), True, 3.4, tune=False),
         "strings": instrument("strings",
                               [s for s in files_of("Strings/Cello Section/susvib", "*_v1_1.wav", 4) if s[0] < 55]
                               + [s for s in files_of("Strings/Violin Section/susVib", "*_v1.wav", 4) if s[0] >= 55],
                               True, 3.4),
         "ebass": instrument("ebass", growly(), False, 3.5),
         # スラップ:低い音は親指で叩く音、高い音は指ではじく音(プル)
-        "slap": instrument("slap", [(m, render([(m, 0)], program=36 if m < 48 else 37, dur=2.5, vel=112)) for m in range(28, 68, 3)], False, 2.2, tune=False),
+        "slap": instrument("slap", [(m, render([(m, 0)], program=36 if m < 48 else 37, dur=2.5, vel=112, sf=f"{SRC}/g/GeneralUser-GS.sf2")) for m in range(28, 68, 3)], False, 2.2, tune=False),
+        # ゲーム機風の音色。こもり・ザラつき・やまびこは piano.html 側でかける
+        "sfcstr": instrument("sfcstr", generaluser(48, range(36, 97, 6), 5.0), True, 3.4, tune=False),
+        "sfcbrass": instrument("sfcbrass", generaluser(61, range(36, 91, 6), 5.0), True, 3.4, tune=False),
+        "sfcharp": instrument("sfcharp", generaluser(46, range(36, 97, 6), 3.0), False, 2.5, tune=False),
+        "pschoir": instrument("pschoir", generaluser(52, range(36, 85, 6), 5.0), True, 3.4, tune=False),
+        "pspiano": instrument("pspiano", generaluser(0, range(28, 101, 6), 4.0), False, 3.5, tune=False),
         "marimba": instrument("marimba", files_of("Percussion/Marimba", "*_loud_01.wav", 1), False, 2.5),
     }
     with open(f"{OUT}/inst/map.json", "w") as f:
