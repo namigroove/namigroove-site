@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>なみくじ</title>
+<meta name="description" content="なみぐるのお正月特設ページ「なみくじ」。引くと、運勢と今年の一曲が出ます。">
+<link rel="canonical" href="https://www.namigroove.com/works/namikuji/">
+<meta property="og:title" content="なみくじ">
+<meta property="og:description" content="引くと、運勢と今年の一曲が出ます。">
+<meta property="og:url" content="https://www.namigroove.com/works/namikuji/">
+<meta name="twitter:card" content="summary">
+</head>
+<body bgcolor="#ffffff">
+<center>
+<h1>なみくじ</h1>
+<p>ようこそ！ あなたは新年の参拝者です。</p>
+<hr>
+<p><button id="b" type="button">おみくじを引く</button></p>
+<div id="r" aria-live="polite"></div>
+<hr>
+<p><a href="https://www.namigroove.com/">トップページへもどる</a></p>
+<p><small>Copyright (C) 2027 なみぐる　このページは手抜きではありません。</small></p>
+</center>
+<details>
+<summary>ソースを見る</summary>
+<pre id="s" style="white-space:pre-wrap;word-break:break-all"></pre>
+</details>
+<script id="kuji">
+var kichi = [
+  ["大吉", "いい波、起こせます。"],
+  ["中吉", "ノれます。裏拍で。"],
+  ["小吉", "サビは来ます。もう少し先で。"],
+  ["吉", "BPM120くらいの、ちょうどいい一年。"],
+  ["末吉", "ドロップは年末に来ます。"],
+  ["凶", "ずんだを食べると回避できます。"]
+];
+var kyoku = [
+  ["ずんだパーリナイ", "ywXQ9SqsaBQ"],
+  ["ずんだシェイキング", "DVSlQuF0Pcg"],
+  ["あなたは世界の終わりにずんだを食べるのだ", "HE0mAgDAx-Q"],
+  ["ずんだダンシング", "_RatgWc_iJ0"],
+  ["ウニクラゲ", "gPg_hosThbc"],
+  ["電脳眠眠猫", "eEnY-buv4jE"],
+  ["ずんだレンジャー", "Un-WmFb3xvM"],
+  ["腰痛持ち、4つ打ち", "S4Ui7CzsAI8"],
+  ["ずんだタコヤーキ", "pbb7EQx-7tA"],
+  ["太陽ポカポカで草", "1g1lXfgH_XI"],
+  ["ド七五サンバ", "-6WgX8_iyR0"],
+  ["無限ダラダラガンダーラ", "k4JQpjIXSMg"],
+  ["スパソゲッティ", "EDlRdRjVmSE"],
+  ["ぅゅゅ(´；ω；｀)", "p2FiGyhAXnc"],
+  ["とびだせ！わんだぴょい", "Eb6iBq0zNZg"],
+  ["蟹っぽいな", "QpX6m1e4VuI"],
+  ["Charming☆Happy☆Star", "oGyaTCOgdVI"],
+  ["キャンディー・パープル", "Sc_cEfeyQr0"],
+  ["わんぬ", "ukb5OpLHX8Q"],
+  ["うちゅうのかんづめ", "lkxQnx0jMNQ"],
+  ["雲隠", "PTEF6pnP_FU"],
+  ["NIGHT HIKE", "uuEE7K7sjkA"],
+  ["UniTECH", "IHD4UKHUj5Q"],
+  ["茹で上がってこうぜ", "SlM6qQSX1H8"]
+];
+function erabu(a) { return a[Math.floor(Math.random() * a.length)]; }
+function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+document.getElementById("b").onclick = function () {
+  var k = erabu(kichi), s = erabu(kyoku);
+  var url = "https://youtu.be/" + s[1];
+  var post = "なみくじの結果は【" + k[0] + "】でした。今年の一曲は「" + s[0] + "」\n#なみくじ\nhttps://www.namigroove.com/works/namikuji/";
+  document.getElementById("r").innerHTML =
+    "<h2><font color='red'>" + k[0] + "</font></h2><p>" + k[1] + "</p>" +
+    "<p>今年の一曲：<a href='" + url + "' target='_blank' rel='noopener'>" + esc(s[0]) + "</a></p>" +
+    "<p><a href='https://x.com/intent/post?text=" + encodeURIComponent(post) + "' target='_blank' rel='noopener'>結果をポストする</a></p>";
+  this.textContent = "もう一回引く";
+};
+document.getElementById("s").textContent = document.getElementById("kuji").textContent.trim();
+</script>
+</body>
+</html>

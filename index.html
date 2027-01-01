@@ -683,6 +683,7 @@ const simT = (a,b) => { const A=grams(a), B=grams(b); if(!A.size||!B.size) retur
 const near = (a,b) => Math.abs(new Date(a)-new Date(b))/864e5 <= 10;
 Promise.all([WP,XP]).then(([wp,xp])=>{
   const list=[...(wp||NEWS)];
+  list.push({d:"2027-01-01", type:"notice", src:"wp", t:"お正月特設ページ「なみくじ」を置きました", u:"https://www.namigroove.com/works/namikuji/"});
   for(const x of xp){ if(!list.some(o=>near(o.d,x.d) && simT(o.t,x.t)>=0.5)) list.push(x); }
   NEWS=list; renderNews();
 });
