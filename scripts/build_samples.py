@@ -5,6 +5,8 @@
   vd/    https://github.com/sfzinstruments/virtuosity_drums   (CC0)
   vsco/  https://github.com/sgossner/VSCO-2-CE                (CC0)
   GregSullivan.E-Pianos/  https://github.com/sfzinstruments/GregSullivan.E-Pianos (CC BY 3.0)
+  karoryfer.emilyguitar/  https://github.com/sfzinstruments/karoryfer.emilyguitar (CC0)
+  dg/                     https://github.com/sfzinstruments/Discord-SFZ-GM-Bank (CC0)
   g/                      https://github.com/mrbumpy409/GeneralUser-GS (GeneralUser GS License v2.0)
   karoryfer.growlybass/ https://github.com/sfzinstruments/karoryfer.growlybass (CC0)
   mk/3/, mk/7/           Micro Keys (Meat Beats) の 03 ROADIES と 07 FASTORG を、MIDIノート名の flac に書き出したもの。
@@ -267,6 +269,24 @@ def generaluser(program, notes, dur):
     return [(m, render([(m, 0)], program=program, dur=dur, sf=f"{SRC}/g/GeneralUser-GS.sf2")) for m in notes]
 
 
+def emily(layer):
+    pc = {"c": 0, "db": 1, "d": 2, "eb": 3, "e": 4, "f": 5, "gb": 6, "g": 7, "ab": 8, "a": 9, "bb": 10, "b": 11}
+    out = []
+    for f in glob.glob(f"{SRC}/karoryfer.emilyguitar/notes/*_{layer}_rr1.wav"):
+        m = re.match(r"([a-g]b?)(\d)_", os.path.basename(f))
+        out.append((12 * (int(m.group(2)) + 1) + pc[m.group(1)], load(f)))
+    if not out:
+        raise SystemExit("見つからない: karoryfer.emilyguitar")
+    return sorted(out, key=lambda s: s[0])
+
+
+def acoustic():
+    fs = glob.glob(f"{SRC}/dg/Discord GM/Melodic/026-Acoustic Guitar (steel)/*.wav")
+    if not fs:
+        raise SystemExit("見つからない: dg (Discord-SFZ-GM-Bank)")
+    return sorted(((int(re.search(r"GM2_(\d+)", f).group(1)), load(f)) for f in fs), key=lambda s: s[0])
+
+
 def main():
     kit()
     gm = lambda prog, notes, dur: [(m, render([(m, 0)], program=prog, dur=dur)) for m in notes]
@@ -286,6 +306,9 @@ def main():
         "ebass": instrument("ebass", growly(), False, 3.5),
         # スラップ:低い音は親指で叩く音、高い音は指ではじく音(プル)
         "slap": instrument("slap", [(m, render([(m, 0)], program=36 if m < 48 else 37, dur=2.5, vel=112, sf=f"{SRC}/g/GeneralUser-GS.sf2")) for m in range(28, 68, 3)], False, 2.2, tune=False),
+        "agtr": instrument("agtr", acoustic(), False, 3.5),
+        "egtr": instrument("egtr", emily("mf"), False, 3.5),
+        "dgtr": instrument("dgtr", emily("f"), False, 3.5),
         "marimba": instrument("marimba", files_of("Percussion/Marimba", "*_loud_01.wav", 1), False, 2.5),
     }
     with open(f"{OUT}/inst/map.json", "w") as f:
