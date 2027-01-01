@@ -4,7 +4,9 @@
 使い方: python3 scripts/build_samples.py 音源を置いたフォルダ
   vd/    https://github.com/sfzinstruments/virtuosity_drums   (CC0)
   vsco/  https://github.com/sgossner/VSCO-2-CE                (CC0)
-  rh/    https://github.com/sfzinstruments/jlearman.jRhodes3c (CC BY 4.0)
+  jlearman.jRhodes3d/     https://github.com/sfzinstruments/jlearman.jRhodes3d (CC BY 4.0)
+  GregSullivan.E-Pianos/  https://github.com/sfzinstruments/GregSullivan.E-Pianos (CC BY 3.0)
+  g/                      https://github.com/mrbumpy409/GeneralUser-GS (GeneralUser GS License v2.0)
   karoryfer.growlybass/ https://github.com/sfzinstruments/karoryfer.growlybass (CC0)
   FluidR3_GM.sf2 は Debian の fluid-soundfont-gm               (MIT)
 必要なもの: ffmpeg, fluidsynth, numpy, mido
@@ -115,7 +117,7 @@ def kit():
 
 
 # ---------------- 音程のある楽器 ----------------
-def render(notes, program=0, bank_drum=False, dur=4.0, vel=96):
+def render(notes, program=0, bank_drum=False, dur=4.0, vel=96, sf=SF2, chorus="0"):
     mid = mido.MidiFile(ticks_per_beat=500)
     tr = mido.MidiTrack()
     mid.tracks.append(tr)
@@ -127,7 +129,7 @@ def render(notes, program=0, bank_drum=False, dur=4.0, vel=96):
     tr.append(mido.Message("note_off", note=notes[0][0], velocity=0, channel=ch, time=int(dur * 1000)))
     with tempfile.TemporaryDirectory() as tmp:
         mid.save(f"{tmp}/a.mid")
-        subprocess.run(["fluidsynth", "-ni", "-R", "0", "-C", "0", "-g", "0.6", "-r", str(SR), "-F", f"{tmp}/a.wav", SF2, f"{tmp}/a.mid"],
+        subprocess.run(["fluidsynth", "-ni", "-R", "0", "-C", chorus, "-g", "0.6", "-r", str(SR), "-F", f"{tmp}/a.wav", sf, f"{tmp}/a.mid"],
                        check=True, capture_output=True)
         return load(f"{tmp}/a.wav")
 
@@ -235,13 +237,23 @@ def files_of(folder, pattern, step):
 
 def rhodes():
     by = {}
-    for f in glob.glob(f"{SRC}/rh/jRhodes3c-looped-flac-sfz/*-mono.flac"):
-        by.setdefault(int(re.match(r"As_(\d+)__", os.path.basename(f)).group(1)), []).append(f)
+    for f in glob.glob(f"{SRC}/jlearman.jRhodes3d/jRhodes3d-mono/*.flac"):
+        by.setdefault(int(re.match(r"A_(\d+)__", os.path.basename(f)).group(1)), []).append(f)
     out = []
-    for m in sorted(by):
-        fs = sorted(by[m], key=lambda f: np.abs(load(f)).max())
-        out.append((m, load(fs[int((len(fs) - 1) * 0.6)])))
+    for m in sorted(by):  # 強めに弾いた層(鐘のような響きと歪みがある)
+        fs = sorted(by[m], key=lambda f: np.abs(load(f)[:SR]).max())
+        out.append((m, load(fs[int((len(fs) - 1) * 0.75)])))
     return out
+
+
+def wurli():
+    semi = {"c": 0, "db": 1, "d": 2, "eb": 3, "e": 4, "f": 5, "gb": 6, "g": 7, "ab": 8, "a": 9, "bb": 10, "b": 11}
+    by = {}
+    for f in glob.glob(f"{SRC}/GregSullivan.E-Pianos/Wurlitzer EP200/Samples/*.flac"):
+        m = re.match(r"([a-g]b?)(\d)(pp|mp|f|ff)\.", os.path.basename(f))
+        if m:
+            by.setdefault(12 * (int(m[2]) + 1) + semi[m[1]], {})[m[3]] = f
+    return [(n, load(v.get("f") or v.get("mp") or list(v.values())[0])) for n, v in sorted(by.items())]
 
 
 def growly():
@@ -259,6 +271,8 @@ def main():
     gm = lambda prog, notes, dur: [(m, render([(m, 0)], program=prog, dur=dur)) for m in notes]
     meta = {
         "epiano": instrument("epiano", rhodes(), False, 5.0, tune=False),
+        "wurli": instrument("wurli", wurli(), False, 4.0, tune=False),
+        "organ": instrument("organ", [(m, render([(m, 0)], program=18, dur=5.0, sf=f"{SRC}/g/GeneralUser-GS.sf2", chorus="1")) for m in range(36, 97, 6)], True, 3.4, tune=False),
         "clav": instrument("clav", gm(7, range(36, 97, 6), 2.5), False, 2.0, tune=False),
         "flute": instrument("flute", files_of("Woodwinds/Flute/susvib", "*_v1_1.wav", 3), True, 3.4),
         "clarinet": instrument("clarinet", files_of("Woodwinds/Clarinet/susLong", "*_v2_rr1_sum.wav", 3), True, 3.4),
