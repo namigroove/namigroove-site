@@ -13,8 +13,8 @@
 </head>
 <body bgcolor="#ffffff">
 <center>
-<h1>なみくじ <span id="w" style="display:inline-block;width:1.25em;height:1.25em;border:1px solid #999;overflow:hidden;line-height:0;vertical-align:-0.24em"><img id="n" src="https://namigroove.github.io/namigroove-site/img/namikuji-nami.png" width="40" height="40" alt="波の鏡もち" style="width:1.25em;height:1.25em;clip-path:inset(0 0 100% 0)"></span></h1>
-<p>ようこそ！ あなたは新年の参拝者です。</p>
+<h1><img src="https://namigroove.github.io/namigroove-site/img/namikuji-title.png" width="240" height="52" alt="なみくじ" style="vertical-align:middle;max-width:75%;height:auto"> <span id="w" style="display:inline-block;width:1.25em;height:1.25em;border:1px solid #999;overflow:hidden;line-height:0;vertical-align:middle"><img id="n" src="https://namigroove.github.io/namigroove-site/img/namikuji-nami.png" width="40" height="40" alt="波の鏡もち" style="width:1.25em;height:1.25em;clip-path:inset(0 0 100% 0)"></span></h1>
+<p>ようこそ！ あなたは<span id="c">新年</span>の参拝者です。</p>
 <hr>
 <p><button id="b" type="button">おみくじを引く</button></p>
 <div id="r" aria-live="polite"></div>
@@ -105,6 +105,13 @@ src.onclick = function (e) {
   src.style.position = "static";
   document.getElementById("s").hidden = false;
 };
+// アクセスカウンター(本番で開いた時だけ数える)
+if (location.hostname == "www.namigroove.com") {
+  fetch("https://abacus.jasoncameron.dev/hit/namigroove.com/namikuji")
+    .then(function (r) { return r.json(); })
+    .then(function (d) { document.getElementById("c").textContent = d.value.toLocaleString() + "人目"; })
+    .catch(function () {});
+}
 document.getElementById("s").textContent = document.getElementById("kuji").textContent.trim();
 </script>
 </body>
