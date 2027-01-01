@@ -286,12 +286,6 @@ def main():
         "ebass": instrument("ebass", growly(), False, 3.5),
         # スラップ:低い音は親指で叩く音、高い音は指ではじく音(プル)
         "slap": instrument("slap", [(m, render([(m, 0)], program=36 if m < 48 else 37, dur=2.5, vel=112, sf=f"{SRC}/g/GeneralUser-GS.sf2")) for m in range(28, 68, 3)], False, 2.2, tune=False),
-        # ゲーム機風の音色。こもり・ザラつき・やまびこは piano.html 側でかける
-        "sfcstr": instrument("sfcstr", generaluser(48, range(36, 97, 6), 5.0), True, 3.4, tune=False),
-        "sfcbrass": instrument("sfcbrass", generaluser(61, range(36, 91, 6), 5.0), True, 3.4, tune=False),
-        "sfcharp": instrument("sfcharp", generaluser(46, range(36, 97, 6), 3.0), False, 2.5, tune=False),
-        "pschoir": instrument("pschoir", generaluser(52, range(36, 85, 6), 5.0), True, 3.4, tune=False),
-        "pspiano": instrument("pspiano", generaluser(0, range(28, 101, 6), 4.0), False, 3.5, tune=False),
         "marimba": instrument("marimba", files_of("Percussion/Marimba", "*_loud_01.wav", 1), False, 2.5),
     }
     with open(f"{OUT}/inst/map.json", "w") as f:

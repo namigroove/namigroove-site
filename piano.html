@@ -377,11 +377,6 @@ header.top .logo{flex:none}
       <button type="button" data-i="ebass" data-c="gtr" aria-pressed="false">エレキベース</button>
       <button type="button" data-i="slap" data-c="gtr" aria-pressed="false">スラップベース</button>
       <button type="button" data-i="chip" data-c="game" aria-pressed="false">チップチューン</button>
-      <button type="button" data-i="sfcstr" data-c="game" aria-pressed="false">SFC風ストリングス</button>
-      <button type="button" data-i="sfcbrass" data-c="game" aria-pressed="false">SFC風ブラス</button>
-      <button type="button" data-i="sfcharp" data-c="game" aria-pressed="false">SFC風ハープ</button>
-      <button type="button" data-i="pschoir" data-c="game" aria-pressed="false">PS風クワイア</button>
-      <button type="button" data-i="pspiano" data-c="game" aria-pressed="false">PS風ピアノ</button>
       <button type="button" data-i="sample" data-c="smp" aria-pressed="false">サンプル</button>
     </span></div>
     <div class="chip-row" id="chipRow" hidden><span class="seg" id="chipSeg" role="group" aria-label="チップチューンの波形">
@@ -545,7 +540,7 @@ header.top .logo{flex:none}
     <ul>
       <li>鍵盤の下の方をタップすると強く、上の方だと弱く鳴ります。スマホでは複数の指で和音も弾けます。</li>
       <li>ピアノの音色は、Salamander Grand Piano(Alexander Holm/<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>)の録音を使っています。読み込みが終わるまでは合成のピアノで鳴ります。</li>
-      <li>エレピとオルガンは <a href="https://meatbeats.gumroad.com/l/micro-keys" target="_blank" rel="noopener">Micro Keys</a>(Meat Beats、許可をもらって使用)、ウーリッツァーは <a href="https://github.com/sfzinstruments/GregSullivan.E-Pianos" target="_blank" rel="noopener">GregSullivan.E-Pianos</a>(Greg Sullivan/<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>、切り出して使用)、オーボエ・ファゴットとゲーム機風の音色は GeneralUser GS(S. Christian Collins)、フルート・クラリネット・ストリングス・マリンバは VSCO 2 Community Edition(CC0)、エレキベースは Growlybass(Karoryfer/CC0)、スラップベースは GeneralUser GS、クラビは FluidR3_GM(Frank Wen/MIT)です。</li>
+      <li>エレピとオルガンは <a href="https://meatbeats.gumroad.com/l/micro-keys" target="_blank" rel="noopener">Micro Keys</a>(Meat Beats、許可をもらって使用)、ウーリッツァーは <a href="https://github.com/sfzinstruments/GregSullivan.E-Pianos" target="_blank" rel="noopener">GregSullivan.E-Pianos</a>(Greg Sullivan/<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>、切り出して使用)、オーボエ・ファゴットは GeneralUser GS(S. Christian Collins)、フルート・クラリネット・ストリングス・マリンバは VSCO 2 Community Edition(CC0)、エレキベースは Growlybass(Karoryfer/CC0)、スラップベースは GeneralUser GS、クラビは FluidR3_GM(Frank Wen/MIT)です。</li>
       <li>サンプラー:音色で「サンプル」を選んで、音声ファイルを読み込むか録音すると、その音を鍵盤の高さで鳴らせます。元の音程は自動で推定します(ずれていたら −/＋ で直せます)。「エフェクト」を開くと、ピッチ(±2オクターブ)・テープストップ(弾くたびに止まるように減速)・ルーズ(弾くたびにピッチがランダムにずれる)・逆再生をかけられます。音はこの端末のブラウザの中だけに保存され、どこにも送信されません。</li>
       <li>「● 演奏を録音」を押して弾くと、演奏を録音できます。止めると試聴でき、MP3かWAVで保存できます(前後の無音は自動でカット)。録音はこの端末の中だけで処理します。弾いた鍵盤はMIDIファイルでも保存できます(強さ・長さ・ペダル・ピッチベンドつき。テンポは120で記録)。</li>
       <li>「♩ メトロノーム」でクリックを鳴らせます(BPM・拍子つき)。「録音とMIDIにクリックも入れる」にチェックすると、録音にクリックが入り、MIDIにもクリックのトラックが付きます。メトロノームを鳴らしながら録音すると、MIDIはそのテンポで、小節の頭にそろえて保存します。</li>
@@ -633,6 +628,7 @@ function audio(){
 }
 const voices=new Map(); /* midi -> voice */
 let inst=store.get("pianoInst","piano");
+if(!document.querySelector('#instSeg [data-i="'+inst+'"]'))inst="piano"; /* なくなった音色が保存されていたらピアノに戻す */
 const waves={};
 function swave(key,smp){ /* 1周期ぶんの波形(サンプル列)から波形を作る(段々の三角波など) */
   if(!waves[key]){const N=smp.length,H=Math.floor(N/2),re=new Float32Array(H),im=new Float32Array(H);
@@ -684,14 +680,6 @@ function ksBuf(a,f,kind){const sr=a.sampleRate,N=Math.max(2,Math.floor(sr/f-0.5)
     let pkv=0;for(let i=0;i<Math.min(len,sr);i++)pkv=Math.max(pkv,Math.abs(y[i]));if(pkv>0)for(let i=0;i<len;i++)y[i]/=pkv;
     b={buf,f0:sr/(N+0.5)};ksCache.set(key,b);if(ksCache.size>400)ksCache.delete(ksCache.keys().next().value);}
   const src=a.createBufferSource();src.buffer=b.buf;src.playbackRate.value=f/b.f0;return src;}
-/* ゲーム機風:16bit機のサンプル音源っぽく(こもった音+ちょっとザラつき+やまびこ) */
-let sfcEchoNode=null;
-function sfcEcho(a){if(sfcEchoNode&&sfcEchoNode.context===a)return sfcEchoNode;const i=a.createGain(),d=a.createDelay(1),fb=a.createGain(),lp=a.createBiquadFilter(),o=a.createGain();
-  d.delayTime.value=0.24;fb.gain.value=0.42;lp.type="lowpass";lp.frequency.value=2800;o.gain.value=0.38;i.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(o);o.connect(comp);return sfcEchoNode=i;}
-const crushCurves={};
-function crushWs(a,bits){const ws=a.createWaveShaper();if(!crushCurves[bits]){const q=Math.pow(2,bits-1),c=new Float32Array(4096);for(let i=0;i<4096;i++){const x=i/2047.5-1;c[i]=Math.round(x*q)/q;}crushCurves[bits]=c;}ws.curve=crushCurves[bits];return ws;}
-/* こもらせて少しザラつかせる出口(dest へつなぐ)。echo=true でやまびこも */
-function lofiOut(a,env,cut,bits,echo){const lp=a.createBiquadFilter();lp.type="lowpass";lp.frequency.value=cut;lp.Q.value=0.6;const pre=a.createGain(),post=a.createGain();pre.gain.value=0.4;post.gain.value=2.5;const ws=crushWs(a,bits);lp.connect(pre);pre.connect(ws);ws.connect(post);post.connect(env);if(echo){const eg=a.createGain();eg.gain.value=1;env.connect(eg);eg.connect(sfcEcho(a));}return lp;}
 /* ピアノの録音:Salamander Grand Piano(Alexander Holm/CC BY 3.0)。3半音おきの音を、高さを変えて使う */
 const PS_BASE="https://namigroove.github.io/namigroove-site/audio/piano/";
 const PS_N=(()=>{const o=[[21,"A0"]];for(let oc=1;oc<=7;oc++)["C","Ds","Fs","A"].forEach((x,i)=>o.push([12*(oc+1)+i*3,x+oc]));o.push([108,"C8"]);return o;})();
@@ -702,17 +690,14 @@ function psLoad(){if(psLoading)return;psLoading=true;let dc;try{dc=new (window.O
     .then(ab=>new Promise((res,rej)=>{const p=dc.decodeAudioData(ab,res,rej);if(p&&p.catch)p.catch(rej);})).then(b=>{psBuf[m]=b;}).catch(()=>{});});}
 function psNear(m){let best=null,d=9;for(const k in psBuf){const dd=Math.abs(k-m);if(dd<d){d=dd;best=+k;}}return d<=3.5?best:null;}
 /* ほかの音色の録音:エレピ・オルガン=Micro Keys(Meat Beats、許可をもらって使用)、フルート・クラリネット・弦・マリンバ=VSCO 2 Community Edition(CC0)、
-   オーボエ・ファゴット・ゲーム機風=GeneralUser GS、クラビ=FluidR3_GM(MIT)。
+   オーボエ・ファゴット=GeneralUser GS、クラビ=FluidR3_GM(MIT)。
    作り方は scripts/build_samples.py。音色を選んだときに読み込み、読み込むまで・読み込めないときは合成の音で鳴らす */
 const SI_BASE="https://namigroove.github.io/namigroove-site/audio/inst/";
 /* pk=音量、att=立ち上がり、rel=離したときの消え方、rev=響き、vel=弱く弾いたときの音量の下がり方、lp=弱く弾くほど丸くする */
 const SI={epiano:{pk:0.94,att:0.002,rel:0.15,rev:0.9,vel:1.1,lp:true,trem:true},wurli:{pk:0.96,att:0.002,rel:0.1,rev:0.8,vel:1.1,lp:true},organ:{pk:0.56,att:0.006,rel:0.03,rev:0.7,vel:0},clav:{pk:0.46,att:0.002,rel:0.02,rev:0.5,vel:1.1,lp:true},
   ebass:{pk:0.79,att:0.002,rel:0.05,rev:0.2,vel:1.1,lp:true},slap:{pk:0.87,att:0.002,rel:0.04,rev:0.2,vel:0.9},
   flute:{pk:1.07,att:0.012,rel:0.09,rev:1,vel:0.9},clarinet:{pk:1.13,att:0.008,rel:0.08,rev:1,vel:0.9},oboe:{pk:0.87,att:0.01,rel:0.08,rev:1,vel:0.9},bassoon:{pk:0.98,att:0.012,rel:0.09,rev:0.8,vel:0.9},
-  strings:{pk:1.23,att:0.04,rel:0.3,rev:1.5,vel:0.7},marimba:{pk:0.53,att:0.002,rel:0.15,rev:0.9,vel:1.1,lp:true},
-  /* ゲーム機風。lofi:[こもらせる周波数, ビット数, やまびこ] */
-  sfcstr:{pk:0.63,att:0.06,rel:0.25,rev:0.4,vel:0.7,lofi:[7000,12,true]},sfcbrass:{pk:0.58,att:0.01,rel:0.1,rev:0.4,vel:0.8,lofi:[7500,12,true]},sfcharp:{pk:0.77,att:0.002,rel:0.3,rev:0.5,vel:1.1,lofi:[7000,12,true]},
-  pschoir:{pk:0.62,att:0.12,rel:0.5,rev:2.2,vel:0.7,lofi:[7000,12,false]},pspiano:{pk:0.82,att:0.002,rel:0.15,rev:1.9,vel:1.1,lp:true,lofi:[8000,11,false]}};
+  strings:{pk:1.23,att:0.04,rel:0.3,rev:1.5,vel:0.7},marimba:{pk:0.53,att:0.002,rel:0.15,rev:0.9,vel:1.1,lp:true}};
 let siMap=null;const siBuf={},siAsked={};
 function siLoad(name){if(!SI[name]||siAsked[name])return;siAsked[name]=1;let dc;try{dc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(2,1,44100);}catch(e){return;}
   if(!siMap)siMap=fetch(SI_BASE+"map.json").then(r=>{if(!r.ok)throw 0;return r.json();}).catch(e=>{siMap=null;throw e;});
@@ -723,7 +708,7 @@ function sampled(name,synth){const P=SI[name];return (a,f,v,t,env)=>{siLoad(name
   if(!z||Math.abs(z.m-m)>7.5)return synth(a,f,v,t,env); /* 近い録音がない高さ(楽器の音域の外)は合成の音 */
   const src=a.createBufferSource(),rate=Math.pow(2,(m-z.m)/12);src.buffer=z.buf;src.playbackRate.value=rate;
   if(z.b){src.loop=true;src.loopStart=z.a;src.loopEnd=z.b;} /* 伸ばす楽器は、押している間くり返す */
-  let out=P.lofi?lofiOut(a,env,...P.lofi):env;
+  let out=env;
   if(P.trem&&a.createStereoPanner){const pn=a.createStereoPanner();epTrem(a).connect(pn.pan);pn.connect(env);out=pn;} /* ローズは左右に揺れるトレモロ */
   if(P.lp){const lp=a.createBiquadFilter();lp.type="lowpass";lp.Q.value=0.4;lp.frequency.value=Math.min(18000,Math.max(f*4,900+15000*Math.pow(v,1.6)));src.connect(lp);lp.connect(out);}
   else src.connect(out);
@@ -930,12 +915,6 @@ const INST={
     env.gain.setValueAtTime(0.0001,t);env.gain.linearRampToValueAtTime(0.3*Math.pow(v,1.05),t+0.002);env.gain.setTargetAtTime(0.19*Math.pow(v,1.05),t+0.03,0.12);
     return {srcs:[src,ck],rel:0.04,rev:0.2,end:t+2.6};
   },
-  /* ゲーム機風の録音が読み込める前は、近い合成の音 */
-  sfcstr(a,f,v,t,env){return INST.strings(a,f,v,t,env);},
-  sfcbrass(a,f,v,t,env){return INST.brass(a,f,v,t,env);},
-  sfcharp(a,f,v,t,env){return INST.bell(a,f,v,t,env);},
-  pschoir(a,f,v,t,env){return INST.pad(a,f,v,t,env);},
-  pspiano(a,f,v,t,env){return INST.pianoSynth(a,f,v,t,env);}
 };
 INST.ebass=INST.slap=INST.synbass; /* ベースは録音がない高さ・読み込み前はシンセベース */
 INST.wurli=INST.epiano;
